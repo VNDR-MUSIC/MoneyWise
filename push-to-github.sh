@@ -3,9 +3,9 @@
 # =========================
 # CONFIGURATION
 # =========================
-GITHUB_REPO="https://github.com/<username>/VSD-Money-Learning.git"  # <-- replace with your repo
-BRANCH_NAME="develop"  # branch to push to
-COMMIT_MESSAGE=${1:-"Update Firebase prototype and admin dashboard"}  # default commit message if not passed as argument
+GITHUB_REPO="https://github.com/VNDR-MUSIC/VSD-money.git"  # GitHub repository URL
+BRANCH_NAME="develop"  # Branch to push to
+COMMIT_MESSAGE=${1:-"Update Firebase prototype and admin dashboard"}  # Default commit message
 
 # =========================
 # SCRIPT START
@@ -49,4 +49,4 @@ git commit -m "$COMMIT_MESSAGE"
 echo "🔹 Pushing branch $BRANCH_NAME to GitHub..."
 git push -u origin $BRANCH_NAME
 
-echo "✅ Done! Branch '$BRANCH_NAME' is now on GitHub."
+echo "✅ Done! Branch '$BRANCH_NAME' is now on GitHub under VNDR-MUSIC."
