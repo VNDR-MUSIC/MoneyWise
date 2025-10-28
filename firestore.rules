@@ -1,0 +1,47 @@
+/**
+ * @fileoverview Firestore Security Rules for the application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a user-ownership model for user profiles. Each user can only read and write their own profile data.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores public information about each user. The `userId` in the path must match the `uid` stored in the document.
+ *
+ * Key Security Decisions:
+ * - Users can only read and write their own user document. Listing all users is disallowed.
+ * - The rules validate that the `uid` field within a `/users/{userId}` document matches the `userId` in the path, ensuring data consistency.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profiles.
+     * @path /users/{userId}
+     * @allow (create) - A user can create their own profile if the UID in the document matches the authenticated user's UID.
+     * @allow (get) - A user can read their own profile.
+     * @allow (update) - A user can update their own profile.
+     * @allow (delete) - A user can delete their own profile.
+     * @deny (create) - A user cannot create a profile with a UID that doesn't match their own.
+     * @deny (get) - A user cannot read another user's profile.
+     * @deny (update) - A user cannot update another user's profile.
+     * @deny (delete) - A user cannot delete another user's profile.
+     * @principle Enforces document ownership and validates relational integrity between the path and the document's `uid` field.
+     */
+    match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.uid == request.auth.uid;
+      allow update: if isExistingOwner(userId) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
