@@ -87,7 +87,7 @@ try {
 # 8. Start Firebase Emulator Suite with automatic restart
 echo "🚀 Starting Firebase Emulator Suite..."
 while true; do
-  firebase emulators:start --project $PROJECT_I
+  firebase emulators:start --project $PROJECT_ID
   echo "⚠ Firebase emulators crashed or stopped. Restarting in 3s..."
   sleep 3
 done
