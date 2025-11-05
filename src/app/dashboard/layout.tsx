@@ -1,7 +1,7 @@
 'use client';
 
 import { FirebaseClientProvider, useUser, useDoc, useFirestore } from '@/firebase';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import type { User } from '@/lib/types';
@@ -14,7 +14,11 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const firestore = useFirestore();
   
-  const userDocRef = authUser ? doc(firestore!, 'users', authUser.uid) : null;
+  const userDocRef = useMemo(() => {
+      if (!firestore || !authUser) return null;
+      return doc(firestore, 'users', authUser.uid);
+  }, [firestore, authUser]);
+
   const { data: userProfile, loading: profileLoading } = useDoc<User>(userDocRef);
   
   const loading = authLoading || profileLoading;
