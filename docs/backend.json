@@ -22,13 +22,82 @@
           "type": "string",
           "format": "uri",
           "description": "URL of the user's profile picture."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "parent", "teacher", "admin", "superadmin"],
+          "description": "The user's role in the application."
+        },
+        "balance": {
+          "type": "number",
+          "description": "The user's VSD token balance."
         }
       },
-      "required": ["uid", "email"]
+      "required": ["uid", "email", "role"]
+    },
+    "transaction": {
+      "title": "Transaction",
+      "description": "Represents a movement of VSD tokens.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the transaction."
+        },
+        "description": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["debit", "credit"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Rewards", "Chores", "Transfer", "Purchase", "Deposit"]
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user this transaction belongs to."
+        }
+      },
+      "required": ["date", "description", "amount", "type", "category", "userId"]
+    },
+    "chore": {
+      "title": "Chore",
+      "description": "A task that can be completed for a reward.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "reward": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed", "approved"]
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user this chore is assigned to."
+        },
+        "assignerId": {
+          "type": "string",
+          "description": "The UID of the user who assigned the chore (e.g., a parent)."
+        }
+      },
+      "required": ["title", "reward", "status", "userId"]
     }
   },
   "auth": {
-    "providers": ["anonymous"]
+    "providers": ["anonymous", "google.com"]
   },
   "firestore": {
     "/users/{userId}": {
@@ -36,6 +105,18 @@
         "$ref": "#/entities/user"
       },
       "description": "Stores public information about a user."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/transaction"
+      },
+      "description": "A user's transaction history."
+    },
+    "/users/{userId}/chores/{choreId}": {
+      "schema": {
+        "$ref": "#/entities/chore"
+      },
+      "description": "A user's assigned chores."
     }
   }
 }

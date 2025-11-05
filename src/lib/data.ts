@@ -1,7 +1,9 @@
 import type { User, Transaction, Chore } from './types';
 
-// This is mock data. In a real application, you would fetch this based on the logged-in user.
-// We can simulate different user roles by changing the user object.
+// This file contains MOCK data for development and prototyping.
+// In the final application, this data will be fetched from Firestore.
+// The current setup uses this for UI structure before full Firebase integration.
+
 
 // Example Student User
 export const user: User = {
@@ -14,8 +16,7 @@ export const user: User = {
 };
 
 // Example Parent User
-/*
-export const user: User = {
+export const parentUser: User = {
   id: 'usr_parent_1',
   name: 'Jane Doe',
   email: 'jane.doe@example.com',
@@ -23,11 +24,9 @@ export const user: User = {
   role: 'parent',
   balance: 0, // Parents might not have a VSD balance
 };
-*/
 
 // Example Admin/Teacher User
-/*
-export const user: User = {
+export const adminUser: User = {
   id: 'usr_admin_1',
   name: 'Dr. Evelyn Reed',
   email: 'e.reed@school.edu',
@@ -35,25 +34,25 @@ export const user: User = {
   role: 'admin',
   balance: 0,
 };
-*/
+
 
 
 export const transactions: Transaction[] = [
-  { id: 'txn_1', date: '2024-07-22', description: 'Reward: "Intro to Saving"', amount: 50, type: 'credit', category: 'Rewards' },
-  { id: 'txn_2', date: '2024-07-21', description: 'Chore: "Clean your room"', amount: 25, type: 'credit', category: 'Chores' },
-  { id: 'txn_3', date: '2024-07-20', description: 'Purchase: School Store', amount: -15.50, type: 'debit', category: 'Purchase' },
-  { id: 'txn_4', date: '2024-07-19', description: 'Deposit from Parent', amount: 100, type: 'credit', category: 'Deposit' },
-  { id: 'txn_5', date: '2024-07-18', description: 'Chore: "Walk the dog"', amount: 10, type: 'credit', category: 'Chores' },
-  { id: 'txn_6', date: '2024-07-17', description: 'Purchase: Vending Machine', amount: -5.25, type: 'debit', category: 'Purchase' },
-  { id: 'txn_7', date: '2024-07-16', description: 'Reward: "Budgeting Basics"', amount: 50, type: 'credit', category: 'Rewards' },
+  { id: 'txn_1', date: new Date('2024-07-22T10:00:00Z').toISOString(), description: 'Reward: "Intro to Saving"', amount: 50, type: 'credit', category: 'Rewards', userId: user.id },
+  { id: 'txn_2', date: new Date('2024-07-21T14:30:00Z').toISOString(), description: 'Chore: "Clean your room"', amount: 25, type: 'credit', category: 'Chores', userId: user.id },
+  { id: 'txn_3', date: new Date('2024-07-20T12:00:00Z').toISOString(), description: 'Purchase: School Store', amount: 15.50, type: 'debit', category: 'Purchase', userId: user.id },
+  { id: 'txn_4', date: new Date('2024-07-19T09:00:00Z').toISOString(), description: 'Deposit from Parent', amount: 100, type: 'credit', category: 'Deposit', userId: user.id },
+  { id: 'txn_5', date: new Date('2024-07-18T17:00:00Z').toISOString(), description: 'Chore: "Walk the dog"', amount: 10, type: 'credit', category: 'Chores', userId: user.id },
+  { id: 'txn_6', date: new Date('2024-07-17T13:45:00Z').toISOString(), description: 'Purchase: Vending Machine', amount: 5.25, type: 'debit', category: 'Purchase', userId: user.id },
+  { id: 'txn_7', date: new Date('2024-07-16T11:00:00Z').toISOString(), description: 'Reward: "Budgeting Basics"', amount: 50, type: 'credit', category: 'Rewards', userId: user.id },
 ];
 
 export const chores: Chore[] = [
-  { id: 'chore_1', title: 'Do the dishes', description: 'Wash and dry all the dishes from dinner.', reward: 15, status: 'pending' },
-  { id: 'chore_2', title: 'Take out the trash', description: 'Empty all trash cans and take the bins to the curb.', reward: 10, status: 'pending' },
-  { id: 'chore_3', title: 'Finish math homework', description: 'Complete all problems in Chapter 5.', reward: 30, status: 'pending' },
-  { id: 'chore_4', title: 'Clean your room', description: 'Tidy up, make your bed, and put away your clothes.', reward: 25, status: 'completed' },
-  { id: 'chore_5', title: 'Walk the dog', description: 'Take the dog for a 30-minute walk.', reward: 10, status: 'completed' },
+  { id: 'chore_1', title: 'Do the dishes', description: 'Wash and dry all the dishes from dinner.', reward: 15, status: 'pending', userId: user.id },
+  { id: 'chore_2', title: 'Take out the trash', description: 'Empty all trash cans and take the bins to the curb.', reward: 10, status: 'pending', userId: user.id },
+  { id: 'chore_3', title: 'Finish math homework', description: 'Complete all problems in Chapter 5.', reward: 30, status: 'pending', userId: user.id },
+  { id: 'chore_4', title: 'Clean your room', description: 'Tidy up, make your bed, and put away your clothes.', reward: 25, status: 'completed', userId: user.id },
+  { id: 'chore_5', title: 'Walk the dog', description: 'Take the dog for a 30-minute walk.', reward: 10, status: 'completed', userId: user.id },
 ];
 
 export const completedModules: string[] = [

@@ -3,17 +3,18 @@ export type User = {
   name: string;
   email: string;
   avatarUrl: string;
-  role: 'student' | 'parent' | 'teacher' | 'admin';
+  role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin';
   balance: number;
 };
 
 export type Transaction = {
   id: string;
-  date: string;
+  date: string; // Should be ISO string
   description: string;
   amount: number;
   type: 'debit' | 'credit';
   category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit';
+  userId: string;
 };
 
 export type Chore = {
@@ -21,5 +22,7 @@ export type Chore = {
   title: string;
   description: string;
   reward: number;
-  status: 'pending' | 'completed';
+  status: 'pending' | 'completed' | 'approved';
+  userId: string;
+  assignerId?: string;
 };
