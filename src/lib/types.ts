@@ -1,3 +1,4 @@
+
 export type User = {
   id: string; // Document ID
   uid: string; // Firebase Auth UID
@@ -71,4 +72,11 @@ export type WithdrawalRequest = {
     reviewedAt?: string; // ISO string
     reviewerId?: string;
     notes?: string;
+};
+
+export type PlatformFeature = {
+    icon: React.ReactNode;
+    title: string;
+    description: string;
+    imageId: string;
 };

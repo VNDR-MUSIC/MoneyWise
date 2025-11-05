@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Link from 'next/link';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 function GoogleIcon() {
     return (
@@ -33,6 +35,8 @@ function LoginPageContent() {
   const [loading, setLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const loginBgImage = PlaceHolderImages.find(img => img.id === 'login-bg');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -95,8 +99,18 @@ function LoginPageContent() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-secondary p-4">
-      <Card className="w-full max-w-md shadow-2xl">
+    <div className="relative flex min-h-screen items-center justify-center bg-secondary p-4">
+      {loginBgImage && (
+        <Image 
+          src={loginBgImage.imageUrl}
+          alt={loginBgImage.description}
+          fill
+          className="object-cover"
+          data-ai-hint={loginBgImage.imageHint}
+        />
+      )}
+      <div className="absolute inset-0 bg-black/50" />
+      <Card className="w-full max-w-md shadow-2xl z-10 bg-background/80 backdrop-blur-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-extrabold tracking-tight">
             {isSignUp ? 'Create an Account' : 'Sign In to MoneyWise'}
