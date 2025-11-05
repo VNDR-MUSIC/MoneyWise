@@ -6,6 +6,7 @@ import { initializeApp, getApps } from 'firebase-admin/app';
 import { headers } from 'next/headers';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import type { Chore, User } from '@/lib/types';
+import { z } from 'zod';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -23,10 +24,10 @@ async function verifyAdmin(): Promise<DecodedIdToken> {
         const userDoc = await db.collection('users').doc(decodedToken.uid).get();
         const userRole = userDoc.data()?.role;
 
-        if (userRole === 'admin' || userRole === 'superadmin') {
+        if (userRole === 'admin' || userRole === 'superadmin' || userRole === 'partner') {
             return decodedToken;
         }
-        throw new Error('Unauthorized: User is not an admin.');
+        throw new Error('Unauthorized: User is not an admin or partner.');
 
       } catch (error) {
         console.error('Error verifying ID token or role:', error);
@@ -100,4 +101,42 @@ export async function approveChore(choreId: string) {
     console.error('Error approving chore:', error);
     return { success: false, error: error.message };
   }
+}
+
+const createChoreSchema = z.object({
+    title: z.string().min(3),
+    description: z.string().optional(),
+    rewardVSD: z.coerce.number().min(0),
+});
+
+export async function createChore(formData: unknown) {
+    let adminUser;
+    try {
+        adminUser = await verifyAdmin();
+    } catch (e: any) {
+        return { success: false, error: e.message };
+    }
+
+    const result = createChoreSchema.safeParse(formData);
+    if (!result.success) {
+        return { success: false, error: 'Invalid chore data.' };
+    }
+    
+    const { title, description, rewardVSD } = result.data;
+    const partnerId = adminUser.uid; // The creator is the partner
+
+    try {
+        await db.collection('chores').add({
+            title,
+            description: description || '',
+            rewardVSD,
+            partnerId,
+            status: 'active',
+            recurring: false,
+        });
+        return { success: true };
+    } catch(error: any) {
+        console.error("Error creating chore: ", error);
+        return { success: false, error: "Failed to create chore in database."}
+    }
 }

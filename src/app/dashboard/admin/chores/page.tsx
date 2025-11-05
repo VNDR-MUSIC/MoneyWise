@@ -25,7 +25,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { approveChore } from "./actions";
-import { Check } from "lucide-react";
+import { Check, PlusCircle } from "lucide-react";
+import { CreateChoreDialog } from "@/components/create-chore-dialog";
 
 function ChoresSkeleton() {
     return (
@@ -47,6 +48,7 @@ export default function AdminChoresPage() {
     const firestore = useFirestore();
     const { toast } = useToast();
     const [submittingChoreId, setSubmittingChoreId] = useState<string | null>(null);
+    const [isCreateChoreOpen, setIsCreateChoreOpen] = useState(false);
 
     const choresQuery = useMemo(() => {
         if (!firestore) return null;
@@ -77,7 +79,7 @@ export default function AdminChoresPage() {
         return chores?.filter(c => c.status === status) || [];
     }
 
-    const renderTable = (data: Chore[]) => {
+    const renderTable = (data: Chore[], type: 'pending' | 'active' | 'approved') => {
         if (data.length === 0) {
             return <p className="p-6 text-center text-muted-foreground">No chores in this category.</p>;
         }
@@ -87,7 +89,7 @@ export default function AdminChoresPage() {
                 <TableHeader>
                     <TableRow>
                         <TableHead>Title</TableHead>
-                        <TableHead>User</TableHead>
+                        {type !== 'active' && <TableHead>User</TableHead>}
                         <TableHead className="text-right">Reward</TableHead>
                         <TableHead className="text-center">Status</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
@@ -97,7 +99,7 @@ export default function AdminChoresPage() {
                     {data.map((chore) => (
                         <TableRow key={chore.id}>
                             <TableCell className="font-medium">{chore.title}</TableCell>
-                            <TableCell>{chore.userName || 'N/A'}</TableCell>
+                            {type !== 'active' && <TableCell>{chore.userName || 'N/A'}</TableCell>}
                             <TableCell className="text-right font-mono">{chore.rewardVSD.toFixed(2)} VSD</TableCell>
                             <TableCell className="text-center">
                                 <Badge variant={
@@ -126,12 +128,22 @@ export default function AdminChoresPage() {
     }
 
     return (
+        <>
+        <CreateChoreDialog open={isCreateChoreOpen} onOpenChange={setIsCreateChoreOpen} />
         <Card>
             <CardHeader>
-                <CardTitle>Manage Chores</CardTitle>
-                <CardDescription>
-                    Review completed chores, approve rewards, and manage available tasks.
-                </CardDescription>
+                <div className="flex items-center justify-between">
+                    <div>
+                        <CardTitle>Manage Chores</CardTitle>
+                        <CardDescription>
+                            Review completed chores, approve rewards, and manage available tasks.
+                        </CardDescription>
+                    </div>
+                    <Button onClick={() => setIsCreateChoreOpen(true)}>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Create Chore
+                    </Button>
+                </div>
             </CardHeader>
             <CardContent>
                 <Tabs defaultValue="pending_approval">
@@ -141,16 +153,17 @@ export default function AdminChoresPage() {
                         <TabsTrigger value="approved">Approved History</TabsTrigger>
                     </TabsList>
                     <TabsContent value="pending_approval">
-                       {loading ? <ChoresSkeleton /> : renderTable(filteredChores('pending_approval'))}
+                       {loading ? <ChoresSkeleton /> : renderTable(filteredChores('pending_approval'), 'pending')}
                     </TabsContent>
                      <TabsContent value="active">
-                       {loading ? <ChoresSkeleton /> : renderTable(filteredChores('active'))}
+                       {loading ? <ChoresSkeleton /> : renderTable(filteredChores('active'), 'active')}
                     </TabsContent>
                     <TabsContent value="approved">
-                       {loading ? <ChoresSkeleton /> : renderTable(filteredChores('approved'))}
+                       {loading ? <ChoresSkeleton /> : renderTable(filteredChores('approved'), 'approved')}
                     </TabsContent>
                 </Tabs>
             </CardContent>
         </Card>
+        </>
     );
 }
