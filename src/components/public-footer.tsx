@@ -12,10 +12,10 @@ export default function PublicFooter() {
           <Link href="/faq" className="text-sm hover:underline">
             FAQ
           </Link>
-          <Link href="#" className="text-sm hover:underline">
+          <Link href="/terms" className="text-sm hover:underline">
             Terms of Service
           </Link>
-          <Link href="#" className="text-sm hover-underline">
+          <Link href="/privacy" className="text-sm hover-underline">
             Privacy Policy
           </Link>
           <Link href="/apply" className="text-sm hover:underline">
