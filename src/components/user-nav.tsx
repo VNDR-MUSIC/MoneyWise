@@ -22,8 +22,7 @@ export default function UserNav() {
   const { user, loading, signOut } = useUser();
   const router = useRouter();
 
-  // Mock role - in a real app, this would come from the user's Firestore document
-  const userRole = 'admin';
+  const isSuperAdmin = user?.uid === 'Qo5XDQqvLegs7MrkLd0NOvsJokr2';
 
   if (loading) {
     return <Skeleton className="h-10 w-10 rounded-full" />;
@@ -75,7 +74,7 @@ export default function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-         {userRole === 'admin' && (
+         {isSuperAdmin && (
           <>
             <DropdownMenuItem asChild>
                <Link href="/dashboard/admin">
