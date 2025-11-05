@@ -48,8 +48,9 @@ export type Chore = {
   rewardVSD: number;
   reward: number; // For backwards compatibility
   recurring: boolean;
-  status: 'active' | 'inactive' | 'completed' | 'approved';
+  status: 'active' | 'inactive' | 'pending_approval' | 'completed' | 'approved';
   userId?: string; // ID of user who completed it
+  userName?: string; // Name of user who completed it
 };
 
 export type LearningModule = {
