@@ -4,7 +4,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Responsive
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, GraduationCap, Users, Briefcase } from 'lucide-react';
+import { ArrowRight, GraduationCap, Users, Briefcase, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -55,15 +55,15 @@ export default function UseCasesPage() {
                     </p>
                     <ul className="mt-6 space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Boost student engagement with a rewards-based system.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Track individual and class-wide progress with a powerful admin dashboard.</span>
                         </li>
                          <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Customize learning modules and rewards to fit your curriculum.</span>
                         </li>
                     </ul>
@@ -72,12 +72,12 @@ export default function UseCasesPage() {
                     </Button>
                 </div>
                 <div className="grid gap-4">
-                    <Card>
-                         <CardHeader>
+                    <Card className="relative overflow-hidden">
+                         <CardHeader className="relative z-10">
                             <CardTitle>Student Engagement & Learning</CardTitle>
                             <CardDescription>See the impact of gamified learning on student participation and knowledge retention.</CardDescription>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="relative z-10">
                             <ResponsiveContainer width="100%" height={250}>
                                 <BarChart data={educationData}>
                                 <CartesianGrid strokeDasharray="3 3" />
@@ -90,10 +90,8 @@ export default function UseCasesPage() {
                                 </BarChart>
                             </ResponsiveContainer>
                         </CardContent>
+                        {educationImage && <Image src={educationImage.imageUrl} alt={educationImage.description} fill className="object-cover z-0 opacity-10" data-ai-hint={educationImage.imageHint} />}
                     </Card>
-                     {educationImage && <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                       <Image src={educationImage.imageUrl} alt={educationImage.description} fill className="object-cover" data-ai-hint={educationImage.imageHint} />
-                    </div>}
                 </div>
             </div>
         </section>
@@ -102,12 +100,12 @@ export default function UseCasesPage() {
         <section id="parents" className="bg-secondary py-20 md:py-24">
              <div className="container grid items-center gap-8 px-4 md:grid-cols-2 md:gap-16">
                  <div className="grid gap-4 md:order-last">
-                    <Card>
-                         <CardHeader>
+                    <Card className="relative overflow-hidden">
+                         <CardHeader className="relative z-10">
                             <CardTitle>Visualize Family Economy</CardTitle>
                             <CardDescription>Understand how your child earns and allocates their VSD tokens.</CardDescription>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="relative z-10">
                             <ResponsiveContainer width="100%" height={250}>
                                 <PieChart>
                                     <Pie data={parentData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
@@ -120,10 +118,8 @@ export default function UseCasesPage() {
                                 </PieChart>
                             </ResponsiveContainer>
                         </CardContent>
+                         {parentImage && <Image src={parentImage.imageUrl} alt={parentImage.description} fill className="object-cover z-0 opacity-10" data-ai-hint={parentImage.imageHint} />}
                     </Card>
-                    {parentImage && <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                       <Image src={parentImage.imageUrl} alt={parentImage.description} fill className="object-cover" data-ai-hint={parentImage.imageHint} />
-                    </div>}
                 </div>
                 <div>
                     <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-primary">
@@ -136,15 +132,15 @@ export default function UseCasesPage() {
                     </p>
                     <ul className="mt-6 space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Automate weekly allowances and create paid chores in seconds.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Gain visibility into your child's spending habits with a simple dashboard.</span>
                         </li>
                          <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Approve withdrawal requests to convert VSD tokens to real-world money or rewards.</span>
                         </li>
                     </ul>
@@ -169,15 +165,15 @@ export default function UseCasesPage() {
                     </p>
                     <ul className="mt-6 space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Increase motivation and drive for internal training initiatives.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Use the admin dashboard to track employee progress and manage token distribution.</span>
                         </li>
                          <li className="flex items-start gap-3">
-                            <CheckCircleIcon className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
                             <span>Design a flexible rewards catalog tailored to your company culture.</span>
                         </li>
                     </ul>
@@ -185,10 +181,9 @@ export default function UseCasesPage() {
                         <Link href="/apply">Contact Corporate Sales</Link>
                     </Button>
                 </div>
-                <div>
-                   {corporateImage && <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-                       <Image src={corporateImage.imageUrl} alt={corporateImage.description} fill className="object-cover" data-ai-hint={corporateImage.imageHint} />
-                    </div>}
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+                   {corporateImage && <Image src={corporateImage.imageUrl} alt={corporateImage.description} fill className="object-cover" data-ai-hint={corporateImage.imageHint} />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
                 </div>
             </div>
         </section>
@@ -211,24 +206,4 @@ export default function UseCasesPage() {
         </section>
     </>
   );
-}
-
-function CheckCircleIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-      <polyline points="22 4 12 14.01 9 11.01" />
-    </svg>
-  )
 }
