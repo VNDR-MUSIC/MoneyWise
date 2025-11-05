@@ -14,17 +14,25 @@ import {
 import { CreditCard, LogOut, Settings, User as UserIcon, LifeBuoy } from "lucide-react";
 import { useUser } from "@/firebase";
 import { Skeleton } from "./ui/skeleton";
+import { useRouter } from "next/navigation";
+
 
 export default function UserNav() {
-  const { user, loading } = useUser();
+  const { user, loading, signOut } = useUser();
+  const router = useRouter();
 
   if (loading) {
     return <Skeleton className="h-10 w-10 rounded-full" />;
   }
   
   if (!user) {
-    return null; // Or a login button
+    return <Button onClick={() => router.push('/login')}>Log In</Button>;
   }
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.push('/login');
+  };
   
   const userInitials = user.displayName?.split(' ').map(n => n[0]).join('') || user.email?.charAt(0).toUpperCase() || 'U';
 
@@ -67,7 +75,7 @@ export default function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleSignOut}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>

@@ -29,7 +29,7 @@ export default function Home() {
       title: 'For Parents',
       description: 'Teach your children the value of money, saving, and responsible spending in a controlled environment.',
       cta: 'Get Started',
-      href: '/dashboard',
+      href: '/login',
     },
     {
       icon: <Briefcase className="h-10 w-10 text-primary" />,
@@ -83,10 +83,10 @@ export default function Home() {
               <Link href="/apply">Become a Partner</Link>
             </Button>
             <Button variant="ghost" asChild>
-              <Link href="/dashboard">Log In</Link>
+              <Link href="/login">Log In</Link>
             </Button>
             <Button asChild>
-              <Link href="/dashboard">
+              <Link href="/login">
                 Get Started <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
