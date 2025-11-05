@@ -6,7 +6,7 @@ import SidebarNav from '@/components/sidebar-nav';
 import { Button } from '@/components/ui/button';
 import { PiggyBank, Settings, LogOut } from 'lucide-react';
 import Link from 'next/link';
-import { FirebaseClientProvider, useAuth } from '@/firebase/client-provider';
+import { FirebaseClientProvider, useAuth } from '@/firebase';
 import { useEffect } from 'react';
 import { signInAnonymously } from 'firebase/auth';
 
