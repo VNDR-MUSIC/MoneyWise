@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useUser, useCollection, useFirestore } from '@/firebase';
 import type { Transaction } from '@/lib/types';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection, query, orderBy, where } from 'firebase/firestore';
 import { useMemo } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -32,8 +32,9 @@ export default function TransactionsPage() {
   const transactionsQuery = useMemo(() => {
     if (!firestore || !authUser) return null;
     return query(
-      collection(firestore, 'users', authUser.uid, 'transactions'),
-      orderBy('date', 'desc')
+      collection(firestore, 'transactions'),
+      where('userId', '==', authUser.uid),
+      orderBy('timestamp', 'desc')
     );
   }, [firestore, authUser]);
 
@@ -65,13 +66,13 @@ export default function TransactionsPage() {
                   <TableCell className="hidden sm:table-cell">
                     <Badge variant="outline">{transaction.category}</Badge>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">{new Date(transaction.date).toLocaleDateString()}</TableCell>
+                  <TableCell className="hidden md:table-cell">{new Date(transaction.timestamp).toLocaleDateString()}</TableCell>
                   <TableCell
                     className={`text-right font-semibold ${
-                      transaction.type === 'credit' ? 'text-green-600' : 'text-destructive'
+                      transaction.type === 'deposit' ? 'text-green-600' : 'text-destructive'
                     }`}
                   >
-                     {transaction.type === 'credit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(Math.abs(transaction.amount)).replace('USD', 'VSD')}
+                     {transaction.type === 'deposit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(Math.abs(transaction.amount)).replace('USD', 'VSD')}
                   </TableCell>
                 </TableRow>
               ))}

@@ -45,24 +45,24 @@ export async function getAdvice() {
   }
   const user = userDoc.data() as User;
 
-  // Fetch real transaction history
+  // Fetch real transaction history from the top-level transactions collection
   const transactionsSnapshot = await db
-    .collection('users')
-    .doc(decodedToken.uid)
     .collection('transactions')
-    .orderBy('date', 'desc')
+    .where('userId', '==', decodedToken.uid)
+    .orderBy('timestamp', 'desc')
     .limit(50)
     .get();
   
   const transactions: Transaction[] = transactionsSnapshot.docs.map(doc => doc.data() as Transaction);
 
   const input = {
-    completedModules: completedModules,
+    completedModules: completedModules, // Still using mock data for this
     transactionHistory: JSON.stringify(transactions.map(t => ({ 
         amount: t.amount, 
+        type: t.type,
         category: t.category, 
         description: t.description, 
-        date: new Date(t.date).toLocaleDateString()
+        date: new Date(t.timestamp).toLocaleDateString()
     }))),
     currentBalance: user.balance,
   };

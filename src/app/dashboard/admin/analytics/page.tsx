@@ -4,7 +4,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Responsive
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCollection, useFirestore } from '@/firebase';
 import { useMemo } from 'react';
-import { collection } from 'firebase/firestore';
+import { collection, query } from 'firebase/firestore';
 import type { User } from '@/lib/types';
 import { transactions as mockTransactions } from '@/lib/data'; // Using mock data for transactions for now
 
@@ -16,7 +16,7 @@ export default function AdminAnalyticsPage() {
 
     const usersQuery = useMemo(() => {
         if (!firestore) return null;
-        return collection(firestore, 'users');
+        return query(collection(firestore, 'users'));
     }, [firestore]);
 
     const { data: allUsers, loading: usersLoading } = useCollection<User>(usersQuery);
@@ -26,7 +26,8 @@ export default function AdminAnalyticsPage() {
         
         const roleDistribution = allUsers.reduce((acc, user) => {
             if (user.role) {
-                acc[user.role] = (acc[user.role] || 0) + 1;
+                const role = user.role || 'end-user';
+                acc[role] = (acc[role] || 0) + 1;
             }
             return acc;
         }, {} as Record<string, number>);

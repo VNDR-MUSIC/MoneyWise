@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { useUser, useCollection, useFirestore, useDoc } from '@/firebase';
-import { collection, query, orderBy, limit, doc } from 'firebase/firestore';
+import { collection, query, orderBy, limit, doc, where } from 'firebase/firestore';
 import type { Transaction, User } from '@/lib/types';
 import { useMemo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -75,25 +75,49 @@ export default function StudentDashboardPage() {
   const firestore = useFirestore();
   const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
 
-  const transactionsQuery = useMemo(() => {
-    if (!firestore || !authUser) return null;
-    return query(
-      collection(firestore, 'users', authUser.uid, 'transactions'),
-      orderBy('date', 'desc'),
-      limit(5)
-    );
-  }, [firestore, authUser]);
-
   const userDocRef = useMemo(() => {
     if (!firestore || !authUser) return null;
     return doc(firestore, 'users', authUser.uid);
   }, [firestore, authUser]);
 
   const { data: user, loading: userLoading } = useDoc<User>(userDocRef);
+
+  const transactionsQuery = useMemo(() => {
+    if (!firestore || !authUser) return null;
+    return query(
+      collection(firestore, 'transactions'),
+      where('userId', '==', authUser.uid),
+      orderBy('timestamp', 'desc'),
+      limit(5)
+    );
+  }, [firestore, authUser]);
+
   const { data: transactions, loading: transactionsLoading } = useCollection<Transaction>(transactionsQuery);
 
-  const choresCompleted = transactions?.filter(t => t.category === 'Chores').length ?? 0;
-  const rewardsEarned = transactions?.filter(t => t.category === 'Rewards').length ?? 0;
+  const choresCompletedQuery = useMemo(() => {
+    if (!firestore || !authUser) return null;
+    return query(
+      collection(firestore, 'transactions'),
+      where('userId', '==', authUser.uid),
+      where('category', '==', 'Chores')
+    );
+  }, [firestore, authUser]);
+
+  const { data: choreTransactions } = useCollection(choresCompletedQuery);
+  const choresCompleted = choreTransactions?.length ?? 0;
+
+  const rewardsEarnedQuery = useMemo(() => {
+    if (!firestore || !authUser) return null;
+    return query(
+      collection(firestore, 'transactions'),
+      where('userId', '==', authUser.uid),
+      where('category', '==', 'Rewards')
+    );
+  }, [firestore, authUser]);
+
+  const { data: rewardTransactions } = useCollection(rewardsEarnedQuery);
+  const rewardsEarned = rewardTransactions?.length ?? 0;
+
 
   const isLoading = authLoading || userLoading;
 
@@ -205,8 +229,8 @@ export default function StudentDashboardPage() {
                   <TableRow key={transaction.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className={`p-2 rounded-full ${transaction.type === 'credit' ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50'}`}>
-                           <Banknote className={`size-5 ${transaction.type === 'credit' ? 'text-green-600' : 'text-red-500'}`} />
+                        <div className={`p-2 rounded-full ${transaction.type === 'deposit' ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50'}`}>
+                           <Banknote className={`size-5 ${transaction.type === 'deposit' ? 'text-green-600' : 'text-red-500'}`} />
                         </div>
                         <div>
                             <div className="font-medium">{transaction.description}</div>
@@ -218,12 +242,12 @@ export default function StudentDashboardPage() {
                     </TableCell>
                     <TableCell
                       className={`hidden text-right font-semibold sm:table-cell ${
-                        transaction.type === 'credit' ? 'text-green-600' : 'text-destructive'
+                        transaction.type === 'deposit' ? 'text-green-600' : 'text-destructive'
                       }`}
                     >
-                      {transaction.type === 'credit' ? '+' : ''}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(transaction.amount)}
+                      {transaction.type === 'deposit' ? '+' : ''}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(transaction.amount)}
                     </TableCell>
-                     <TableCell className="hidden text-right md:table-cell">{new Date(transaction.date).toLocaleDateString()}</TableCell>
+                     <TableCell className="hidden text-right md:table-cell">{new Date(transaction.timestamp).toLocaleDateString()}</TableCell>
                      <TableCell className="text-right">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
