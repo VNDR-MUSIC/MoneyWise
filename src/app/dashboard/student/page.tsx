@@ -9,8 +9,9 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { useUser, useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy, limit } from 'firebase/firestore';
 import type { Transaction, User } from '@/lib/types';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { RequestWithdrawalDialog } from '@/components/request-withdrawal-dialog';
 
 function BalanceSkeleton() {
   return (
@@ -72,6 +73,7 @@ function RecentTransactionsSkeleton() {
 export default function StudentDashboardPage() {
   const { user: authUser, loading: authLoading } = useUser();
   const firestore = useFirestore();
+  const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
 
   const transactionsQuery = useMemo(() => {
     if (!firestore || !authUser) return null;
@@ -115,6 +117,8 @@ export default function StudentDashboardPage() {
   }
 
   return (
+    <>
+    <RequestWithdrawalDialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen} user={user} />
     <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
       <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3 xl:col-span-4 xl:grid-cols-4">
           <Card className="sm:col-span-2 xl:col-span-2 bg-gradient-to-br from-primary/90 to-primary text-primary-foreground shadow-lg">
@@ -130,8 +134,8 @@ export default function StudentDashboardPage() {
                 <Button asChild size="lg" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border">
                     <Link href="#"><Send className="mr-2"/>Transfer</Link>
                 </Button>
-                <Button asChild size="lg" variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border">
-                    <Link href="#"><Landmark className="mr-2"/>Deposit</Link>
+                <Button size="lg" variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsWithdrawDialogOpen(true)}>
+                    <Landmark className="mr-2"/>Withdraw
                 </Button>
             </CardFooter>
         </Card>
@@ -247,5 +251,6 @@ export default function StudentDashboardPage() {
         </Card>
       </div>
     </div>
+    </>
   );
 }

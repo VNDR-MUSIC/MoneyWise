@@ -62,7 +62,7 @@
         },
         "category": {
           "type": "string",
-          "enum": ["Rewards", "Chores", "Transfer", "Purchase", "Deposit", "Payroll", "Interest"]
+          "enum": ["Rewards", "Chores", "Transfer", "Purchase", "Deposit", "Payroll", "Interest", "Withdrawal"]
         },
         "userId": {
           "type": "string",
@@ -99,6 +99,49 @@
         }
       },
       "required": ["title", "reward", "status", "userId"]
+    },
+    "withdrawalRequest": {
+      "title": "Withdrawal Request",
+      "description": "A user's request to withdraw VSD tokens.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user making the request."
+        },
+        "userName": {
+          "type": "string",
+          "description": "The name of the user making the request."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of VSD tokens requested for withdrawal."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "The current status of the withdrawal request."
+        },
+        "requestedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the request was submitted."
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the request was reviewed by an admin."
+        },
+        "reviewerId": {
+          "type": "string",
+          "description": "The UID of the admin who reviewed the request."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Admin notes regarding the approval or rejection."
+        }
+      },
+      "required": ["userId", "userName", "amount", "status", "requestedAt"]
     }
   },
   "auth": {
@@ -122,6 +165,12 @@
         "$ref": "#/entities/chore"
       },
       "description": "A user's assigned chores."
+    },
+    "/withdrawalRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/withdrawalRequest"
+      },
+      "description": "Stores all withdrawal requests from users across all sub-organizations."
     }
   }
 }

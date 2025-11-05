@@ -14,7 +14,7 @@ export type Transaction = {
   description: string;
   amount: number;
   type: 'debit' | 'credit';
-  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit' | 'Payroll' | 'Interest';
+  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit' | 'Payroll' | 'Interest' | 'Withdrawal';
   userId: string;
 };
 
@@ -26,4 +26,16 @@ export type Chore = {
   status: 'pending' | 'completed' | 'approved';
   userId: string;
   assignerId?: string;
+};
+
+export type WithdrawalRequest = {
+    id: string;
+    userId: string;
+    userName: string;
+    amount: number;
+    status: 'pending' | 'approved' | 'rejected';
+    requestedAt: string; // ISO string
+    reviewedAt?: string; // ISO string
+    reviewerId?: string;
+    notes?: string;
 };
