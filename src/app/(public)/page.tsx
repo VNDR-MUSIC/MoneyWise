@@ -2,74 +2,47 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Home() {
-  const heroSlides = PlaceHolderImages.filter(img => img.id.startsWith('hero-'));
-  const useCases = [
-    {
-      icon: <GraduationCap className="h-10 w-10 text-primary" />,
-      title: 'For Educational Institutions',
-      description: 'Integrate our platform into your curriculum to provide students with hands-on financial experience in a safe, controlled environment.',
-      cta: 'Learn More',
-      href: '/use-cases',
-    },
-    {
-      icon: <Users className="h-10 w-10 text-primary" />,
-      title: 'For Parents',
-      description: 'Teach your children the value of money, saving, and responsible spending. Manage allowances and chores with ease.',
-      cta: 'Learn More',
-      href: '/use-cases',
-    },
-    {
-      icon: <Briefcase className="h-10 w-10 text-primary" />,
-      title: 'For Corporate Training',
-      description: 'Utilize our rewards system for employee training programs, incentivizing learning, development, and performance.',
-      cta: 'Learn More',
-      href: '/use-cases',
-    },
-  ];
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-1');
+  const forParentsImage = PlaceHolderImages.find(img => img.id === 'hero-5');
+  const forEducationImage = PlaceHolderImages.find(img => img.id === 'hero-3');
+  const forCorporateImage = PlaceHolderImages.find(img => img.id === 'hero-7');
 
   const platformFeatures = [
     {
-      icon: <Landmark className="h-8 w-8 text-accent" />,
+      icon: <Landmark className="h-8 w-8 text-primary" />,
       title: 'Private Token Economies',
-      description: 'Create and manage your own virtual currency (VSD tokens) for your school, family, or company.',
+      description: 'Create and manage your own virtual currency for your school, family, or company.',
     },
     {
-        icon: <ShieldCheck className="h-8 w-8 text-accent" />,
+        icon: <ShieldCheck className="h-8 w-8 text-primary" />,
         title: 'Sub-Admin Dashboards',
-        description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity within their group.',
+        description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
     },
     {
-      icon: <BookOpen className="h-8 w-8 text-accent" />,
+      icon: <BookOpen className="h-8 w-8 text-primary" />,
       title: 'Interactive Learning Modules',
       description: 'Engaging lessons on budgeting, saving, and investing that can be tied to token rewards.',
     },
     {
-      icon: <BarChart className="h-8 w-8 text-accent" />,
+      icon: <BarChart className="h-8 w-8 text-primary" />,
       title: 'Real-time Analytics',
-      description: 'Dashboards for parents and educators to track progress, spending habits, and learning milestones.',
+      description: 'Dashboards to track progress, spending habits, and learning milestones.',
     },
     {
-      icon: <Bot className="h-8 w-8 text-accent" />,
+      icon: <Bot className="h-8 w-8 text-primary" />,
       title: 'AI-Powered Advisor',
-      description: 'Personalized tips and goals for users to improve their financial habits, based on their own activity.',
+      description: 'Personalized tips and goals to improve financial habits, based on activity.',
     },
     {
-        icon: <HandCoins className="h-8 w-8 text-accent" />,
-        title: 'Customizable Rewards System',
-        description: 'Define your own system for rewards, chores, payroll, and even interest to simulate a real-world economy.',
+        icon: <HandCoins className="h-8 w-8 text-primary" />,
+        title: 'Customizable Rewards',
+        description: 'Define your own system for rewards, chores, and payroll to simulate a real economy.',
     },
   ];
   
@@ -81,7 +54,7 @@ export default function Home() {
         avatar: "https://picsum.photos/seed/12/100/100"
       },
       {
-        quote: "As a parent, this is the tool I've been waiting for. My kids are finally learning to budget their allowance, and I can easily track their chores and spending.",
+        quote: "As a parent, this is the tool I\'ve been waiting for. My kids are finally learning to budget their allowance, and I can easily track their chores and spending.",
         name: "Jane Doe",
         title: "Parent",
         avatar: "https://picsum.photos/seed/11/100/100"
@@ -95,157 +68,103 @@ export default function Home() {
   ]
 
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
+      <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative w-full py-20 md:py-32 lg:py-40">
-          <div className="container mx-auto px-4 text-center md:px-6">
-            <div className="max-w-3xl mx-auto">
+        <section className="relative bg-secondary/30">
+          <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center py-20 md:py-32">
+            <div className="space-y-6 text-center lg:text-left">
               <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-                The All-in-One Platform for Financial Literacy & Rewards
+                Empower Your Community with a Private Economy.
               </h1>
-              <p className="mt-6 text-lg text-muted-foreground md:text-xl">
-                Empower students, children, or employees with real-world financial skills. Or, use our robust platform to build a custom rewards program for your organization.
+              <p className="max-w-2xl mx-auto lg:mx-0 text-lg text-muted-foreground md:text-xl">
+                The all-in-one platform to teach financial literacy, manage rewards, and build engagement using your own virtual currency.
               </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Button size="lg" asChild>
                   <Link href="/apply">
-                    Become a Partner <ArrowRight className="ml-2 h-4 w-4" />
+                    Become a Partner <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                 <Button size="lg" variant="outline" asChild>
+                <Button size="lg" variant="outline" asChild>
                   <Link href="/dashboard">
                     Explore Student Demo
                   </Link>
                 </Button>
               </div>
             </div>
-          </div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background to-secondary opacity-50" />
-        </section>
-        
-        {/* Carousel Section */}
-        <section className="py-12 bg-secondary">
-            <div className="container mx-auto">
-                <Carousel
-                opts={{
-                    align: 'start',
-                    loop: true,
-                }}
-                className="w-full"
-                >
-                <CarouselContent>
-                    {heroSlides.map((slide) => (
-                    <CarouselItem key={slide.id} className="md:basis-1/2 lg:basis-1/3">
-                        <div className="p-1">
-                        <Card className="overflow-hidden">
-                            <CardContent className="relative flex aspect-video items-center justify-center p-0">
-                            <Image
-                                src={slide.imageUrl}
-                                alt={slide.description}
-                                fill
-                                className="object-cover"
-                                data-ai-hint={slide.imageHint}
-                            />
-                            </CardContent>
-                        </Card>
-                        </div>
-                    </CarouselItem>
-                    ))}
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden sm:flex" />
-                <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden sm:flex" />
-                </Carousel>
+            <div className="relative h-64 lg:h-auto lg:aspect-square rounded-2xl overflow-hidden shadow-2xl">
+              {heroImage && (
+                 <Image
+                    src={heroImage.imageUrl}
+                    alt={heroImage.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={heroImage.imageHint}
+                />
+              )}
+               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
             </div>
+          </div>
         </section>
 
-
-        {/* Who It's For Section */}
+        {/* Use Cases Section */}
         <section className="py-20 md:py-32">
-          <div className="container mx-auto px-4 md:px-6">
-            <h2 className="mb-12 text-center text-3xl font-bold tracking-tighter md:text-4xl">
-              A Flexible Platform for Every Need
-            </h2>
-            <div className="grid gap-8 md:grid-cols-3">
-              {useCases.map((feature, index) => (
-                <Card key={index} className="flex flex-col items-center p-8 text-center shadow-lg hover:shadow-xl transition-shadow">
-                  <div className="mb-4 rounded-full bg-primary/10 p-4">{feature.icon}</div>
-                  <h3 className="text-xl font-bold">{feature.title}</h3>
-                  <p className="mt-2 flex-1 text-muted-foreground">{feature.description}</p>
-                   <div className="mt-6">
-                    <Button asChild variant="outline">
-                      <Link href={feature.href}>{feature.cta}</Link>
-                    </Button>
-                  </div>
-                </Card>
-              ))}
-            </div>
+          <div className="container mx-auto text-center">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">A Flexible Platform for Every Goal</h2>
+            <p className="mt-4 max-w-3xl mx-auto text-muted-foreground md:text-lg">
+              Whether you're educating students, managing household chores, or incentivizing employees, MoneyWise adapts to your needs.
+            </p>
           </div>
-        </section>
-        
-        {/* How it works */}
-        <section className="py-20 md:py-32 bg-secondary">
-            <div className="container mx-auto px-4 md:px-6 text-center">
-                 <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
-                    Get Started in 3 Simple Steps
-                </h2>
-                <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-lg">
-                    Launch your own private financial ecosystem with ease.
-                </p>
-                <div className="relative mt-12 grid gap-8 md:grid-cols-3">
-                    <div className="absolute left-0 right-0 top-1/2 hidden -translate-y-1/2 md:block">
-                        <svg className="w-full h-1" preserveAspectRatio="none" viewBox="0 0 100 1">
-                            <path d="M 0,0.5 L 100,0.5" stroke="hsl(var(--border))" strokeWidth="2" strokeDasharray="8, 8"/>
-                        </svg>
-                    </div>
-                    <div className="relative flex flex-col items-center gap-4 p-6 rounded-lg bg-background shadow-lg">
-                        <div className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-xl">1</div>
-                        <h3 className="text-xl font-bold">Apply to Partner</h3>
-                        <p className="text-muted-foreground">Submit your application with your use case. We'll contact you to finalize the details and pricing.</p>
-                    </div>
-                     <div className="relative flex flex-col items-center gap-4 p-6 rounded-lg bg-background shadow-lg">
-                        <div className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-xl">2</div>
-                        <h3 className="text-xl font-bold">Customize Your Program</h3>
-                        <p className="text-muted-foreground">Use your admin dashboard to add users, set up chores, create learning modules, and define rewards.</p>
-                    </div>
-                     <div className="relative flex flex-col items-center gap-4 p-6 rounded-lg bg-background shadow-lg">
-                        <div className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-xl">3</div>
-                        <h3 className="text-xl font-bold">Launch & Empower</h3>
-                        <p className="text-muted-foreground">Onboard your users and start teaching financial literacy or incentivizing performance with VSD tokens.</p>
-                    </div>
-                </div>
-                 <Button size="lg" asChild className="mt-12">
-                  <Link href="/apply">
-                    Apply Today <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-            </div>
+          <div className="container mx-auto mt-12 grid gap-8 md:grid-cols-3">
+            <Card className="overflow-hidden group text-left">
+              <CardHeader>
+                <GraduationCap className="h-10 w-10 text-primary mb-4" />
+                <CardTitle className="text-2xl">For Education</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
+                {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} width={600} height={400} className="mt-6 rounded-lg object-cover aspect-video grayscale group-hover:grayscale-0 transition-all" data-ai-hint={forEducationImage.imageHint} />}
+              </CardContent>
+            </Card>
+             <Card className="overflow-hidden group text-left">
+              <CardHeader>
+                <Users className="h-10 w-10 text-primary mb-4" />
+                <CardTitle className="text-2xl">For Parents</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
+                 {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} width={600} height={400} className="mt-6 rounded-lg object-cover aspect-video grayscale group-hover:grayscale-0 transition-all" data-ai-hint={forParentsImage.imageHint} />}
+              </CardContent>
+            </Card>
+             <Card className="overflow-hidden group text-left">
+              <CardHeader>
+                <Briefcase className="h-10 w-10 text-primary mb-4" />
+                <CardTitle className="text-2xl">For Business</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
+                 {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} width={600} height={400} className="mt-6 rounded-lg object-cover aspect-video grayscale group-hover:grayscale-0 transition-all" data-ai-hint={forCorporateImage.imageHint} />}
+              </CardContent>
+            </Card>
+          </div>
         </section>
 
         {/* Platform Features Section */}
-        <section className="py-20 md:py-32">
-          <div className="container mx-auto grid items-center gap-12 px-4 md:grid-cols-2 md:px-6">
-            <div className="space-y-4">
-              <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">Powerful Features</div>
-              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
-                A Complete Toolkit for Financial Education and Engagement
-              </h2>
-              <p className="text-muted-foreground md:text-lg">
-                Our platform provides everything you need to create a robust learning environment or an effective rewards program. Partners get a dedicated sub-admin dashboard to manage their own users, tokens, and rewards.
+        <section className="py-20 md:py-32 bg-secondary/30">
+          <div className="container mx-auto">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">A Complete Toolkit for Success</h2>
+              <p className="mt-4 max-w-3xl mx-auto text-muted-foreground md:text-lg">
+                MoneyWise provides everything you need to create, manage, and scale your own financial ecosystem.
               </p>
-               <div className="pt-4">
-                <Button size="lg" asChild>
-                  <Link href="/apply">
-                    Become a Partner <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
             </div>
-            <div className="grid gap-8">
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {platformFeatures.map((feature, index) => (
-                <div key={index} className="flex items-start gap-4">
-                  <div className="rounded-full bg-background p-3 shadow">{feature.icon}</div>
+                <div key={index} className="flex items-start gap-4 p-4 rounded-lg hover:bg-background/50 transition-colors">
+                  <div className="flex-shrink-0 mt-1">{feature.icon}</div>
                   <div>
-                    <h3 className="text-lg font-semibold">{feature.title}</h3>
+                    <h3 className="text-lg font-bold">{feature.title}</h3>
                     <p className="text-muted-foreground">{feature.description}</p>
                   </div>
                 </div>
@@ -253,20 +172,59 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
+        {/* How it works */}
+        <section className="py-20 md:py-32">
+            <div className="container mx-auto text-center">
+                 <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
+                    Get Started in Minutes
+                </h2>
+                <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-lg">
+                    Launch your private financial ecosystem in three simple steps.
+                </p>
+                <div className="relative mt-16 grid gap-8 md:grid-cols-3">
+                    <div className="absolute left-0 right-0 top-1/2 hidden -translate-y-1/2 md:block">
+                        <svg className="w-full h-1" preserveAspectRatio="none" viewBox="0 0 100 1">
+                            <path d="M 0,0.5 L 100,0.5" stroke="hsl(var(--border))" strokeWidth="2" strokeDasharray="8, 8"/>
+                        </svg>
+                    </div>
+                    <div className="relative flex flex-col items-center gap-4 p-6">
+                        <div className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-2xl mb-4 border-8 border-background">1</div>
+                        <h3 className="text-xl font-bold">Apply to Partner</h3>
+                        <p className="text-muted-foreground">Submit your application with your use case. We'll contact you to finalize the details.</p>
+                    </div>
+                     <div className="relative flex flex-col items-center gap-4 p-6">
+                        <div className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-2xl mb-4 border-8 border-background">2</div>
+                        <h3 className="text-xl font-bold">Customize Your Program</h3>
+                        <p className="text-muted-foreground">Use your admin dashboard to add users, set up rewards, and define the rules of your economy.</p>
+                    </div>
+                     <div className="relative flex flex-col items-center gap-4 p-6">
+                        <div className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-2xl mb-4 border-8 border-background">3</div>
+                        <h3 className="text-xl font-bold">Launch & Empower</h3>
+                        <p className="text-muted-foreground">Onboard your users and start teaching financial literacy or incentivizing performance.</p>
+                    </div>
+                </div>
+                 <Button size="lg" asChild className="mt-12">
+                  <Link href="/apply">
+                    Apply Today <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+            </div>
+        </section>
 
          {/* Testimonials */}
-        <section className="bg-secondary py-20 md:py-32">
+        <section className="bg-secondary/30 py-20 md:py-32">
             <div className="container mx-auto px-4 md:px-6">
                 <h2 className="mb-12 text-center text-3xl font-bold tracking-tighter md:text-4xl">
                     Trusted by Educators, Parents, and Businesses
                 </h2>
                 <div className="grid gap-8 md:grid-cols-3">
                     {testimonials.map((testimonial) => (
-                        <Card key={testimonial.name} className="flex flex-col">
+                        <Card key={testimonial.name} className="flex flex-col bg-background/50">
                             <CardContent className="pt-6 flex-1">
-                                <p className="text-muted-foreground">"{testimonial.quote}"</p>
+                                <p className="text-lg text-foreground">"{testimonial.quote}"</p>
                             </CardContent>
-                            <CardHeader className="flex-row items-center gap-4">
+                            <CardHeader className="flex-row items-center gap-4 pt-4">
                                 <Image src={testimonial.avatar} alt={testimonial.name} width={48} height={48} className="rounded-full" data-ai-hint="person portrait" />
                                 <div>
                                     <CardTitle className="text-base">{testimonial.name}</CardTitle>
@@ -278,6 +236,7 @@ export default function Home() {
                 </div>
             </div>
         </section>
-    </>
+      </main>
+    </div>
   );
 }
