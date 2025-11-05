@@ -51,11 +51,11 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
           <SidebarNav />
         </SidebarContent>
         <SidebarFooter className="p-4 flex-col gap-2">
-           <Button variant="outline" className="w-full justify-start gap-2">
+           <Button variant="sidebar-outline" className="w-full justify-start gap-2">
               <Settings className="size-4" />
               <span className="group-data-[collapsible=icon]:hidden">Settings</span>
            </Button>
-           <Button variant="outline" className="w-full justify-start gap-2" onClick={handleSignOut}>
+           <Button variant="sidebar-outline" className="w-full justify-start gap-2" onClick={handleSignOut}>
               <LogOut className="size-4" />
               <span className="group-data-[collapsible=icon]:hidden">Log Out</span>
            </Button>
