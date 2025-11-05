@@ -1,32 +1,42 @@
 'use client';
 
-import { SidebarProvider, Sidebar, SidebarInset, SidebarHeader, SidebarContent, SidebarFooter } from '@/components/ui/sidebar';
-import Header from '@/components/header';
-import SidebarNav from '@/components/sidebar-nav';
-import { Button } from '@/components/ui/button';
-import { PiggyBank, Settings, LogOut } from 'lucide-react';
-import Link from 'next/link';
 import { FirebaseClientProvider, useUser } from '@/firebase';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
+import type { User } from '@/lib/types';
 
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useUser();
   const router = useRouter();
-  const { signOut } = useUser();
-  
+
   useEffect(() => {
-    if (!loading && !user) {
+    if (loading) return; // Wait for user status to be determined
+
+    if (!user) {
       router.push('/login');
+      return;
     }
+
+    // This is where we can check for user profile data from Firestore
+    // For now, we'll use a placeholder role determination.
+    const userRole = (user as any).role || (user.uid === 'Qo5XDQqvLegs7MrkLd0NOvsJokr2' ? 'admin' : 'student');
+
+    if (userRole === 'admin') {
+      // If user is admin and not already in the admin section, redirect.
+      if (!window.location.pathname.startsWith('/dashboard/admin')) {
+        router.replace('/dashboard/admin');
+      }
+    } else {
+       // If user is student and not already in the student section, redirect.
+       if (!window.location.pathname.startsWith('/dashboard/student')) {
+        router.replace('/dashboard/student');
+      }
+    }
+
   }, [user, loading, router]);
 
-  const handleSignOut = async () => {
-    await signOut();
-    router.push('/login');
-  }
 
   if (loading || !user) {
     return (
@@ -36,39 +46,8 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
     );
   }
 
-  return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader className="p-4">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <PiggyBank className="size-8 text-sidebar-primary" />
-            <h2 className="text-xl font-bold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-              MoneyWise
-            </h2>
-          </Link>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarNav />
-        </SidebarContent>
-        <SidebarFooter className="p-4 flex-col gap-2">
-           <Button variant="sidebar-outline" className="w-full justify-start gap-2">
-              <Settings className="size-4" />
-              <span className="group-data-[collapsible=icon]:hidden">Settings</span>
-           </Button>
-           <Button variant="sidebar-outline" className="w-full justify-start gap-2" onClick={handleSignOut}>
-              <LogOut className="size-4" />
-              <span className="group-data-[collapsible=icon]:hidden">Log Out</span>
-           </Button>
-        </SidebarFooter>
-      </Sidebar>
-      <SidebarInset>
-        <Header />
-        <main className="p-4 sm:p-6 bg-muted/30 min-h-[calc(100vh-4rem)]">
-          {children}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
-  );
+  // The children will be either the student or admin layout
+  return <>{children}</>;
 }
 
 

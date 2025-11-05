@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CreditCard, LogOut, Settings, User as UserIcon, LifeBuoy, Shield } from "lucide-react";
+import { LogOut, Settings, User as UserIcon, LifeBuoy, Shield } from "lucide-react";
 import { useUser } from "@/firebase";
 import { Skeleton } from "./ui/skeleton";
 import { useRouter } from "next/navigation";

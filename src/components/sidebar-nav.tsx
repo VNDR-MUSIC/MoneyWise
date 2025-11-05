@@ -20,7 +20,7 @@ export default function SidebarNav() {
             <SidebarMenuItem key={item.label}>
                 <SidebarMenuButton
                     asChild
-                    isActive={item.href === '/dashboard/student' ? pathname === item.href : pathname.startsWith(item.href)}
+                    isActive={pathname === item.href}
                     tooltip={item.label}
                 >
                     <Link href={item.href}>

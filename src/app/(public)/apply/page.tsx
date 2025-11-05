@@ -3,8 +3,8 @@ import { ApplyForm } from '@/components/apply-form';
 
 export default function ApplyPage() {
   return (
-    <div className="min-h-screen bg-secondary">
-      <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div className="py-12 sm:py-16 lg:py-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl">
           <Card>
             <CardHeader className="text-center">
