@@ -1,0 +1,120 @@
+'use client';
+
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { allUsers, transactions } from '@/lib/data'; // Using mock data for now
+
+const roleDistribution = allUsers.reduce((acc, user) => {
+  acc[user.role] = (acc[user.role] || 0) + 1;
+  return acc;
+}, {} as Record<string, number>);
+
+const roleData = Object.keys(roleDistribution).map(role => ({
+  name: role.charAt(0).toUpperCase() + role.slice(1),
+  value: roleDistribution[role],
+}));
+
+const transactionData = transactions.reduce((acc, tx) => {
+    const month = new Date(tx.date).toLocaleString('default', { month: 'short' });
+    let monthEntry = acc.find(m => m.month === month);
+    if (!monthEntry) {
+        monthEntry = { month, credit: 0, debit: 0 };
+        acc.push(monthEntry);
+    }
+    if (tx.type === 'credit') {
+        monthEntry.credit += tx.amount;
+    } else {
+        monthEntry.debit += tx.amount;
+    }
+    return acc;
+}, [] as { month: string; credit: number; debit: number }[]).reverse();
+
+
+const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))'];
+
+export default function AdminAnalyticsPage() {
+
+    const totalUsers = allUsers.length;
+    const totalBalance = allUsers.reduce((sum, user) => sum + user.balance, 0);
+
+
+  return (
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+      <Card>
+        <CardHeader>
+          <CardTitle>Total Users</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="text-4xl font-bold">{totalUsers}</div>
+          <p className="text-xs text-muted-foreground">managed in your organization</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Total VSD in Circulation</CardTitle>
+        </CardHeader>
+        <CardContent>
+        <div className="text-4xl font-bold">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(totalBalance).replace('USD', 'VSD')}</div>
+        <p className="text-xs text-muted-foreground">across all managed user wallets</p>
+        </CardContent>
+      </Card>
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>Transaction Volume</CardTitle>
+          <CardDescription>Total credits vs. debits over time.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={transactionData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="month" />
+              <YAxis />
+              <Tooltip
+                contentStyle={{
+                    background: 'hsl(var(--background))',
+                    border: '1px solid hsl(var(--border))',
+                }}
+              />
+              <Legend />
+              <Bar dataKey="credit" fill="hsl(var(--chart-2))" name="Credits" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="debit" fill="hsl(var(--destructive))" name="Debits" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>User Role Distribution</CardTitle>
+          <CardDescription>Breakdown of user roles in your organization.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex items-center justify-center">
+          <ResponsiveContainer width="100%" height={300}>
+            <PieChart>
+              <Pie
+                data={roleData}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                outerRadius={100}
+                fill="#8884d8"
+                dataKey="value"
+              >
+                {roleData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip 
+                contentStyle={{
+                    background: 'hsl(var(--background))',
+                    border: '1px solid hsl(var(--border))',
+                }}
+              />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
