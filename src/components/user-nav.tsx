@@ -12,23 +12,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LogOut, Settings, User as UserIcon, LifeBuoy, Shield } from "lucide-react";
-import { useUser } from "@/firebase";
+import { useUser, useDoc, useFirestore } from "@/firebase";
 import { Skeleton } from "./ui/skeleton";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { doc } from "firebase/firestore";
+import type { User } from "@/lib/types";
 
 
 export default function UserNav() {
-  const { user, loading, signOut } = useUser();
+  const { user: authUser, loading: authLoading, signOut } = useUser();
+  const firestore = useFirestore();
   const router = useRouter();
 
-  const isSuperAdmin = user?.uid === 'Qo5XDQqvLegs7MrkLd0NOvsJokr2';
+  const userDocRef = authUser ? doc(firestore!, 'users', authUser.uid) : null;
+  const { data: userProfile, loading: profileLoading } = useDoc<User>(userDocRef);
+
+  const loading = authLoading || profileLoading;
 
   if (loading) {
     return <Skeleton className="h-10 w-10 rounded-full" />;
   }
   
-  if (!user) {
+  if (!authUser || !userProfile) {
     return <Button onClick={() => router.push('/login')}>Log In</Button>;
   }
 
@@ -37,14 +43,15 @@ export default function UserNav() {
     router.push('/login');
   };
   
-  const userInitials = user.displayName?.split(' ').map(n => n[0]).join('') || user.email?.charAt(0).toUpperCase() || 'U';
+  const userInitials = userProfile.name?.split(' ').map(n => n[0]).join('') || userProfile.email?.charAt(0).toUpperCase() || 'U';
+  const isAdmin = userProfile.role === 'admin' || userProfile.role === 'superadmin';
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10 border-2 border-primary/20">
-            <AvatarImage src={user.photoURL || ''} alt={user.displayName || ''} data-ai-hint="person portrait" />
+            <AvatarImage src={userProfile.avatarUrl || ''} alt={userProfile.name || ''} data-ai-hint="person portrait" />
             <AvatarFallback>{userInitials}</AvatarFallback>
           </Avatar>
         </Button>
@@ -52,9 +59,9 @@ export default function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user.displayName || 'Anonymous User'}</p>
+            <p className="text-sm font-medium leading-none">{userProfile.name || 'Anonymous User'}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              {user.email || 'No email provided'}
+              {userProfile.email || 'No email provided'}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -74,7 +81,7 @@ export default function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-         {isSuperAdmin && (
+         {isAdmin && (
           <>
             <DropdownMenuItem asChild>
                <Link href="/dashboard/admin">

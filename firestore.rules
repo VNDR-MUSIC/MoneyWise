@@ -1,72 +1,114 @@
-/**
- * @fileoverview Firestore Security Rules for the application.
- *
- * Core Philosophy:
- * This ruleset enforces a user-ownership model. Users can only access their own
- * documents within subcollections like transactions and chores. Public user
- * profile data is readable by any authenticated user but only writable by the owner.
- * Admin roles have broader access for management.
- */
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // =================================
+    // Helper Functions
+    // =================================
+
+    // Is the user authenticated?
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Is the user the owner of the document?
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
 
-    // A user is an admin if their UID matches the designated super admin UID.
+    // Does the user have a specific role in their user document?
+    function hasRole(role) {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+    
+    // Check for multiple roles
+    function hasAnyRole(roles) {
+      let userRole = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+      return userRole in roles;
+    }
+
     function isSuperAdmin() {
-      return request.auth.uid == "Qo5XDQqvLegs7MrkLd0NOvsJokr2";
+      return hasRole('superadmin');
     }
 
     function isAdmin() {
-        // In a real multi-tenant app, this would check a 'role' field.
-        // For now, only the super admin is an admin.
-        return isSuperAdmin();
+      return hasAnyRole(['admin', 'superadmin']);
+    }
+    
+    // When creating a user, does the incoming data match the auth uid?
+    function isCreatingOwnUser() {
+      return request.auth.uid == request.resource.data.uid;
+    }
+    
+    // When updating a user, are we trying to change a protected field?
+    function isAttemptingToChangeProtectedField() {
+       let protectedFields = ['role', 'balances', 'balance'];
+       return request.resource.data.keys().diff(resource.data.keys()).hasAny(protectedFields);
     }
 
-    /**
-     * @description Controls access to user profiles.
-     * Profiles are public to read for any authenticated user, but only the
-     * owner can write to their own profile. Admins can read any profile.
-     */
-    match /users/{userId} {
-      allow get: if request.auth != null;
-      allow list: if isAdmin();
-      allow create: if isOwner(userId) && request.resource.data.uid == request.auth.uid;
-      // Admins can update user balances, students cannot update their own balance directly.
-      allow update: if isOwner(userId) && request.resource.data.keys().diff(resource.data.keys()).intersection(['balance']).size() == 0 || isAdmin();
-      allow delete: if isOwner(userId);
+    // =================================
+    // Collection Rules
+    // =================================
 
-      /**
-       * @description Controls access to a user's transactions.
-       * Only the user can read their own transactions. Writing is handled by trusted
-       * server-side logic (Cloud Functions or Admin SDK actions) for security.
-       */
+    // --- Users Collection ---
+    // Public user data. Users can read most profiles, but only write their own.
+    // Admins have broader permissions.
+    match /users/{userId} {
+      allow get: if isAuthenticated();
+      allow list: if isAdmin();
+      allow create: if isCreatingOwnUser();
+      allow update: if (isOwner(userId) && !isAttemptingToChangeProtectedField()) || isAdmin();
+      allow delete: if isOwner(userId) || isSuperAdmin();
+
+      // --- Transactions Subcollection ---
+      // Users can only view their own transactions. Transactions are created by server-side logic (Cloud Functions/Admin SDK).
       match /transactions/{transactionId} {
         allow read: if isOwner(userId);
-        allow write: if isAdmin(); // Only admins can create/update/delete transactions directly
+        allow list: if isOwner(userId);
+        allow write: if isAdmin(); // Only backend can write
       }
 
-      /**
-       * @description Controls access to a user's chores.
-       * Only the user can read or update their own chores.
-       */
+      // --- Chores Subcollection ---
+      // Users can read and update their own assigned chores. Admins can manage all chores.
       match /chores/{choreId} {
          allow read, write: if isOwner(userId) || isAdmin(); 
       }
     }
 
-    /**
-     * @description Controls access to withdrawal requests.
-     * Users can create their own requests. Admins can list, read, and update (approve/reject)
-     * any request. Users can only read their own requests.
-     */
+    // --- Partners Collection ---
+    // Only Super Admins can manage partner data.
+    match /partners/{partnerId} {
+      allow get, list, write: if isSuperAdmin();
+    }
+    
+    // --- Transactions Collection (Top-Level) ---
+    // This could be for a global transaction log, accessible only by admins.
+    match /transactions/{transactionId} {
+       allow get, list, write: if isAdmin();
+    }
+
+    // --- Chores Collection (Top-Level) ---
+    // Template chores created by partners/admins. Any user can read them.
+    match /chores/{choreId} {
+      allow get: if isAuthenticated();
+      allow list: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // --- Learning Modules Collection ---
+    // All users can read learning content. Admins can create/edit it.
+    match /learningModules/{moduleId} {
+      allow get, list: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // --- Withdrawal Requests Collection ---
+    // Users can create requests for themselves. Admins can read all and update status.
     match /withdrawalRequests/{requestId} {
-       allow get: if request.auth != null && (isAdmin() || isOwner(request.resource.data.userId));
+       allow get: if isAuthenticated() && (isAdmin() || isOwner(resource.data.userId));
        allow list: if isAdmin();
-       allow create: if request.auth != null && isOwner(request.resource.data.userId);
+       allow create: if isAuthenticated() && isOwner(request.resource.data.userId);
        allow update: if isAdmin(); // Only admins can approve/reject
        allow delete: if false; // Requests should be archived, not deleted.
     }
