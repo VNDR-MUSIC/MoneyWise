@@ -2,12 +2,12 @@
   "entities": {
     "user": {
       "title": "User",
-      "description": "A user of the application.",
+      "description": "An end-user of the platform (e.g., student, child).",
       "type": "object",
       "properties": {
         "uid": {
           "type": "string",
-          "description": "The user's unique ID."
+          "description": "The user's unique ID from Firebase Authentication."
         },
         "email": {
           "type": "string",
@@ -25,12 +25,31 @@
         },
         "role": {
           "type": "string",
-          "enum": ["student", "parent", "teacher", "admin", "superadmin"],
+          "enum": ["student", "parent", "teacher", "admin", "superadmin", "partner", "end-user"],
           "description": "The user's role in the application."
         },
-        "balance": {
-          "type": "number",
-          "description": "The user's VSD token balance."
+        "balances": {
+            "type": "object",
+            "description": "The user's VSD token balances.",
+            "properties": {
+                "savings": { "type": "number" },
+                "spending": { "type": "number" },
+                "investments": { "type": "number" }
+            }
+        },
+        "badges": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Array of badge IDs the user has earned."
+        },
+        "lastLogin": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp of the user's last login."
+        },
+        "streak": {
+            "type": "number",
+            "description": "User's login or activity streak."
         },
         "status": {
             "type": "string",
@@ -40,65 +59,69 @@
       },
       "required": ["uid", "email", "role", "status"]
     },
+    "partner": {
+        "title": "Partner",
+        "description": "A partner organization or individual (sub-admin).",
+        "type": "object",
+        "properties": {
+            "uid": { "type": "string", "description": "The partner's unique ID (maps to a user UID)." },
+            "users": { "type": "array", "items": { "type": "string" }, "description": "Array of end-user UIDs managed by this partner." },
+            "totalVSDIssued": { "type": "number" },
+            "totalVSDWithdrawn": { "type": "number" },
+            "centralBankBalance": { "type": "number", "description": "The partner's pool of VSD tokens to be distributed." }
+        },
+        "required": ["uid", "centralBankBalance"]
+    },
     "transaction": {
       "title": "Transaction",
       "description": "Represents a movement of VSD tokens.",
       "type": "object",
       "properties": {
-        "date": {
+        "fromUid": { "type": "string", "description": "UID of the sender ('bank' for issuance)." },
+        "toUid": { "type": "string", "description": "UID of the receiver ('bank' for deductions)." },
+        "amount": { "type": "number" },
+        "type": {
+          "type": "string",
+          "enum": ["deposit", "deduction", "reward", "withdrawal", "transfer", "interest"]
+        },
+        "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "completed"]
+        },
+        "timestamp": {
           "type": "string",
           "format": "date-time",
           "description": "Timestamp of the transaction."
         },
-        "description": {
-          "type": "string"
-        },
-        "amount": {
-          "type": "number"
-        },
-        "type": {
-          "type": "string",
-          "enum": ["debit", "credit"]
-        },
-        "category": {
-          "type": "string",
-          "enum": ["Rewards", "Chores", "Transfer", "Purchase", "Deposit", "Payroll", "Interest", "Withdrawal"]
-        },
-        "userId": {
-          "type": "string",
-          "description": "The UID of the user this transaction belongs to."
-        }
+        "description": { "type": "string" }
       },
-      "required": ["date", "description", "amount", "type", "category", "userId"]
+      "required": ["fromUid", "toUid", "amount", "type", "status", "timestamp"]
     },
     "chore": {
       "title": "Chore",
       "description": "A task that can be completed for a reward.",
       "type": "object",
       "properties": {
-        "title": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "reward": {
-          "type": "number"
-        },
-        "status": {
-          "type": "string",
-          "enum": ["pending", "completed", "approved"]
-        },
-        "userId": {
-          "type": "string",
-          "description": "The UID of the user this chore is assigned to."
-        },
-        "assignerId": {
-          "type": "string",
-          "description": "The UID of the user who assigned the chore (e.g., a parent)."
-        }
+        "partnerId": { "type": "string", "description": "The ID of the partner who created the chore." },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "rewardVSD": { "type": "number" },
+        "recurring": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "inactive", "completed", "approved"] }
       },
-      "required": ["title", "reward", "status", "userId"]
+      "required": ["partnerId", "title", "rewardVSD", "status"]
+    },
+    "learningModule": {
+      "title": "Learning Module",
+      "description": "An educational module that can be completed for points.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "pointsReward": { "type": "number" },
+        "completedBy": { "type": "array", "items": { "type": "string" }, "description": "Array of UIDs of users who have completed the module." }
+      },
+      "required": ["title", "pointsReward"]
     },
     "withdrawalRequest": {
       "title": "Withdrawal Request",
@@ -135,10 +158,6 @@
         "reviewerId": {
           "type": "string",
           "description": "The UID of the admin who reviewed the request."
-        },
-        "notes": {
-          "type": "string",
-          "description": "Admin notes regarding the approval or rejection."
         }
       },
       "required": ["userId", "userName", "amount", "status", "requestedAt"]
@@ -154,23 +173,33 @@
       },
       "description": "Stores public information about a user."
     },
-    "/users/{userId}/transactions/{transactionId}": {
+    "/partners/{partnerId}": {
+      "schema": {
+        "$ref": "#/entities/partner"
+      },
+      "description": "Stores information about partner organizations."
+    },
+    "/transactions/{transactionId}": {
       "schema": {
         "$ref": "#/entities/transaction"
       },
-      "description": "A user's transaction history."
+      "description": "A log of all transactions in the system."
     },
-    "/users/{userId}/chores/{choreId}": {
+    "/chores/{choreId}": {
       "schema": {
         "$ref": "#/entities/chore"
       },
-      "description": "A user's assigned chores."
+      "description": "List of available chores created by partners."
+    },
+    "/learningModules/{moduleId}": {
+        "schema": { "$ref": "#/entities/learningModule" },
+        "description": "List of available learning modules."
     },
     "/withdrawalRequests/{requestId}": {
       "schema": {
         "$ref": "#/entities/withdrawalRequest"
       },
-      "description": "Stores all withdrawal requests from users across all sub-organizations."
+      "description": "Stores all withdrawal requests from users."
     }
   }
 }

@@ -1,33 +1,64 @@
 export type User = {
-  id: string;
-  uid: string;
+  id: string; // Document ID
+  uid: string; // Firebase Auth UID
   name: string;
   email: string;
-  avatarUrl: string;
-  role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin';
-  balance: number;
+  avatarUrl?: string;
+  role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin' | 'partner' | 'end-user';
+  balances: {
+    spending: number;
+    savings: number;
+    investments: number;
+  };
+  balance: number; // For backwards compatibility, will be removed
+  badges?: string[];
+  lastLogin?: string;
+  streak?: number;
   status: 'active' | 'suspended';
 };
 
+export type Partner = {
+    id: string; // Document ID, should match a user UID
+    uid: string;
+    users: string[]; // array of end-user UIDs
+    totalVSDIssued: number;
+    totalVSDWithdrawn: number;
+    centralBankBalance: number;
+}
+
 export type Transaction = {
   id: string;
-  date: string; // Should be ISO string
+  fromUid: string;
+  toUid: string;
+  date: string; // Maintained for compatibility, prefer timestamp
+  timestamp: string; // ISO string
   description: string;
   amount: number;
-  type: 'debit' | 'credit';
-  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit' | 'Payroll' | 'Interest' | 'Withdrawal';
-  userId: string;
+  type: 'deposit' | 'deduction' | 'reward' | 'withdrawal' | 'transfer' | 'interest';
+  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit' | 'Payroll' | 'Interest' | 'Withdrawal'; // For UI filtering
+  status: 'pending' | 'approved' | 'rejected' | 'completed';
+  userId: string; // Maintained for compatibility
 };
 
 export type Chore = {
   id: string;
+  partnerId: string;
   title: string;
   description: string;
-  reward: number;
-  status: 'pending' | 'completed' | 'approved';
-  userId: string;
-  assignerId?: string;
+  rewardVSD: number;
+  reward: number; // For backwards compatibility
+  recurring: boolean;
+  status: 'active' | 'inactive' | 'completed' | 'approved';
+  userId?: string; // ID of user who completed it
 };
+
+export type LearningModule = {
+    id: string;
+    title: string;
+    description: string;
+    pointsReward: number;
+    completedBy: string[];
+}
 
 export type WithdrawalRequest = {
     id: string;
