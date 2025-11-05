@@ -15,13 +15,10 @@ import { Label } from '@/components/ui/label';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore } from '@/firebase';
-import { collection, addDoc } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { User } from '@/lib/types';
-import { errorEmitter } from '@/firebase/error-emitter';
-import { FirestorePermissionError } from '@/firebase/errors';
+import { createWithdrawalRequest } from '@/app/dashboard/student/withdrawals/actions';
 
 interface RequestWithdrawalDialogProps {
   open: boolean;
@@ -35,7 +32,6 @@ const formSchema = z.object({
 
 export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWithdrawalDialogProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const firestore = useFirestore();
   const { toast } = useToast();
 
   const {
@@ -51,7 +47,7 @@ export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWit
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    if (!firestore || !user) return;
+    if (!user) return;
     if (data.amount > user.balance) {
         toast({
             variant: "destructive",
@@ -62,36 +58,25 @@ export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWit
     }
 
     setIsSubmitting(true);
-    const requestData = {
-        userId: user.id,
-        userName: user.name,
-        amount: data.amount,
-        status: 'pending' as const,
-        requestedAt: new Date().toISOString(),
-    };
+    
+    const result = await createWithdrawalRequest({ amount: data.amount });
 
-    const collectionRef = collection(firestore, 'withdrawalRequests');
-
-    addDoc(collectionRef, requestData)
-        .then(() => {
-            toast({
-                title: 'Request Submitted',
-                description: `Your withdrawal request for ${data.amount} VSD has been submitted for approval.`,
-            });
-            reset();
-            onOpenChange(false);
-        })
-        .catch(async (serverError) => {
-            const permissionError = new FirestorePermissionError({
-                path: 'withdrawalRequests',
-                operation: 'create',
-                requestResourceData: requestData
-            });
-            errorEmitter.emit('permission-error', permissionError);
-        })
-        .finally(() => {
-            setIsSubmitting(false);
+    if (result.success) {
+        toast({
+            title: 'Request Submitted',
+            description: `Your withdrawal request for ${data.amount} VSD has been submitted for approval.`,
         });
+        reset();
+        onOpenChange(false);
+    } else {
+         toast({
+            variant: 'destructive',
+            title: 'Request Failed',
+            description: result.error || 'An unknown error occurred.',
+        });
+    }
+
+    setIsSubmitting(false);
   };
 
   return (

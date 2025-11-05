@@ -5,6 +5,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { z } from 'zod';
 import { headers } from 'next/headers';
+import type { DecodedIdToken } from 'firebase-admin/auth';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -13,8 +14,6 @@ if (getApps().length === 0) {
 const db = getFirestore();
 const auth = getAuth();
 
-const SUPER_ADMIN_UID = 'Qo5XDQqvLegs7MrkLd0NOvsJokr2';
-
 const transactionSchema = z.object({
     userId: z.string(),
     amount: z.number(),
@@ -22,28 +21,32 @@ const transactionSchema = z.object({
     category: z.enum(['Rewards', 'Chores', 'Transfer', 'Purchase', 'Deposit', 'Payroll', 'Interest', 'Withdrawal']),
 });
 
-async function verifySuperAdmin() {
+async function verifyAdmin(): Promise<DecodedIdToken> {
     const authorization = headers().get('Authorization');
     if (authorization?.startsWith('Bearer ')) {
       const idToken = authorization.split('Bearer ')[1];
       try {
         const decodedToken = await auth.verifyIdToken(idToken);
-        if (decodedToken.uid !== SUPER_ADMIN_UID) {
-          throw new Error('Unauthorized');
+        const userDoc = await db.collection('users').doc(decodedToken.uid).get();
+        const userRole = userDoc.data()?.role;
+
+        if (userRole === 'admin' || userRole === 'superadmin') {
+            return decodedToken;
         }
-        return true;
+        throw new Error('Unauthorized: User is not an admin.');
+
       } catch (error) {
-        console.error('Error verifying ID token:', error);
+        console.error('Error verifying ID token or role:', error);
         throw new Error('Unauthorized');
       }
     }
-    throw new Error('Unauthorized');
+    throw new Error('Unauthorized: No token provided.');
 }
 
 
 export async function makeTransaction(formData: unknown) {
   try {
-    await verifySuperAdmin();
+    await verifyAdmin();
   } catch(e: any) {
     return { success: false, error: e.message };
   }
@@ -57,7 +60,7 @@ export async function makeTransaction(formData: unknown) {
   const { userId, amount, description, category } = result.data;
   
   const userRef = db.collection('users').doc(userId);
-  const transactionRef = userRef.collection('transactions');
+  const transactionCollectionRef = db.collection('transactions');
 
   try {
     // Use a Firestore transaction to ensure atomicity
@@ -67,7 +70,8 @@ export async function makeTransaction(formData: unknown) {
             throw new Error('User not found');
         }
 
-        const newBalance = (userDoc.data()?.balance || 0) + amount;
+        const currentBalance = userDoc.data()?.balance || 0;
+        const newBalance = currentBalance + amount;
 
         if (newBalance < 0) {
             throw new Error('Insufficient funds for this deduction.');
@@ -76,13 +80,19 @@ export async function makeTransaction(formData: unknown) {
         // 1. Update user's balance
         t.update(userRef, { balance: newBalance });
 
-        // 2. Create a new transaction document
-        t.set(transactionRef.doc(), {
+        // 2. Create a new transaction document in the top-level collection
+        const newTransactionRef = transactionCollectionRef.doc();
+        t.set(newTransactionRef, {
+            id: newTransactionRef.id,
+            timestamp: new Date().toISOString(),
             date: new Date().toISOString(),
             description,
             amount: Math.abs(amount),
-            type: amount > 0 ? 'credit' : 'debit',
+            type: amount > 0 ? 'deposit' : 'deduction',
+            status: 'completed',
             category,
+            fromUid: 'bank', // Or admin UID
+            toUid: userId,
             userId,
         });
     });

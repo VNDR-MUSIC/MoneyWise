@@ -4,6 +4,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { headers } from 'next/headers';
+import type { DecodedIdToken } from 'firebase-admin/auth';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -12,31 +13,32 @@ if (getApps().length === 0) {
 const db = getFirestore();
 const auth = getAuth();
 
-const SUPER_ADMIN_UID = 'Qo5XDQqvLegs7MrkLd0NOvsJokr2';
-
-
-async function verifySuperAdmin() {
+async function verifyAdmin(): Promise<DecodedIdToken> {
     const authorization = headers().get('Authorization');
     if (authorization?.startsWith('Bearer ')) {
       const idToken = authorization.split('Bearer ')[1];
       try {
         const decodedToken = await auth.verifyIdToken(idToken);
-        if (decodedToken.uid !== SUPER_ADMIN_UID) {
-          throw new Error('Unauthorized');
+        const userDoc = await db.collection('users').doc(decodedToken.uid).get();
+        const userRole = userDoc.data()?.role;
+
+        if (userRole === 'admin' || userRole === 'superadmin') {
+            return decodedToken;
         }
-        return decodedToken;
+        throw new Error('Unauthorized: User is not an admin.');
+
       } catch (error) {
-        console.error('Error verifying ID token:', error);
+        console.error('Error verifying ID token or role:', error);
         throw new Error('Unauthorized');
       }
     }
-    throw new Error('Unauthorized');
+    throw new Error('Unauthorized: No token provided.');
 }
 
 export async function updateWithdrawalRequest(requestId: string, status: 'approved' | 'rejected') {
   let adminUser;
   try {
-    adminUser = await verifySuperAdmin();
+    adminUser = await verifyAdmin();
   } catch (e: any) {
     return { success: false, error: e.message };
   }
@@ -44,6 +46,8 @@ export async function updateWithdrawalRequest(requestId: string, status: 'approv
   const requestRef = db.collection('withdrawalRequests').doc(requestId);
 
   try {
+    // In a real transaction, you would run this as a DB transaction
+    // to deduct the balance from the user's account if approved.
     await requestRef.update({
       status,
       reviewedAt: new Date().toISOString(),
