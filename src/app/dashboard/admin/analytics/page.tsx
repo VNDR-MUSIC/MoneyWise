@@ -2,40 +2,62 @@
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { allUsers, transactions } from '@/lib/data'; // Using mock data for now
-
-const roleDistribution = allUsers.reduce((acc, user) => {
-  acc[user.role] = (acc[user.role] || 0) + 1;
-  return acc;
-}, {} as Record<string, number>);
-
-const roleData = Object.keys(roleDistribution).map(role => ({
-  name: role.charAt(0).toUpperCase() + role.slice(1),
-  value: roleDistribution[role],
-}));
-
-const transactionData = transactions.reduce((acc, tx) => {
-    const month = new Date(tx.date).toLocaleString('default', { month: 'short' });
-    let monthEntry = acc.find(m => m.month === month);
-    if (!monthEntry) {
-        monthEntry = { month, credit: 0, debit: 0 };
-        acc.push(monthEntry);
-    }
-    if (tx.type === 'credit') {
-        monthEntry.credit += tx.amount;
-    } else {
-        monthEntry.debit += tx.amount;
-    }
-    return acc;
-}, [] as { month: string; credit: number; debit: number }[]).reverse();
+import { useCollection, useFirestore } from '@/firebase';
+import { useMemo } from 'react';
+import { collection } from 'firebase/firestore';
+import type { User } from '@/lib/types';
+import { transactions as mockTransactions } from '@/lib/data'; // Using mock data for transactions for now
 
 
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))'];
 
 export default function AdminAnalyticsPage() {
+    const firestore = useFirestore();
 
-    const totalUsers = allUsers.length;
-    const totalBalance = allUsers.reduce((sum, user) => sum + user.balance, 0);
+    const usersQuery = useMemo(() => {
+        if (!firestore) return null;
+        return collection(firestore, 'users');
+    }, [firestore]);
+
+    const { data: allUsers, loading: usersLoading } = useCollection<User>(usersQuery);
+
+    const { roleData, totalUsers, totalBalance } = useMemo(() => {
+        if (!allUsers) return { roleData: [], totalUsers: 0, totalBalance: 0 };
+        
+        const roleDistribution = allUsers.reduce((acc, user) => {
+            if (user.role) {
+                acc[user.role] = (acc[user.role] || 0) + 1;
+            }
+            return acc;
+        }, {} as Record<string, number>);
+
+        const roleData = Object.keys(roleDistribution).map(role => ({
+            name: role.charAt(0).toUpperCase() + role.slice(1),
+            value: roleDistribution[role],
+        }));
+        
+        const totalUsers = allUsers.length;
+        const totalBalance = allUsers.reduce((sum, user) => sum + (user.balance || 0), 0);
+
+        return { roleData, totalUsers, totalBalance };
+
+    }, [allUsers]);
+
+    // TODO: Replace with live aggregate query when available
+    const transactionData = mockTransactions.reduce((acc, tx) => {
+        const month = new Date(tx.date).toLocaleString('default', { month: 'short' });
+        let monthEntry = acc.find(m => m.month === month);
+        if (!monthEntry) {
+            monthEntry = { month, credit: 0, debit: 0 };
+            acc.push(monthEntry);
+        }
+        if (tx.type === 'credit') {
+            monthEntry.credit += tx.amount;
+        } else {
+            monthEntry.debit += tx.amount;
+        }
+        return acc;
+    }, [] as { month: string; credit: number; debit: number }[]).reverse();
 
 
   return (
@@ -45,7 +67,7 @@ export default function AdminAnalyticsPage() {
           <CardTitle>Total Users</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-4xl font-bold">{totalUsers}</div>
+          <div className="text-4xl font-bold">{usersLoading ? '...' : totalUsers}</div>
           <p className="text-xs text-muted-foreground">managed in your organization</p>
         </CardContent>
       </Card>
@@ -54,14 +76,14 @@ export default function AdminAnalyticsPage() {
           <CardTitle>Total VSD in Circulation</CardTitle>
         </CardHeader>
         <CardContent>
-        <div className="text-4xl font-bold">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(totalBalance).replace('USD', 'VSD')}</div>
+        <div className="text-4xl font-bold">{usersLoading ? '...' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(totalBalance).replace('USD', 'VSD')}</div>
         <p className="text-xs text-muted-foreground">across all managed user wallets</p>
         </CardContent>
       </Card>
       <Card className="md:col-span-2">
         <CardHeader>
           <CardTitle>Transaction Volume</CardTitle>
-          <CardDescription>Total credits vs. debits over time.</CardDescription>
+          <CardDescription>Total credits vs. debits over time (using demo data).</CardDescription>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
@@ -88,6 +110,7 @@ export default function AdminAnalyticsPage() {
           <CardDescription>Breakdown of user roles in your organization.</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-center">
+            {usersLoading ? <div className="h-[300px] w-full flex items-center justify-center">Loading...</div> : (
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -113,6 +136,7 @@ export default function AdminAnalyticsPage() {
               <Legend />
             </PieChart>
           </ResponsiveContainer>
+            )}
         </CardContent>
       </Card>
     </div>

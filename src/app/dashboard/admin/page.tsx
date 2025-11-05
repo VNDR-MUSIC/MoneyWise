@@ -24,22 +24,54 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu"
-import { allUsers } from "@/lib/data"; // Using mock data for now
 import { Input } from "@/components/ui/input";
 import { useState, useMemo } from "react";
 import type { User } from "@/lib/types";
+import { useCollection, useFirestore } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { Skeleton } from "@/components/ui/skeleton";
+
+function UserManagementSkeleton() {
+    return (
+        <div className="space-y-2">
+            {[...Array(5)].map((_, i) => (
+                <div key={i} className="flex items-center justify-between p-4 border rounded-md">
+                    <div className="flex items-center gap-4">
+                        <Skeleton className="h-10 w-10 rounded-full" />
+                        <div className="space-y-1">
+                            <Skeleton className="h-5 w-40" />
+                            <Skeleton className="h-4 w-32" />
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <Skeleton className="h-6 w-20" />
+                        <Skeleton className="h-6 w-24" />
+                        <Skeleton className="h-8 w-8" />
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
 
   
 export default function AdminUserManagementPage() {
-    // In a real app, you would fetch users associated with this sub-admin
-    const [users, setUsers] = useState<User[]>(allUsers);
+    const firestore = useFirestore();
     const [searchTerm, setSearchTerm] = useState('');
 
+    // In a real app, this query would be filtered by organization/sub-admin
+    const usersQuery = useMemo(() => {
+        if (!firestore) return null;
+        return collection(firestore, 'users');
+    }, [firestore]);
+    
+    const { data: users, loading } = useCollection<User>(usersQuery);
+
     const filteredUsers = useMemo(() => {
-        if (!searchTerm) return users;
+        if (!searchTerm || !users) return users;
         return users.filter(user => 
-            user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            user.email.toLowerCase().includes(searchTerm.toLowerCase())
+            (user.name && user.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+            (user.email && user.email.toLowerCase().includes(searchTerm.toLowerCase()))
         );
     }, [users, searchTerm]);
 
@@ -71,6 +103,7 @@ export default function AdminUserManagementPage() {
             </div>
         </CardHeader>
         <CardContent>
+            {loading ? <UserManagementSkeleton /> : (
           <Table>
             <TableHeader>
               <TableRow>
@@ -84,11 +117,11 @@ export default function AdminUserManagementPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredUsers.map((user) => (
+              {filteredUsers?.map((user) => (
               <TableRow key={user.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <div className="font-medium">{user.name}</div>
+                    <div className="font-medium">{user.name || 'N/A'}</div>
                     <div className="hidden text-sm text-muted-foreground md:inline">
                       {user.email}
                     </div>
@@ -100,7 +133,7 @@ export default function AdminUserManagementPage() {
                 <TableCell className="hidden md:table-cell">
                   <Badge variant={user.status === 'active' ? "secondary" : "destructive"}>{user.status}</Badge>
                 </TableCell>
-                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(user.balance).replace('USD', 'VSD')}</TableCell>
+                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(user.balance || 0).replace('USD', 'VSD')}</TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -124,6 +157,10 @@ export default function AdminUserManagementPage() {
               ))}
             </TableBody>
           </Table>
+            )}
+             {!loading && filteredUsers?.length === 0 && (
+                <p className="p-6 text-center text-muted-foreground">No users found.</p>
+            )}
         </CardContent>
       </Card>
     )

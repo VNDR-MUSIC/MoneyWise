@@ -10,7 +10,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Bank, ShieldCheck, TrendingUp, HandCoins } from 'lucide-react';
+import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, TrendingUp, HandCoins } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -42,7 +42,7 @@ export default function Home() {
 
   const platformFeatures = [
     {
-      icon: <Bank className="h-8 w-8 text-accent" />,
+      icon: <Landmark className="h-8 w-8 text-accent" />,
       title: 'Private Token Economies',
       description: 'Create and manage your own virtual currency (VSD tokens) for your school, family, or company.',
     },
