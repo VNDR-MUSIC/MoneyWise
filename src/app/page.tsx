@@ -237,7 +237,7 @@ export default function Home() {
                 <div className="relative mt-12 grid gap-8 md:grid-cols-3">
                     <div className="absolute left-0 right-0 top-1/2 hidden -translate-y-1/2 md:block">
                         <svg className="w-full h-1" preserveAspectRatio="none" viewBox="0 0 100 1">
-                            <path d="M 0,0.5 L 100,0.5" stroke="hsl(var(--border))" stroke-width="2" stroke-dasharray="8, 8"/>
+                            <path d="M 0,0.5 L 100,0.5" stroke="hsl(var(--border))" strokeWidth="2" strokeDasharray="8, 8"/>
                         </svg>
                     </div>
                     <div className="relative flex flex-col items-center gap-4 p-6 rounded-lg bg-background shadow-lg">
@@ -349,3 +349,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
