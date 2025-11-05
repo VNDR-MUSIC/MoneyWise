@@ -21,16 +21,22 @@ export default function Home() {
       icon: <GraduationCap className="h-10 w-10 text-primary" />,
       title: 'For Educational Institutions',
       description: 'Integrate our platform into your curriculum to provide students with hands-on financial experience.',
+      cta: 'Apply Now',
+      href: '/apply',
     },
     {
       icon: <Users className="h-10 w-10 text-primary" />,
       title: 'For Parents',
       description: 'Teach your children the value of money, saving, and responsible spending in a controlled environment.',
+      cta: 'Get Started',
+      href: '/dashboard',
     },
     {
       icon: <Briefcase className="h-10 w-10 text-primary" />,
       title: 'For Corporate Training',
       description: 'Utilize our rewards system for employee training programs, incentivizing learning and development.',
+      cta: 'Contact Us',
+      href: '/apply',
     },
   ];
 
@@ -74,6 +80,9 @@ export default function Home() {
           </Link>
           <div className="flex items-center gap-4">
             <Button variant="ghost" asChild>
+              <Link href="/apply">Become a Partner</Link>
+            </Button>
+            <Button variant="ghost" asChild>
               <Link href="/dashboard">Log In</Link>
             </Button>
             <Button asChild>
@@ -91,15 +100,20 @@ export default function Home() {
           <div className="container mx-auto px-4 text-center md:px-6">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-                Financial Literacy for the Next Generation
+                The All-in-One Platform for Financial Literacy & Rewards
               </h1>
               <p className="mt-6 text-lg text-muted-foreground md:text-xl">
-                A powerful platform for teaching financial responsibility and a versatile rewards system for any organization.
+                Empower students, children, or employees with real-world financial skills. Or, use our robust platform to build a custom rewards program for your organization.
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center gap-4">
                 <Button size="lg" asChild>
+                  <Link href="/apply">
+                    Become a Partner <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                 <Button size="lg" variant="outline" asChild>
                   <Link href="/dashboard">
-                    Explore Platform <ArrowRight className="ml-2 h-4 w-4" />
+                    Explore Student Demo
                   </Link>
                 </Button>
               </div>
@@ -156,6 +170,11 @@ export default function Home() {
                   <div className="mb-4 rounded-full bg-primary/10 p-4">{feature.icon}</div>
                   <h3 className="text-xl font-bold">{feature.title}</h3>
                   <p className="mt-2 text-muted-foreground">{feature.description}</p>
+                   <div className="mt-6">
+                    <Button asChild>
+                      <Link href={feature.href}>{feature.cta}</Link>
+                    </Button>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -170,8 +189,15 @@ export default function Home() {
                 Powerful Tools for Financial Education
               </h2>
               <p className="text-muted-foreground md:text-lg">
-                Our platform provides everything you need to create a robust learning environment or an effective rewards program.
+                Our platform provides everything you need to create a robust learning environment or an effective rewards program. Partners get a dedicated sub-admin dashboard to manage their own users, tokens, and rewards.
               </p>
+               <div className="pt-4">
+                <Button size="lg" asChild>
+                  <Link href="/apply">
+                    Apply to be a Partner <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
             <div className="grid gap-8">
               {platformFeatures.map((feature, index) => (
@@ -197,6 +223,9 @@ export default function Home() {
             </Link>
             <Link href="#" className="text-sm hover:underline">
               Privacy Policy
+            </Link>
+             <Link href="/apply" className="text-sm hover:underline">
+              Contact Us
             </Link>
           </nav>
         </div>
