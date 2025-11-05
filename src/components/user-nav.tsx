@@ -11,15 +11,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CreditCard, LogOut, Settings, User as UserIcon, LifeBuoy } from "lucide-react";
+import { CreditCard, LogOut, Settings, User as UserIcon, LifeBuoy, Shield } from "lucide-react";
 import { useUser } from "@/firebase";
 import { Skeleton } from "./ui/skeleton";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 
 export default function UserNav() {
   const { user, loading, signOut } = useUser();
   const router = useRouter();
+
+  // Mock role - in a real app, this would come from the user's Firestore document
+  const userRole = 'admin';
 
   if (loading) {
     return <Skeleton className="h-10 w-10 rounded-full" />;
@@ -57,13 +61,11 @@ export default function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>
-            <UserIcon className="mr-2 h-4 w-4" />
-            <span>Profile</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <CreditCard className="mr-2 h-4 w-4" />
-            <span>Billing</span>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/student/profile">
+              <UserIcon className="mr-2 h-4 w-4" />
+              <span>Student Profile</span>
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />
@@ -75,6 +77,17 @@ export default function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+         {userRole === 'admin' && (
+          <>
+            <DropdownMenuItem asChild>
+               <Link href="/dashboard/admin">
+                <Shield className="mr-2 h-4 w-4" />
+                <span>Admin Dashboard</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         <DropdownMenuItem onClick={handleSignOut}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>

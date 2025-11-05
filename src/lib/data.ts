@@ -35,6 +35,14 @@ export const adminUser: User = {
   balance: 0,
 };
 
+// For the admin dashboard view
+export const allUsers: User[] = [
+    { ...user, name: 'Alex Doe (Student)' },
+    { ...parentUser, name: "Jane Doe (Parent)"},
+    { id: 'usr_student_2', name: 'Ben Smith', email: 'ben.s@example.com', avatarUrl: 'https://picsum.photos/seed/13/200/200', role: 'student', balance: 450.00 },
+    { id: 'usr_student_3', name: 'Casey Johnson', email: 'casey.j@example.com', avatarUrl: 'https://picsum.photos/seed/14/200/200', role: 'student', balance: 812.20 },
+];
+
 
 
 export const transactions: Transaction[] = [
