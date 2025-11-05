@@ -30,6 +30,7 @@ import type { User } from "@/lib/types";
 import { useCollection, useFirestore } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AddUserDialog } from "@/components/add-user-dialog";
 
 function UserManagementSkeleton() {
     return (
@@ -58,6 +59,7 @@ function UserManagementSkeleton() {
 export default function AdminUserManagementPage() {
     const firestore = useFirestore();
     const [searchTerm, setSearchTerm] = useState('');
+    const [isAddUserOpen, setIsAddUserOpen] = useState(false);
 
     // In a real app, this query would be filtered by organization/sub-admin
     const usersQuery = useMemo(() => {
@@ -68,14 +70,26 @@ export default function AdminUserManagementPage() {
     const { data: users, loading } = useCollection<User>(usersQuery);
 
     const filteredUsers = useMemo(() => {
-        if (!searchTerm || !users) return users;
-        return users.filter(user => 
+        if (!users) return [];
+        const sortedUsers = [...users].sort((a, b) => {
+            if (a.role === 'superadmin') return -1;
+            if (b.role === 'superadmin') return 1;
+            if (a.role === 'admin' && b.role !== 'superadmin') return -1;
+            if (b.role === 'admin' && a.role !== 'superadmin') return 1;
+            return 0;
+        });
+
+        if (!searchTerm) return sortedUsers;
+
+        return sortedUsers.filter(user => 
             (user.name && user.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
             (user.email && user.email.toLowerCase().includes(searchTerm.toLowerCase()))
         );
     }, [users, searchTerm]);
 
     return (
+        <>
+        <AddUserDialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen} />
         <Card>
         <CardHeader>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -96,7 +110,7 @@ export default function AdminUserManagementPage() {
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                     </div>
-                    <Button>
+                    <Button onClick={() => setIsAddUserOpen(true)}>
                         <PlusCircle className="mr-2 h-4 w-4" /> Add User
                     </Button>
                 </div>
@@ -163,5 +177,6 @@ export default function AdminUserManagementPage() {
             )}
         </CardContent>
       </Card>
+      </>
     )
 }

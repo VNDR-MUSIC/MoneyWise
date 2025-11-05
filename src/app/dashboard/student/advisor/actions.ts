@@ -39,19 +39,11 @@ export async function getAdvice() {
     throw new Error('User is not authenticated.');
   }
 
-  // Fetch user profile (using mock for now as profile creation is not implemented)
-  // In a real scenario, you'd fetch this from Firestore:
-  // const userDoc = await db.collection('users').doc(decodedToken.uid).get();
-  // const user = userDoc.data() as User;
-   const user: User = {
-    id: decodedToken.uid,
-    name: decodedToken.name || 'Anonymous',
-    email: decodedToken.email || '',
-    avatarUrl: decodedToken.picture || '',
-    role: 'student',
-    balance: 1250.75, // MOCK balance for now
-  };
-
+  const userDoc = await db.collection('users').doc(decodedToken.uid).get();
+  if (!userDoc.exists) {
+    throw new Error('User profile not found.');
+  }
+  const user = userDoc.data() as User;
 
   // Fetch real transaction history
   const transactionsSnapshot = await db

@@ -16,7 +16,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useFirestore } from '@/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { User } from '@/lib/types';
@@ -129,7 +129,7 @@ export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWit
               )}
             </div>
             <div className="text-sm text-muted-foreground text-right col-span-4">
-                Available Balance: {user.balance.toFixed(2)} VSD
+                Available Balance: {(user.balance || 0).toFixed(2)} VSD
             </div>
           </div>
           <DialogFooter>

@@ -6,8 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
-import { useUser, useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { useUser, useCollection, useFirestore, useDoc } from '@/firebase';
+import { collection, query, orderBy, limit, doc } from 'firebase/firestore';
 import type { Transaction, User } from '@/lib/types';
 import { useMemo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -84,24 +84,20 @@ export default function StudentDashboardPage() {
     );
   }, [firestore, authUser]);
 
-  const { data: transactions, loading: transactionsLoading } = useCollection<Transaction>(transactionsQuery);
+  const userDocRef = useMemo(() => {
+    if (!firestore || !authUser) return null;
+    return doc(firestore, 'users', authUser.uid);
+  }, [firestore, authUser]);
 
-  // For now, we'll keep the user balance on the mock user object until we implement profile creation
-  // In a real app, this would come from a user document in Firestore.
-  const user: User | null = authUser ? {
-    id: authUser.uid,
-    name: authUser.displayName || 'Anonymous User',
-    email: authUser.email || '',
-    avatarUrl: authUser.photoURL || `https://picsum.photos/seed/${authUser.uid}/200/200`,
-    role: 'student', // Default role
-    balance: 1250.75, // Placeholder balance
-    status: 'active',
-  } : null;
+  const { data: user, loading: userLoading } = useDoc<User>(userDocRef);
+  const { data: transactions, loading: transactionsLoading } = useCollection<Transaction>(transactionsQuery);
 
   const choresCompleted = transactions?.filter(t => t.category === 'Chores').length ?? 0;
   const rewardsEarned = transactions?.filter(t => t.category === 'Rewards').length ?? 0;
 
-  if (authLoading || !user) {
+  const isLoading = authLoading || userLoading;
+
+  if (isLoading || !user) {
     return (
        <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3 xl:col-span-4 xl:grid-cols-4">
@@ -126,7 +122,7 @@ export default function StudentDashboardPage() {
               <CardDescription className="text-primary-foreground/80">Wallet Balance</CardDescription>
               <CardTitle className="text-5xl tracking-tight">
                 {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' })
-                  .format(user.balance)
+                  .format(user.balance || 0)
                   .replace('USD', 'VSD')}
               </CardTitle>
             </CardHeader>
