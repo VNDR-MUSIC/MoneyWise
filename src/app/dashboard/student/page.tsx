@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Banknote, Landmark, MoreVertical, CircleCheck, Lightbulb, Send } from 'lucide-react';
+import { ArrowUpRight, Banknote, Landmark, MoreVertical, CircleCheck, Lightbulb, Send, PiggyBank, ArrowRightLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -13,6 +13,8 @@ import { useMemo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RequestWithdrawalDialog } from '@/components/request-withdrawal-dialog';
 import { TransferDialog } from '@/components/transfer-dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SavingsDialog } from '@/components/savings-dialog';
 
 function BalanceSkeleton() {
   return (
@@ -71,11 +73,18 @@ function RecentTransactionsSkeleton() {
   )
 }
 
+function formatVSD(amount: number) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' })
+        .format(amount || 0)
+        .replace('USD', 'VSD');
+}
+
 export default function StudentDashboardPage() {
   const { user: authUser, loading: authLoading } = useUser();
   const firestore = useFirestore();
   const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
   const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false);
+  const [isSavingsDialogOpen, setIsSavingsDialogOpen] = useState(false);
 
   const userDocRef = useMemo(() => {
     if (!firestore || !authUser) return null;
@@ -138,26 +147,49 @@ export default function StudentDashboardPage() {
     );
   }
 
+  const totalBalance = (user.balances?.spending ?? 0) + (user.balances?.savings ?? 0) + (user.balances?.investments ?? 0);
+
   return (
     <>
     <RequestWithdrawalDialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen} user={user} />
     <TransferDialog open={isTransferDialogOpen} onOpenChange={setIsTransferDialogOpen} user={user} />
+    <SavingsDialog open={isSavingsDialogOpen} onOpenChange={setIsSavingsDialogOpen} user={user} />
+
     <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
       <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3 xl:col-span-4 xl:grid-cols-4">
           <Card className="sm:col-span-2 xl:col-span-2 bg-gradient-to-br from-primary/90 to-primary text-primary-foreground shadow-lg">
             <CardHeader>
-              <CardDescription className="text-primary-foreground/80">Wallet Balance</CardDescription>
+              <CardDescription className="text-primary-foreground/80">Total VSD Balance</CardDescription>
               <CardTitle className="text-5xl tracking-tight">
-                {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' })
-                  .format(user.balance || 0)
-                  .replace('USD', 'VSD')}
+                {formatVSD(totalBalance)}
               </CardTitle>
             </CardHeader>
+            <CardContent>
+                <Tabs defaultValue="spending" className="w-full">
+                    <TabsList className="grid w-full grid-cols-3 bg-primary/20 text-primary-foreground">
+                        <TabsTrigger value="spending">Spending</TabsTrigger>
+                        <TabsTrigger value="savings">Savings</TabsTrigger>
+                        <TabsTrigger value="investments" disabled>Investing</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="spending" className="text-center pt-2">
+                        <p className="text-3xl font-bold">{formatVSD(user.balances?.spending ?? 0)}</p>
+                    </TabsContent>
+                    <TabsContent value="savings" className="text-center pt-2">
+                        <p className="text-3xl font-bold">{formatVSD(user.balances?.savings ?? 0)}</p>
+                    </TabsContent>
+                    <TabsContent value="investments" className="text-center pt-2">
+                         <p className="text-3xl font-bold">{formatVSD(user.balances?.investments ?? 0)}</p>
+                    </TabsContent>
+                </Tabs>
+            </CardContent>
             <CardFooter className="gap-2">
-                <Button asChild size="lg" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsTransferDialogOpen(true)}>
-                    <Link href="#"><Send className="mr-2"/>Transfer</Link>
+                <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsTransferDialogOpen(true)}>
+                    <Send className="mr-2"/>Transfer
                 </Button>
-                <Button size="lg" variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsWithdrawDialogOpen(true)}>
+                <Button variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsSavingsDialogOpen(true)}>
+                    <ArrowRightLeft className="mr-2"/>Move Funds
+                </Button>
+                 <Button variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsWithdrawDialogOpen(true)}>
                     <Landmark className="mr-2"/>Withdraw
                 </Button>
             </CardFooter>
@@ -277,5 +309,3 @@ export default function StudentDashboardPage() {
     </>
   );
 }
-
-    

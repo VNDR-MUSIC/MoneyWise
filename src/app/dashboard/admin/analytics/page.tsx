@@ -3,16 +3,22 @@
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { collection, query } from 'firebase/firestore';
 import type { User } from '@/lib/types';
 import { transactions as mockTransactions } from '@/lib/data'; // Using mock data for transactions for now
+import { Button } from '@/components/ui/button';
+import { Percent, Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { payInterest } from './actions';
 
 
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))'];
 
 export default function AdminAnalyticsPage() {
     const firestore = useFirestore();
+    const { toast } = useToast();
+    const [isPayingInterest, setIsPayingInterest] = useState(false);
 
     const usersQuery = useMemo(() => {
         if (!firestore) return null;
@@ -38,7 +44,7 @@ export default function AdminAnalyticsPage() {
         }));
         
         const totalUsers = allUsers.length;
-        const totalBalance = allUsers.reduce((sum, user) => sum + (user.balance || 0), 0);
+        const totalBalance = allUsers.reduce((sum, user) => sum + (user.balances?.spending ?? 0) + (user.balances?.savings ?? 0) + (user.balances?.investments ?? 0), 0);
 
         return { roleData, totalUsers, totalBalance };
 
@@ -60,9 +66,26 @@ export default function AdminAnalyticsPage() {
         return acc;
     }, [] as { month: string; credit: number; debit: number }[]).reverse();
 
+    const handlePayInterest = async () => {
+        setIsPayingInterest(true);
+        const result = await payInterest(0.01); // Payout 1% interest
+        if (result.success) {
+            toast({
+                title: 'Interest Paid',
+                description: `Successfully paid interest to ${result.usersPaid} users. Total paid: ${result.totalInterestPaid?.toFixed(2)} VSD.`,
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Interest Payout Failed',
+                description: result.error,
+            });
+        }
+        setIsPayingInterest(false);
+    }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       <Card>
         <CardHeader>
           <CardTitle>Total Users</CardTitle>
@@ -81,7 +104,19 @@ export default function AdminAnalyticsPage() {
         <p className="text-xs text-muted-foreground">across all managed user wallets</p>
         </CardContent>
       </Card>
-      <Card className="md:col-span-2">
+      <Card>
+        <CardHeader>
+          <CardTitle>Savings Actions</CardTitle>
+          <CardDescription>Run actions related to user savings accounts.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button className="w-full" disabled={isPayingInterest} onClick={handlePayInterest}>
+            {isPayingInterest ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Percent className="mr-2 h-4 w-4"/>}
+            {isPayingInterest ? 'Paying Interest...' : 'Pay 1% Interest to all Savers'}
+          </Button>
+        </CardContent>
+      </Card>
+      <Card className="md:col-span-2 lg:col-span-3">
         <CardHeader>
           <CardTitle>Transaction Volume</CardTitle>
           <CardDescription>Total credits vs. debits over time (using demo data).</CardDescription>
@@ -105,7 +140,7 @@ export default function AdminAnalyticsPage() {
           </ResponsiveContainer>
         </CardContent>
       </Card>
-      <Card className="md:col-span-2">
+      <Card className="md:col-span-2 lg:col-span-3">
         <CardHeader>
           <CardTitle>User Role Distribution</CardTitle>
           <CardDescription>Breakdown of user roles in your organization.</CardDescription>

@@ -32,8 +32,8 @@
             "type": "object",
             "description": "The user's VSD token balances.",
             "properties": {
-                "savings": { "type": "number" },
                 "spending": { "type": "number" },
+                "savings": { "type": "number" },
                 "investments": { "type": "number" }
             }
         },
@@ -57,7 +57,7 @@
             "description": "The user's account status."
         }
       },
-      "required": ["uid", "email", "role", "status"]
+      "required": ["uid", "email", "role", "status", "balances"]
     },
     "partner": {
         "title": "Partner",
