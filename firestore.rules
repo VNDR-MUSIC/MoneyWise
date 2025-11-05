@@ -35,6 +35,17 @@ service cloud.firestore {
     function isAdmin() {
       return hasAnyRole(['admin', 'superadmin']);
     }
+
+    function isPartner() {
+        return hasRole('partner');
+    }
+    
+    // Is the authenticated user (a partner) the manager of the user being accessed?
+    function isPartnerOfUser(userId) {
+        let partnerId = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.uid;
+        let userPartnerId = get(/databases/$(database)/documents/users/$(userId)).data.partnerId;
+        return isPartner() && partnerId == userPartnerId;
+    }
     
     // When creating a user, does the incoming data match the auth uid?
     function isCreatingOwnUser() {
@@ -43,7 +54,7 @@ service cloud.firestore {
     
     // When updating a user, are we trying to change a protected field?
     function isAttemptingToChangeProtectedField() {
-       let protectedFields = ['role', 'balances', 'balance'];
+       let protectedFields = ['role', 'balances', 'balance', 'partnerId'];
        return request.resource.data.keys().diff(resource.data.keys()).hasAny(protectedFields);
     }
 
@@ -53,26 +64,26 @@ service cloud.firestore {
 
     // --- Users Collection ---
     // Public user data. Users can read most profiles, but only write their own.
-    // Admins have broader permissions.
+    // Admins and Partners have broader permissions.
     match /users/{userId} {
       allow get: if isAuthenticated();
       allow list: if isAdmin();
       allow create: if isCreatingOwnUser();
-      allow update: if (isOwner(userId) && !isAttemptingToChangeProtectedField()) || isAdmin();
+      allow update: if (isOwner(userId) && !isAttemptingToChangeProtectedField()) || isAdmin() || isPartnerOfUser(userId);
       allow delete: if isOwner(userId) || isSuperAdmin();
 
       // --- Transactions Subcollection ---
       // Users can only view their own transactions. Transactions are created by server-side logic (Cloud Functions/Admin SDK).
       match /transactions/{transactionId} {
-        allow read: if isOwner(userId);
-        allow list: if isOwner(userId);
+        allow read: if isOwner(userId) || isPartnerOfUser(userId);
+        allow list: if isOwner(userId) || isPartnerOfUser(userId);
         allow write: if isAdmin(); // Only backend can write
       }
 
       // --- Chores Subcollection ---
-      // Users can read and update their own assigned chores. Admins can manage all chores.
+      // Users can read and update their own assigned chores. Admins and Partners can manage their users' chores.
       match /chores/{choreId} {
-         allow read, write: if isOwner(userId) || isAdmin(); 
+         allow read, write: if isOwner(userId) || isAdmin() || isPartnerOfUser(userId); 
       }
     }
 
@@ -85,7 +96,9 @@ service cloud.firestore {
     // --- Transactions Collection (Top-Level) ---
     // This could be for a global transaction log, accessible only by admins.
     match /transactions/{transactionId} {
-       allow get, list, write: if isAdmin();
+       allow get, list: if isAdmin();
+       allow create: if isAuthenticated(); // Transfers are user-created
+       allow update, delete: if false; // Transactions are immutable
     }
 
     // --- Chores Collection (Top-Level) ---
@@ -93,7 +106,9 @@ service cloud.firestore {
     match /chores/{choreId} {
       allow get: if isAuthenticated();
       allow list: if isAuthenticated();
-      allow write: if isAdmin();
+      allow create: if isAdmin() || isPartner();
+      allow update: if isAdmin() || hasRole('partner') && resource.data.partnerId == request.auth.uid;
+      allow delete: if isAdmin();
     }
 
     // --- Learning Modules Collection ---
@@ -104,12 +119,12 @@ service cloud.firestore {
     }
 
     // --- Withdrawal Requests Collection ---
-    // Users can create requests for themselves. Admins can read all and update status.
+    // Users can create requests for themselves. Admins/Partners can read and update status.
     match /withdrawalRequests/{requestId} {
-       allow get: if isAuthenticated() && (isAdmin() || isOwner(resource.data.userId));
-       allow list: if isAdmin();
+       allow get: if isAuthenticated() && (isAdmin() || isOwner(resource.data.userId) || isPartnerOfUser(resource.data.userId));
+       allow list: if isAdmin() || isPartner();
        allow create: if isAuthenticated() && isOwner(request.resource.data.userId);
-       allow update: if isAdmin(); // Only admins can approve/reject
+       allow update: if isAdmin() || isPartnerOfUser(resource.data.userId);
        allow delete: if false; // Requests should be archived, not deleted.
     }
   }

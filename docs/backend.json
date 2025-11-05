@@ -28,6 +28,10 @@
           "enum": ["student", "parent", "teacher", "admin", "superadmin", "partner", "end-user"],
           "description": "The user's role in the application."
         },
+        "partnerId": {
+            "type": "string",
+            "description": "The ID of the partner organization this user belongs to."
+        },
         "balances": {
             "type": "object",
             "description": "The user's VSD token balances.",
@@ -107,7 +111,7 @@
         "description": { "type": "string" },
         "rewardVSD": { "type": "number" },
         "recurring": { "type": "boolean" },
-        "status": { "type": "string", "enum": ["active", "inactive", "completed", "approved"] }
+        "status": { "type": "string", "enum": ["active", "inactive", "pending_approval", "completed", "approved"] }
       },
       "required": ["partnerId", "title", "rewardVSD", "status"]
     },

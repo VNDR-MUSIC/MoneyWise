@@ -6,6 +6,7 @@ export type User = {
   email: string;
   avatarUrl?: string;
   role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin' | 'partner' | 'end-user';
+  partnerId?: string; // ID of the partner org
   balances: {
     spending: number;
     savings: number;
