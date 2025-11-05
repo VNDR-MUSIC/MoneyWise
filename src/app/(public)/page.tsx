@@ -22,21 +22,21 @@ export default function Home() {
       title: 'For Educational Institutions',
       description: 'Integrate our platform into your curriculum to provide students with hands-on financial experience in a safe, controlled environment.',
       cta: 'Learn More',
-      href: '/use-cases#education',
+      href: '/use-cases',
     },
     {
       icon: <Users className="h-10 w-10 text-primary" />,
       title: 'For Parents',
       description: 'Teach your children the value of money, saving, and responsible spending. Manage allowances and chores with ease.',
       cta: 'Learn More',
-      href: '/use-cases#parents',
+      href: '/use-cases',
     },
     {
       icon: <Briefcase className="h-10 w-10 text-primary" />,
       title: 'For Corporate Training',
       description: 'Utilize our rewards system for employee training programs, incentivizing learning, development, and performance.',
       cta: 'Learn More',
-      href: '/use-cases#corporate',
+      href: '/use-cases',
     },
   ];
 
