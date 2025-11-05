@@ -1,31 +1,55 @@
 'use server';
 
-import { GoogleAuthProvider, signInWithPopup, Auth } from 'firebase/auth';
+import { 
+  GoogleAuthProvider, 
+  signInWithPopup, 
+  Auth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+} from 'firebase/auth';
+import { z } from 'zod';
+
+const emailLoginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(6),
+});
 
 export async function signInWithGoogle(auth: Auth) {
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(auth, provider);
-    // This gives you a Google Access Token. You can use it to access the Google API.
-    const credential = GoogleAuthProvider.credentialFromResult(result);
-    if (credential) {
-      const token = credential.accessToken;
-      // The signed-in user info.
-      const user = result.user;
-      // IdP data available using getAdditionalUserInfo(result)
-      // ...
-      return { success: true, user };
-    }
+    return { success: true, user: result.user };
   } catch (error: any) {
-    // Handle Errors here.
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    // The email of the user's account used.
-    const email = error.customData?.email;
-    // The AuthCredential type that was used.
-    const credential = GoogleAuthProvider.credentialFromError(error);
-    console.error('Google Sign-In Error:', { errorCode, errorMessage, email, credential });
-    return { success: false, error: errorMessage };
+    console.error('Google Sign-In Error:', error);
+    return { success: false, error: error.message };
   }
-  return { success: false, error: 'An unknown error occurred.' };
+}
+
+export async function signInWithEmail(auth: Auth, formData: unknown) {
+  const result = emailLoginSchema.safeParse(formData);
+  if (!result.success) {
+    return { success: false, error: "Invalid email or password." };
+  }
+  const { email, password } = result.data;
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    return { success: true, user: userCredential.user };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+export async function signUpWithEmail(auth: Auth, formData: unknown) {
+    const result = emailLoginSchema.safeParse(formData);
+    if (!result.success) {
+        return { success: false, error: "Invalid email or password format." };
+    }
+    const { email, password } = result.data;
+    try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        // You can add logic here to create a user profile document in Firestore
+        return { success: true, user: userCredential.user };
+    } catch (error: any) {
+        return { success: false, error: error.message };
+    }
 }
