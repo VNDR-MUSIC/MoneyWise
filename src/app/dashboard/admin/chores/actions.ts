@@ -5,7 +5,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { headers } from 'next/headers';
 import type { DecodedIdToken } from 'firebase-admin/auth';
-import type { Chore } from '@/lib/types';
+import type { Chore, User } from '@/lib/types';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -68,15 +68,16 @@ export async function approveChore(choreId: string) {
         if (!userDoc.exists) {
             throw new Error('User to be rewarded not found.');
         }
-
-        const currentBalance = userDoc.data()?.balance || 0;
-        const newBalance = currentBalance + chore.rewardVSD;
+        
+        const user = userDoc.data() as User;
+        const currentSpendingBalance = user.balances?.spending || 0;
+        const newSpendingBalance = currentSpendingBalance + chore.rewardVSD;
 
         // 1. Update chore status
         t.update(choreRef, { status: 'approved' });
 
-        // 2. Update user's balance
-        t.update(userRef, { balance: newBalance });
+        // 2. Update user's spending balance
+        t.update(userRef, { 'balances.spending': newSpendingBalance });
 
         // 3. Create a transaction for the reward
         const transactionRef = db.collection('transactions').doc();

@@ -6,6 +6,7 @@ import { initializeApp, getApps } from 'firebase-admin/app';
 import { z } from 'zod';
 import { headers } from 'next/headers';
 import type { DecodedIdToken } from 'firebase-admin/auth';
+import type { User } from '@/lib/types';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -57,9 +58,9 @@ export async function createWithdrawalRequest(formData: unknown) {
     if (!userDoc.exists) {
         return { success: false, error: "User profile not found." };
     }
-    const userData = userDoc.data();
-    if ( (userData?.balance || 0) < amount) {
-        return { success: false, error: "Insufficient balance." };
+    const userData = userDoc.data() as User;
+    if ( (userData?.balances.spending || 0) < amount) {
+        return { success: false, error: "Insufficient spending balance." };
     }
     
     await requestsRef.add({

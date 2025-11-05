@@ -139,7 +139,7 @@ export default function AdminUserManagementPage() {
                 <TableHead>User</TableHead>
                 <TableHead>Role</TableHead>
                 <TableHead className="hidden md:table-cell">Status</TableHead>
-                <TableHead className="text-right">Balance</TableHead>
+                <TableHead className="text-right">Spending Balance</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -162,7 +162,7 @@ export default function AdminUserManagementPage() {
                 <TableCell className="hidden md:table-cell">
                   <Badge variant={user.status === 'active' ? "secondary" : "destructive"}>{user.status}</Badge>
                 </TableCell>
-                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(user.balance || 0).replace('USD', 'VSD')}</TableCell>
+                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(user.balances?.spending || 0).replace('USD', 'VSD')}</TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

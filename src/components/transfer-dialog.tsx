@@ -52,11 +52,11 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     if (!user) return;
-    if (data.amount > user.balance) {
+    if (data.amount > user.balances.spending) {
         toast({
             variant: "destructive",
             title: "Insufficient Balance",
-            description: "You cannot send more than your current balance.",
+            description: "You cannot send more than your current spending balance.",
         });
         return;
     }
@@ -98,7 +98,7 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
           <DialogHeader>
             <DialogTitle>Send VSD</DialogTitle>
             <DialogDescription>
-              Transfer VSD tokens to another user. This transaction is final.
+              Transfer VSD tokens from your spending account to another user. This transaction is final.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
@@ -111,7 +111,7 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
                 <Label htmlFor="amount">Amount (VSD)</Label>
                 <Controller name="amount" control={control} render={({ field }) => <Input id="amount" type="number" step="0.01" {...field} />} />
                 {errors.amount && <p className="text-sm text-destructive">{errors.amount.message}</p>}
-                <p className="text-xs text-muted-foreground">Available Balance: {user.balance.toFixed(2)} VSD</p>
+                <p className="text-xs text-muted-foreground">Spending Balance: {(user.balances?.spending || 0).toFixed(2)} VSD</p>
             </div>
             <div className="space-y-2">
                 <Label htmlFor="memo">Memo (Optional)</Label>

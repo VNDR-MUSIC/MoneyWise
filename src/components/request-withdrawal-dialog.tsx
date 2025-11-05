@@ -48,11 +48,11 @@ export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWit
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     if (!user) return;
-    if (data.amount > user.balance) {
+    if (data.amount > user.balances.spending) {
         toast({
             variant: "destructive",
             title: "Insufficient Balance",
-            description: "You cannot withdraw more than your current balance.",
+            description: "You cannot withdraw more than your current spending balance.",
         });
         return;
     }
@@ -86,7 +86,7 @@ export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWit
           <DialogHeader>
             <DialogTitle>Request a Withdrawal</DialogTitle>
             <DialogDescription>
-              Enter the amount you wish to withdraw. Your request will be sent to an administrator for approval.
+              Enter the amount you wish to withdraw from your spending account. Your request will be sent to an administrator for approval.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
@@ -114,7 +114,7 @@ export function RequestWithdrawalDialog({ open, onOpenChange, user }: RequestWit
               )}
             </div>
             <div className="text-sm text-muted-foreground text-right col-span-4">
-                Available Balance: {(user.balance || 0).toFixed(2)} VSD
+                Available for withdrawal: {(user.balances?.spending || 0).toFixed(2)} VSD
             </div>
           </div>
           <DialogFooter>

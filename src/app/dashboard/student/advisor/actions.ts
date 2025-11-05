@@ -54,6 +54,7 @@ export async function getAdvice() {
     .get();
   
   const transactions: Transaction[] = transactionsSnapshot.docs.map(doc => doc.data() as Transaction);
+  const totalBalance = (user.balances.spending || 0) + (user.balances.savings || 0) + (user.balances.investments || 0);
 
   const input = {
     completedModules: completedModules, // Still using mock data for this
@@ -64,7 +65,7 @@ export async function getAdvice() {
         description: t.description, 
         date: new Date(t.timestamp).toLocaleDateString()
     }))),
-    currentBalance: user.balance,
+    currentBalance: totalBalance,
   };
 
   try {

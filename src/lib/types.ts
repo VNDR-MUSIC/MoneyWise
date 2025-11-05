@@ -12,7 +12,6 @@ export type User = {
     savings: number;
     investments: number;
   };
-  balance: number; // For backwards compatibility, will be removed
   badges?: string[];
   lastLogin?: string;
   streak?: number;
@@ -48,7 +47,6 @@ export type Chore = {
   title: string;
   description: string;
   rewardVSD: number;
-  reward: number; // For backwards compatibility
   recurring: boolean;
   status: 'active' | 'inactive' | 'pending_approval' | 'completed' | 'approved';
   userId?: string; // ID of user who completed it

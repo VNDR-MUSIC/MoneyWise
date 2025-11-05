@@ -45,8 +45,9 @@ async function verifyAdmin(): Promise<DecodedIdToken> {
 
 
 export async function makeTransaction(formData: unknown) {
+  let adminUser;
   try {
-    await verifyAdmin();
+    adminUser = await verifyAdmin();
   } catch(e: any) {
     return { success: false, error: e.message };
   }
@@ -70,15 +71,15 @@ export async function makeTransaction(formData: unknown) {
             throw new Error('User not found');
         }
 
-        const currentBalance = userDoc.data()?.balance || 0;
+        const currentBalance = userDoc.data()?.balances?.spending || 0;
         const newBalance = currentBalance + amount;
 
         if (newBalance < 0) {
             throw new Error('Insufficient funds for this deduction.');
         }
 
-        // 1. Update user's balance
-        t.update(userRef, { balance: newBalance });
+        // 1. Update user's spending balance
+        t.update(userRef, { 'balances.spending': newBalance });
 
         // 2. Create a new transaction document in the top-level collection
         const newTransactionRef = transactionCollectionRef.doc();
@@ -91,7 +92,7 @@ export async function makeTransaction(formData: unknown) {
             type: amount > 0 ? 'deposit' : 'deduction',
             status: 'completed',
             category,
-            fromUid: 'bank', // Or admin UID
+            fromUid: adminUser.uid,
             toUid: userId,
             userId,
         });

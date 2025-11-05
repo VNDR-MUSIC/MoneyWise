@@ -82,7 +82,6 @@ export async function createUser(formData: unknown) {
           savings: 0,
           investments: 0,
       },
-      balance: balance, // Maintain for backward compatibility for now
       status: 'active',
       createdAt: new Date().toISOString(),
     });

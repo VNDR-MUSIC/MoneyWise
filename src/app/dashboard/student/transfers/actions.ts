@@ -6,6 +6,7 @@ import { initializeApp, getApps } from 'firebase-admin/app';
 import { z } from 'zod';
 import { headers } from 'next/headers';
 import type { DecodedIdToken } from 'firebase-admin/auth';
+import type { User } from '@/lib/types';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -64,8 +65,8 @@ export async function transferVSD(formData: unknown) {
             throw new Error('Sender not found.');
         }
 
-        const senderData = senderDoc.data();
-        if ((senderData?.balance || 0) < amount) {
+        const senderData = senderDoc.data() as User;
+        if ((senderData?.balances.spending || 0) < amount) {
             throw new Error('Insufficient funds.');
         }
 
@@ -75,18 +76,18 @@ export async function transferVSD(formData: unknown) {
         }
         const recipientDoc = recipientSnapshot.docs[0];
         const recipientRef = recipientDoc.ref;
-        const recipientData = recipientDoc.data();
+        const recipientData = recipientDoc.data() as User;
         
         if(senderDoc.id === recipientDoc.id) {
             throw new Error('Cannot transfer to yourself.');
         }
 
         // Update balances
-        const newSenderBalance = (senderData?.balance || 0) - amount;
-        const newRecipientBalance = (recipientData?.balance || 0) + amount;
+        const newSenderBalance = (senderData?.balances.spending || 0) - amount;
+        const newRecipientBalance = (recipientData?.balances.spending || 0) + amount;
 
-        t.update(senderRef, { balance: newSenderBalance });
-        t.update(recipientRef, { balance: newRecipientBalance });
+        t.update(senderRef, { 'balances.spending': newSenderBalance });
+        t.update(recipientRef, { 'balances.spending': newRecipientBalance });
 
         // Create transaction logs
         const now = new Date().toISOString();
@@ -127,5 +128,3 @@ export async function transferVSD(formData: unknown) {
     return { success: false, error: error.message };
   }
 }
-
-    
