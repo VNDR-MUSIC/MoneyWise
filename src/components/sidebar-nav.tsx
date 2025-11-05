@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 const menuItems = [
-  { href: '/dashboard/student', label: 'Dashboard', icon: Home },
+  { href: '/dashboard/student', label: 'Overview', icon: Home },
   { href: '/dashboard/student/transactions', label: 'Transactions', icon: List },
   { href: '/dashboard/student/chores', label: 'Chores', icon: CircleCheck },
   { href: '/dashboard/student/advisor', label: 'AI Advisor', icon: BrainCircuit },
@@ -20,7 +20,7 @@ export default function SidebarNav() {
             <SidebarMenuItem key={item.label}>
                 <SidebarMenuButton
                     asChild
-                    isActive={pathname.startsWith(item.href)}
+                    isActive={item.href === '/dashboard/student' ? pathname === item.href : pathname.startsWith(item.href)}
                     tooltip={item.label}
                 >
                     <Link href={item.href}>
