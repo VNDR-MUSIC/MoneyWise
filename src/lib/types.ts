@@ -13,7 +13,7 @@ export type Transaction = {
   description: string;
   amount: number;
   type: 'debit' | 'credit';
-  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase';
+  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit';
 };
 
 export type Chore = {
