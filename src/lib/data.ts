@@ -13,6 +13,7 @@ export const user: User = {
   avatarUrl: 'https://picsum.photos/seed/10/200/200',
   role: 'student',
   balance: 1250.75,
+  status: 'active',
 };
 
 // Example Parent User
@@ -23,6 +24,7 @@ export const parentUser: User = {
   avatarUrl: 'https://picsum.photos/seed/11/200/200',
   role: 'parent',
   balance: 0, // Parents might not have a VSD balance
+  status: 'active',
 };
 
 // Example Admin/Teacher User
@@ -33,14 +35,15 @@ export const adminUser: User = {
   avatarUrl: 'https://picsum.photos/seed/12/200/200',
   role: 'admin',
   balance: 0,
+  status: 'active',
 };
 
 // For the admin dashboard view
 export const allUsers: User[] = [
     { ...user, name: 'Alex Doe (Student)' },
     { ...parentUser, name: "Jane Doe (Parent)"},
-    { id: 'usr_student_2', name: 'Ben Smith', email: 'ben.s@example.com', avatarUrl: 'https://picsum.photos/seed/13/200/200', role: 'student', balance: 450.00 },
-    { id: 'usr_student_3', name: 'Casey Johnson', email: 'casey.j@example.com', avatarUrl: 'https://picsum.photos/seed/14/200/200', role: 'student', balance: 812.20 },
+    { id: 'usr_student_2', name: 'Ben Smith', email: 'ben.s@example.com', avatarUrl: 'https://picsum.photos/seed/13/200/200', role: 'student', balance: 450.00, status: 'active' },
+    { id: 'usr_student_3', name: 'Casey Johnson', email: 'casey.j@example.com', avatarUrl: 'https://picsum.photos/seed/14/200/200', role: 'student', balance: 812.20, status: 'suspended' },
 ];
 
 

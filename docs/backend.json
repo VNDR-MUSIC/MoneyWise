@@ -31,9 +31,14 @@
         "balance": {
           "type": "number",
           "description": "The user's VSD token balance."
+        },
+        "status": {
+            "type": "string",
+            "enum": ["active", "suspended"],
+            "description": "The user's account status."
         }
       },
-      "required": ["uid", "email", "role"]
+      "required": ["uid", "email", "role", "status"]
     },
     "transaction": {
       "title": "Transaction",
@@ -57,7 +62,7 @@
         },
         "category": {
           "type": "string",
-          "enum": ["Rewards", "Chores", "Transfer", "Purchase", "Deposit"]
+          "enum": ["Rewards", "Chores", "Transfer", "Purchase", "Deposit", "Payroll", "Interest"]
         },
         "userId": {
           "type": "string",

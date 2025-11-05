@@ -93,6 +93,7 @@ export default function StudentDashboardPage() {
     avatarUrl: authUser.photoURL || `https://picsum.photos/seed/${authUser.uid}/200/200`,
     role: 'student', // Default role
     balance: 1250.75, // Placeholder balance
+    status: 'active',
   } : null;
 
   const choresCompleted = transactions?.filter(t => t.category === 'Chores').length ?? 0;
@@ -126,10 +127,10 @@ export default function StudentDashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardFooter className="gap-2">
-                <Button asChild size="lg" className="bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground border-primary-foreground/20 border">
+                <Button asChild size="lg" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border">
                     <Link href="#"><Send className="mr-2"/>Transfer</Link>
                 </Button>
-                <Button asChild size="lg" variant="secondary" className="bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground border-primary-foreground/20 border">
+                <Button asChild size="lg" variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border">
                     <Link href="#"><Landmark className="mr-2"/>Deposit</Link>
                 </Button>
             </CardFooter>

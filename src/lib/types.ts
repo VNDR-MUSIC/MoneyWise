@@ -5,6 +5,7 @@ export type User = {
   avatarUrl: string;
   role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin';
   balance: number;
+  status: 'active' | 'suspended';
 };
 
 export type Transaction = {
@@ -13,7 +14,7 @@ export type Transaction = {
   description: string;
   amount: number;
   type: 'debit' | 'credit';
-  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit';
+  category: 'Rewards' | 'Chores' | 'Transfer' | 'Purchase' | 'Deposit' | 'Payroll' | 'Interest';
   userId: string;
 };
 
