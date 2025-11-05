@@ -10,7 +10,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, TrendingUp, HandCoins } from 'lucide-react';
+import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -95,50 +95,7 @@ export default function Home() {
   ]
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-          <Link href="/" className="flex items-center gap-2">
-            <svg
-              className="h-8 w-8 text-primary"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-            <span className="text-xl font-bold">MoneyWise</span>
-          </Link>
-           <nav className="hidden items-center gap-6 md:flex">
-                <Link href="/use-cases" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                    Use Cases
-                </Link>
-                <Link href="/faq" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                    FAQ
-                </Link>
-                <Link href="/apply" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                   Become a Partner
-                </Link>
-            </nav>
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" asChild>
-              <Link href="/login">Log In</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/login">
-                Get Started <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1">
+    <>
         {/* Hero Section */}
         <section className="relative w-full py-20 md:py-32 lg:py-40">
           <div className="container mx-auto px-4 text-center md:px-6">
@@ -321,33 +278,6 @@ export default function Home() {
                 </div>
             </div>
         </section>
-
-      </main>
-
-      <footer className="border-t">
-        <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 md:flex-row md:px-6">
-          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} MoneyWise. All rights reserved.</p>
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="/use-cases" className="text-sm hover:underline">
-              Use Cases
-            </Link>
-             <Link href="/faq" className="text-sm hover:underline">
-              FAQ
-            </Link>
-            <Link href="#" className="text-sm hover:underline">
-              Terms of Service
-            </Link>
-            <Link href="#" className="text-sm hover:underline">
-              Privacy Policy
-            </Link>
-             <Link href="/apply" className="text-sm hover:underline">
-              Contact Us
-            </Link>
-          </nav>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 }
-
-    
