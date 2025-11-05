@@ -31,6 +31,7 @@ import { useCollection, useFirestore } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AddUserDialog } from "@/components/add-user-dialog";
+import { TransactionDialog } from "@/components/transaction-dialog";
 
 function UserManagementSkeleton() {
     return (
@@ -60,6 +61,12 @@ export default function AdminUserManagementPage() {
     const firestore = useFirestore();
     const [searchTerm, setSearchTerm] = useState('');
     const [isAddUserOpen, setIsAddUserOpen] = useState(false);
+    const [transactionDialogState, setTransactionDialogState] = useState<{
+        open: boolean;
+        type: 'deposit' | 'deduct';
+        user: User | null;
+    }>({ open: false, type: 'deposit', user: null });
+
 
     // In a real app, this query would be filtered by organization/sub-admin
     const usersQuery = useMemo(() => {
@@ -86,10 +93,18 @@ export default function AdminUserManagementPage() {
             (user.email && user.email.toLowerCase().includes(searchTerm.toLowerCase()))
         );
     }, [users, searchTerm]);
+    
+    const openTransactionDialog = (type: 'deposit' | 'deduct', user: User) => {
+        setTransactionDialogState({ open: true, type, user });
+    };
 
     return (
         <>
         <AddUserDialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen} />
+        <TransactionDialog 
+            {...transactionDialogState}
+            onOpenChange={(open) => setTransactionDialogState(s => ({ ...s, open }))}
+        />
         <Card>
         <CardHeader>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -158,8 +173,8 @@ export default function AdminUserManagementPage() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Deposit</DropdownMenuItem>
-                      <DropdownMenuItem>Deduct</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => openTransactionDialog('deposit', user)}>Deposit</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => openTransactionDialog('deduct', user)}>Deduct</DropdownMenuItem>
                       <DropdownMenuItem>View Transactions</DropdownMenuItem>
                       <DropdownMenuItem className="text-destructive">
                         Suspend User

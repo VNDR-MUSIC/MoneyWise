@@ -24,8 +24,7 @@ import { useMemo } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { errorEmitter } from "@/firebase/error-emitter";
-import { FirestorePermissionError } from "@/firebase/errors";
+import { updateWithdrawalRequest } from "./actions";
 
 function WithdrawalsSkeleton() {
     return (
@@ -57,28 +56,22 @@ export default function AdminWithdrawalsPage() {
 
     const { data: requests, loading } = useCollection<WithdrawalRequest>(requestsQuery);
 
-    const handleUpdateRequest = (id: string, newStatus: 'approved' | 'rejected') => {
-        if (!firestore) return;
-
-        const requestRef = doc(firestore, 'withdrawalRequests', id);
-        const updateData = { status: newStatus, reviewedAt: new Date().toISOString() };
+    const handleUpdateRequest = async (id: string, newStatus: 'approved' | 'rejected') => {
+        const result = await updateWithdrawalRequest(id, newStatus);
         
-        updateDoc(requestRef, updateData)
-        .then(() => {
+        if (result.success) {
             toast({
                 title: `Request ${newStatus}`,
                 description: "The withdrawal request has been updated.",
             });
-            // Here you would also trigger the transaction to deduct funds if approved.
-        })
-        .catch(async (serverError) => {
-            const permissionError = new FirestorePermissionError({
-                path: requestRef.path,
-                operation: 'update',
-                requestResourceData: updateData,
-            });
-            errorEmitter.emit('permission-error', permissionError);
-        });
+            // In a real app, if approved, you might trigger a fund transfer here.
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Update failed',
+                description: result.error,
+            })
+        }
     }
 
     const filteredRequests = (status: 'pending' | 'approved' | 'rejected') => {
