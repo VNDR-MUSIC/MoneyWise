@@ -12,6 +12,7 @@ import type { Transaction, User } from '@/lib/types';
 import { useMemo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RequestWithdrawalDialog } from '@/components/request-withdrawal-dialog';
+import { TransferDialog } from '@/components/transfer-dialog';
 
 function BalanceSkeleton() {
   return (
@@ -74,6 +75,7 @@ export default function StudentDashboardPage() {
   const { user: authUser, loading: authLoading } = useUser();
   const firestore = useFirestore();
   const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
+  const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false);
 
   const userDocRef = useMemo(() => {
     if (!firestore || !authUser) return null;
@@ -139,6 +141,7 @@ export default function StudentDashboardPage() {
   return (
     <>
     <RequestWithdrawalDialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen} user={user} />
+    <TransferDialog open={isTransferDialogOpen} onOpenChange={setIsTransferDialogOpen} user={user} />
     <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
       <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3 xl:col-span-4 xl:grid-cols-4">
           <Card className="sm:col-span-2 xl:col-span-2 bg-gradient-to-br from-primary/90 to-primary text-primary-foreground shadow-lg">
@@ -151,7 +154,7 @@ export default function StudentDashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardFooter className="gap-2">
-                <Button asChild size="lg" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border">
+                <Button asChild size="lg" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsTransferDialogOpen(true)}>
                     <Link href="#"><Send className="mr-2"/>Transfer</Link>
                 </Button>
                 <Button size="lg" variant="secondary" className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsWithdrawDialogOpen(true)}>
@@ -274,3 +277,5 @@ export default function StudentDashboardPage() {
     </>
   );
 }
+
+    
