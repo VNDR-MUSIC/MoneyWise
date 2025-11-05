@@ -15,11 +15,9 @@ service cloud.firestore {
       return request.auth.uid == userId;
     }
 
-    // TODO: Implement a robust role-check system
+    // A user is an admin if their UID matches the designated super admin UID.
     function isAdmin() {
-      // In a real app, this would check a custom claim or a document in a roles collection.
-      // For now, we'll allow any authenticated user for demonstration.
-      return request.auth != null;
+      return request.auth.uid == "Qo5XDQqvLegs7MrkLd0NOvsJokr2";
     }
 
     /**
