@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { doc } from "firebase/firestore";
 import type { User } from "@/lib/types";
+import { useMemo } from "react";
 
 
 export default function UserNav() {
@@ -25,7 +26,10 @@ export default function UserNav() {
   const firestore = useFirestore();
   const router = useRouter();
 
-  const userDocRef = authUser ? doc(firestore!, 'users', authUser.uid) : null;
+  const userDocRef = useMemo(() => {
+    if (!firestore || !authUser) return null;
+    return doc(firestore, 'users', authUser.uid);
+  },[firestore, authUser]);
   const { data: userProfile, loading: profileLoading } = useDoc<User>(userDocRef);
 
   const loading = authLoading || profileLoading;
@@ -34,7 +38,7 @@ export default function UserNav() {
     return <Skeleton className="h-10 w-10 rounded-full" />;
   }
   
-  if (!authUser || !userProfile) {
+  if (!authUser) {
     return <Button onClick={() => router.push('/login')}>Log In</Button>;
   }
 
@@ -43,15 +47,15 @@ export default function UserNav() {
     router.push('/login');
   };
   
-  const userInitials = userProfile.name?.split(' ').map(n => n[0]).join('') || userProfile.email?.charAt(0).toUpperCase() || 'U';
-  const isAdmin = userProfile.role === 'admin' || userProfile.role === 'superadmin';
+  const userInitials = userProfile?.name?.split(' ').map(n => n[0]).join('') || userProfile?.email?.charAt(0).toUpperCase() || 'U';
+  const isAdmin = userProfile?.role === 'admin' || userProfile?.role === 'superadmin';
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10 border-2 border-primary/20">
-            <AvatarImage src={userProfile.avatarUrl || ''} alt={userProfile.name || ''} data-ai-hint="person portrait" />
+            <AvatarImage src={userProfile?.avatarUrl || ''} alt={userProfile?.name || ''} data-ai-hint="person portrait" />
             <AvatarFallback>{userInitials}</AvatarFallback>
           </Avatar>
         </Button>
@@ -59,9 +63,9 @@ export default function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{userProfile.name || 'Anonymous User'}</p>
+            <p className="text-sm font-medium leading-none">{userProfile?.name || 'Anonymous User'}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              {userProfile.email || 'No email provided'}
+              {userProfile?.email || 'No email provided'}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -100,3 +104,5 @@ export default function UserNav() {
     </DropdownMenu>
   );
 }
+
+    

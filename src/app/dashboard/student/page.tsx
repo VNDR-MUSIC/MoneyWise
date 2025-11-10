@@ -114,8 +114,7 @@ export default function StudentDashboardPage() {
     );
   }, [firestore, authUser]);
 
-  const { data: choreTransactions } = useCollection(choresCompletedQuery);
-  const choresCompleted = choreTransactions?.length ?? 0;
+  const { data: choreTransactions, loading: choresLoading } = useCollection(choresCompletedQuery);
 
   const rewardsEarnedQuery = useMemo(() => {
     if (!firestore || !authUser) return null;
@@ -126,13 +125,14 @@ export default function StudentDashboardPage() {
     );
   }, [firestore, authUser]);
 
-  const { data: rewardTransactions } = useCollection(rewardsEarnedQuery);
+  const { data: rewardTransactions, loading: rewardsLoading } = useCollection(rewardsEarnedQuery);
+  
+  const choresCompleted = choreTransactions?.length ?? 0;
   const rewardsEarned = rewardTransactions?.length ?? 0;
 
+  const isLoading = authLoading || userLoading || transactionsLoading || choresLoading || rewardsLoading;
 
-  const isLoading = authLoading || userLoading || !user;
-
-  if (isLoading) {
+  if (isLoading || !user) {
     return (
        <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3 xl:col-span-4 xl:grid-cols-4">
@@ -280,7 +280,7 @@ export default function StudentDashboardPage() {
                         transaction.type === 'deposit' ? 'text-green-600' : 'text-destructive'
                       }`}
                     >
-                      {transaction.type === 'deposit' ? '+' : ''}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(transaction.amount)}
+                      {transaction.type === 'deposit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(transaction.amount)}
                     </TableCell>
                      <TableCell className="hidden text-right md:table-cell">{new Date(transaction.timestamp).toLocaleDateString()}</TableCell>
                      <TableCell className="text-right">
@@ -309,3 +309,5 @@ export default function StudentDashboardPage() {
     </>
   );
 }
+
+    

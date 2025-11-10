@@ -5,8 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useCollection, useFirestore } from '@/firebase';
 import { useMemo, useState } from 'react';
 import { collection, query } from 'firebase/firestore';
-import type { User } from '@/lib/types';
-import { transactions as mockTransactions } from '@/lib/data'; // Using mock data for transactions for now
+import type { Transaction, User } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Percent, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -26,6 +25,13 @@ export default function AdminAnalyticsPage() {
     }, [firestore]);
 
     const { data: allUsers, loading: usersLoading } = useCollection<User>(usersQuery);
+
+    const transactionsQuery = useMemo(() => {
+        if (!firestore) return null;
+        return query(collection(firestore, 'transactions'));
+    }, [firestore]);
+
+    const { data: mockTransactions } = useCollection<Transaction>(transactionsQuery);
 
     const { roleData, totalUsers, totalBalance } = useMemo(() => {
         if (!allUsers) return { roleData: [], totalUsers: 0, totalBalance: 0 };
@@ -51,20 +57,23 @@ export default function AdminAnalyticsPage() {
     }, [allUsers]);
 
     // TODO: Replace with live aggregate query when available
-    const transactionData = mockTransactions.reduce((acc, tx) => {
-        const month = new Date(tx.date).toLocaleString('default', { month: 'short' });
-        let monthEntry = acc.find(m => m.month === month);
-        if (!monthEntry) {
-            monthEntry = { month, credit: 0, debit: 0 };
-            acc.push(monthEntry);
-        }
-        if (tx.type === 'credit') {
-            monthEntry.credit += tx.amount;
-        } else {
-            monthEntry.debit += tx.amount;
-        }
-        return acc;
-    }, [] as { month: string; credit: number; debit: number }[]).reverse();
+    const transactionData = useMemo(() => {
+        if (!mockTransactions) return [];
+        return mockTransactions.reduce((acc, tx) => {
+            const month = new Date(tx.date).toLocaleString('default', { month: 'short' });
+            let monthEntry = acc.find(m => m.month === month);
+            if (!monthEntry) {
+                monthEntry = { month, credit: 0, debit: 0 };
+                acc.push(monthEntry);
+            }
+            if (tx.type === 'deposit') {
+                monthEntry.credit += tx.amount;
+            } else {
+                monthEntry.debit += tx.amount;
+            }
+            return acc;
+        }, [] as { month: string; credit: number; debit: number }[]).reverse()
+    }, [mockTransactions]);
 
     const handlePayInterest = async () => {
         setIsPayingInterest(true);
@@ -178,3 +187,5 @@ export default function AdminAnalyticsPage() {
     </div>
   );
 }
+
+    
