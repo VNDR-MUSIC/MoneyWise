@@ -54,7 +54,7 @@ export default function Home() {
         avatar: "https://picsum.photos/seed/12/100/100"
       },
       {
-        quote: "As a parent, this is the tool I\'ve been waiting for. My kids are finally learning to budget their allowance, and I can easily track their chores and spending.",
+        quote: "As a parent, this is the tool I've been waiting for. My kids are finally learning to budget their allowance, and I can easily track their chores and spending.",
         name: "Jane Doe",
         title: "Parent",
         avatar: "https://picsum.photos/seed/11/100/100"
