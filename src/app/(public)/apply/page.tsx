@@ -9,11 +9,11 @@ export default function ApplyPage() {
           <Card>
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-extrabold tracking-tight">
-                Become a MoneyWise Partner
+                Apply to be a MoneyWise Partner
               </CardTitle>
               <CardDescription className="mt-2 text-lg">
-                Fill out the application below to start using our platform for your organization.
-                We'll review your application and contact you to discuss your use case, pricing, and onboarding.
+                Fill out the application below to begin the onboarding process for your organization.
+                We'll review your application and contact you to discuss your use case, pricing, and next steps.
               </CardDescription>
             </CardHeader>
             <CardContent>

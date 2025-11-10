@@ -99,114 +99,106 @@ function LoginPageContent() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-secondary p-4">
-      {loginBgImage && (
-        <Image 
-          src={loginBgImage.imageUrl}
-          alt={loginBgImage.description}
-          fill
-          className="object-cover"
-          data-ai-hint={loginBgImage.imageHint}
-        />
-      )}
-      <div className="absolute inset-0 bg-black/50" />
-      <Card className="w-full max-w-md shadow-2xl z-10 bg-background/80 backdrop-blur-sm">
-        <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-extrabold tracking-tight">
-            {isSignUp ? 'Create an Account' : 'Sign In to MoneyWise'}
-          </CardTitle>
-          <CardDescription className="mt-2 text-lg">
-            {isSignUp ? 'Enter your details to get started.' : 'Welcome back! Please sign in to access your dashboard.'}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-6">
-            {error && (
-                <div className="bg-destructive/10 text-destructive p-3 rounded-md text-sm">
-                    <strong>Error:</strong> {error}
+    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
+      <div className="flex items-center justify-center py-12">
+        <div className="mx-auto grid w-[350px] gap-6">
+          <div className="grid gap-2 text-center">
+            <h1 className="text-3xl font-bold">
+                {isSignUp ? 'Create an Account' : 'Sign In'}
+            </h1>
+            <p className="text-balance text-muted-foreground">
+              {isSignUp ? 'Enter your details to get started with MoneyWise.' : 'Welcome back! Sign in to access your dashboard.'}
+            </p>
+          </div>
+           {error && (
+                <div className="bg-destructive/10 text-destructive p-3 rounded-md text-sm text-center">
+                    {error}
                 </div>
             )}
-             <Form {...form}>
-                <form onSubmit={form.handleSubmit(handleEmailAuth)} className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input type="email" placeholder="name@example.com" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Password</FormLabel>
-                        <FormControl>
-                          <Input type="password" placeholder="••••••••" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button type="submit" disabled={loading} className="w-full">
-                    {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    {isSignUp ? 'Sign Up' : 'Sign In'}
-                  </Button>
-                </form>
-            </Form>
-
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">
-                  Or continue with
-                </span>
-              </div>
-            </div>
-
-          <Button onClick={handleGoogleSignIn} disabled={loading} variant="outline" className="w-full">
-            {loading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <GoogleIcon />}
-            {loading ? 'Signing in...' : 'Sign in with Google'}
-          </Button>
-
-            <div className="mt-4 text-center text-sm">
-              {isSignUp ? (
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(handleEmailAuth)} className="grid gap-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="name@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                     <div className="flex items-center">
+                      <FormLabel>Password</FormLabel>
+                      {!isSignUp && (
+                      <Link
+                        href="#"
+                        className="ml-auto inline-block text-sm underline"
+                      >
+                        Forgot your password?
+                      </Link>
+                      )}
+                    </div>
+                    <FormControl>
+                      <Input type="password" placeholder="••••••••" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={loading} className="w-full">
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isSignUp ? 'Create Account' : 'Sign In'}
+              </Button>
+              <Button onClick={handleGoogleSignIn} disabled={loading} variant="outline" className="w-full">
+                {loading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <GoogleIcon />}
+                Sign in with Google
+             </Button>
+            </form>
+          </Form>
+          <div className="mt-4 text-center text-sm">
+             {isSignUp ? (
                 <>
-                  Already have an account?{' '}
+                  Already have an account?{" "}
                   <button onClick={() => setIsSignUp(false)} className="underline">
                     Sign in
                   </button>
                 </>
               ) : (
                 <>
-                  Don't have an account?{' '}
+                  Don't have an end-user account?{" "}
                   <button onClick={() => setIsSignUp(true)} className="underline">
                     Sign up
                   </button>
                 </>
               )}
-            </div>
-
-          <p className="px-8 text-center text-sm text-muted-foreground">
-            By signing in, you agree to our{' '}
-            <Link href="/terms" className="underline underline-offset-4 hover:text-primary">
-              Terms of Service
-            </Link>{' '}
-            and{' '}
-            <Link href="/privacy" className="underline underline-offset-4 hover:text-primary">
-              Privacy Policy
+          </div>
+           <div className="mt-2 text-center text-sm">
+             Looking to become a partner?{" "}
+            <Link href="/apply" className="underline">
+              Apply Here
             </Link>
-            .
-          </p>
-        </CardContent>
-      </Card>
+          </div>
+        </div>
+      </div>
+      <div className="hidden bg-muted lg:block relative">
+        {loginBgImage && (
+            <Image
+            src={loginBgImage.imageUrl}
+            alt={loginBgImage.description}
+            data-ai-hint={loginBgImage.imageHint}
+            fill
+            className="object-cover dark:brightness-[0.4]"
+            />
+        )}
+      </div>
     </div>
   );
 }
