@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -6,6 +7,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import type { PlatformFeature } from '@/lib/types';
+
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-1');
@@ -13,36 +16,48 @@ export default function Home() {
   const forEducationImage = PlaceHolderImages.find(img => img.id === 'hero-3');
   const forCorporateImage = PlaceHolderImages.find(img => img.id === 'hero-7');
 
-  const platformFeatures = [
+  const platformFeatures: PlatformFeature[] = [
     {
       icon: <Landmark className="h-8 w-8 text-primary" />,
       title: 'Private Token Economies',
       description: 'Create and manage your own virtual currency for your school, family, or company.',
+      href: '/features/private-economies',
+      imageId: 'feature-1',
     },
     {
         icon: <ShieldCheck className="h-8 w-8 text-primary" />,
         title: 'Sub-Admin Dashboards',
         description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
+        href: '/features/sub-admin-dashboards',
+        imageId: 'feature-2',
     },
     {
       icon: <BookOpen className="h-8 w-8 text-primary" />,
       title: 'Interactive Learning Modules',
       description: 'Engaging lessons on budgeting, saving, and investing that can be tied to token rewards.',
+      href: '/features/interactive-learning',
+      imageId: 'feature-3',
     },
     {
       icon: <BarChart className="h-8 w-8 text-primary" />,
       title: 'Real-time Analytics',
       description: 'Dashboards to track progress, spending habits, and learning milestones.',
+      href: '/features/real-time-analytics',
+      imageId: 'feature-4',
     },
     {
       icon: <Bot className="h-8 w-8 text-primary" />,
       title: 'AI-Powered Advisor',
       description: 'Personalized tips and goals to improve financial habits, based on activity.',
+      href: '/features/ai-powered-advisor',
+      imageId: 'feature-5',
     },
     {
         icon: <HandCoins className="h-8 w-8 text-primary" />,
         title: 'Customizable Rewards',
         description: 'Define your own system for rewards, chores, and payroll to simulate a real economy.',
+        href: '/features/customizable-rewards',
+        imageId: 'feature-6',
     },
   ];
   
@@ -161,13 +176,15 @@ export default function Home() {
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {platformFeatures.map((feature, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 rounded-lg hover:bg-background/50 transition-colors">
-                  <div className="flex-shrink-0 mt-1">{feature.icon}</div>
-                  <div>
-                    <h3 className="text-lg font-bold">{feature.title}</h3>
-                    <p className="text-muted-foreground">{feature.description}</p>
+                <Link key={index} href={feature.href || '#'} className="block">
+                  <div className="flex items-start gap-4 p-4 rounded-lg hover:bg-background/50 transition-colors h-full border border-transparent hover:border-border">
+                    <div className="flex-shrink-0 mt-1">{feature.icon}</div>
+                    <div>
+                      <h3 className="text-lg font-bold">{feature.title}</h3>
+                      <p className="text-muted-foreground">{feature.description}</p>
+                    </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

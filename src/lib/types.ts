@@ -78,4 +78,5 @@ export type PlatformFeature = {
     title: string;
     description: string;
     imageId: string;
+    href?: string;
 };

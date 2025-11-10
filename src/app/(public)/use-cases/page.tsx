@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -29,37 +29,43 @@ const platformFeatures: PlatformFeature[] = [
       icon: <Landmark className="h-10 w-10 text-primary" />,
       title: 'Private Token Economies',
       description: 'Create and manage your own virtual currency for your school, family, or company.',
-      imageId: 'feature-1'
+      imageId: 'feature-1',
+      href: '/features/private-economies'
     },
     {
         icon: <ShieldCheck className="h-10 w-10 text-primary" />,
         title: 'Sub-Admin Dashboards',
         description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
-        imageId: 'feature-2'
+        imageId: 'feature-2',
+        href: '/features/sub-admin-dashboards'
     },
     {
       icon: <BookOpen className="h-10 w-10 text-primary" />,
       title: 'Interactive Learning',
       description: 'Engaging lessons on budgeting, saving, and investing that can be tied to token rewards.',
-      imageId: 'feature-3'
+      imageId: 'feature-3',
+      href: '/features/interactive-learning'
     },
     {
       icon: <BarChartIcon className="h-10 w-10 text-primary" />,
       title: 'Real-time Analytics',
       description: 'Dashboards to track progress, spending habits, and learning milestones.',
-      imageId: 'feature-4'
+      imageId: 'feature-4',
+      href: '/features/real-time-analytics'
     },
     {
       icon: <Bot className="h-10 w-10 text-primary" />,
       title: 'AI-Powered Advisor',
       description: 'Personalized tips and goals to improve financial habits, based on user activity.',
-      imageId: 'feature-5'
+      imageId: 'feature-5',
+      href: '/features/ai-powered-advisor'
     },
     {
         icon: <HandCoins className="h-10 w-10 text-primary" />,
         title: 'Customizable Rewards',
         description: 'Define your own system for rewards, chores, and payroll to simulate a real economy.',
-        imageId: 'feature-6'
+        imageId: 'feature-6',
+        href: '/features/customizable-rewards'
     },
   ];
 
@@ -98,14 +104,16 @@ export default function UseCasesPage() {
                 {platformFeatures.map((feature) => {
                     const featureImage = PlaceHolderImages.find(img => img.id === feature.imageId);
                     return (
-                        <Card key={feature.title} className="relative overflow-hidden group flex flex-col text-center items-center p-6">
-                            {featureImage && <Image src={featureImage.imageUrl} alt={feature.title} fill className="object-cover opacity-10 group-hover:opacity-20 transition-opacity" data-ai-hint={featureImage.imageHint} />}
-                            <div className="relative z-10 flex flex-col items-center">
-                                <div className="mb-4">{feature.icon}</div>
-                                <CardTitle className="text-xl mb-2">{feature.title}</CardTitle>
-                                <CardDescription>{feature.description}</CardDescription>
-                            </div>
-                        </Card>
+                        <Link href={feature.href || '#'} key={feature.title} className="block">
+                            <Card className="relative overflow-hidden group flex flex-col text-center items-center p-6 h-full hover:bg-card/70 hover:shadow-lg transition-all">
+                                {featureImage && <Image src={featureImage.imageUrl} alt={feature.title} fill className="object-cover opacity-10 group-hover:opacity-20 transition-opacity" data-ai-hint={featureImage.imageHint} />}
+                                <div className="relative z-10 flex flex-col items-center">
+                                    <div className="mb-4">{feature.icon}</div>
+                                    <CardTitle className="text-xl mb-2">{feature.title}</CardTitle>
+                                    <CardDescription>{feature.description}</CardDescription>
+                                </div>
+                            </Card>
+                        </Link>
                     );
                 })}
                 </div>
@@ -151,7 +159,7 @@ export default function UseCasesPage() {
                         </CardHeader>
                         <CardContent className="relative z-10">
                             <ResponsiveContainer width="100%" height={250}>
-                                <BarChart data={educationData}>
+                                <RechartsBarChart data={educationData}>
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis dataKey="name" />
                                 <YAxis unit="%" />
@@ -159,7 +167,7 @@ export default function UseCasesPage() {
                                 <Legend />
                                 <Bar dataKey="Engagement" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
                                 <Bar dataKey="Knowledge Retained" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
-                                </BarChart>
+                                </RechartsBarChart>
                             </ResponsiveContainer>
                         </CardContent>
                         {educationImage && <Image src={educationImage.imageUrl} alt={educationImage.description} fill className="object-cover z-0 opacity-10" data-ai-hint={educationImage.imageHint} />}
