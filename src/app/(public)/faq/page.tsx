@@ -42,8 +42,7 @@ const faqs = [
 
 export default function FAQPage() {
   return (
-    <>
-      {/* FAQ Section */}
+    <div className="bg-background">
       <section className="py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mx-auto max-w-3xl text-center">
@@ -55,7 +54,7 @@ export default function FAQPage() {
             </p>
           </div>
 
-          <div className="mx-auto mt-12 max-w-4xl">
+          <div className="mx-auto mt-12 max-w-4xl bg-card p-4 sm:p-8 rounded-xl shadow-sm">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem value={`item-${index}`} key={index}>
@@ -84,6 +83,6 @@ export default function FAQPage() {
 
         </div>
       </section>
-    </>
+    </div>
   );
 }

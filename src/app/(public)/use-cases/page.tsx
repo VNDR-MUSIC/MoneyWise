@@ -5,7 +5,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Responsive
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, GraduationCap, Users, Briefcase, CheckCircle, Landmark, ShieldCheck, BookOpen, BarChart as BarChartIcon, Bot, HandCoins } from 'lucide-react';
+import { GraduationCap, Users, Briefcase, CheckCircle, Landmark, ShieldCheck, BookOpen, BarChart as BarChartIcon, Bot, HandCoins } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { PlatformFeature } from '@/lib/types';
@@ -127,15 +127,15 @@ export default function UseCasesPage() {
                     </p>
                     <ul className="mt-6 space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Boost student engagement with a rewards-based system.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Track individual and class-wide progress with a powerful admin dashboard.</span>
                         </li>
                          <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Customize learning modules and rewards to fit your curriculum.</span>
                         </li>
                     </ul>
@@ -204,15 +204,15 @@ export default function UseCasesPage() {
                     </p>
                     <ul className="mt-6 space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Automate weekly allowances and create paid chores in seconds.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Gain visibility into your child's spending habits with a simple dashboard.</span>
                         </li>
                          <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Approve withdrawal requests to convert VSD tokens to real-world money or rewards.</span>
                         </li>
                     </ul>
@@ -237,15 +237,15 @@ export default function UseCasesPage() {
                     </p>
                     <ul className="mt-6 space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Increase motivation and drive for internal training initiatives.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Use the admin dashboard to track employee progress and manage token distribution.</span>
                         </li>
                          <li className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-green-500" />
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                             <span>Design a flexible rewards catalog tailored to your company culture.</span>
                         </li>
                     </ul>

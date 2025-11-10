@@ -1,27 +1,63 @@
 import Link from 'next/link';
+import { PiggyBank } from 'lucide-react';
 
 export default function PublicFooter() {
   return (
-    <footer className="border-t">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 md:flex-row md:px-6">
-        <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} MoneyWise. All rights reserved.</p>
-        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          <Link href="/use-cases" className="text-sm hover:underline">
-            Use Cases
-          </Link>
-          <Link href="/faq" className="text-sm hover:underline">
-            FAQ
-          </Link>
-          <Link href="/terms" className="text-sm hover:underline">
-            Terms of Service
-          </Link>
-          <Link href="/privacy" className="text-sm hover-underline">
-            Privacy Policy
-          </Link>
-          <Link href="/apply" className="text-sm hover:underline">
-            Contact Us
-          </Link>
-        </nav>
+    <footer className="border-t bg-secondary/50">
+      <div className="container mx-auto px-4 py-12 md:px-6">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div className="flex flex-col gap-2">
+            <Link href="/" className="flex items-center gap-2 mb-2">
+              <PiggyBank className="h-8 w-8 text-primary" />
+              <span className="text-xl font-bold">MoneyWise</span>
+            </Link>
+            <p className="text-sm text-muted-foreground">
+              Empowering financial literacy through technology.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-3">Platform</h4>
+            <nav className="flex flex-col gap-2">
+              <Link href="/use-cases" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                Use Cases
+              </Link>
+              <Link href="/#features" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                Features
+              </Link>
+              <Link href="/apply" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                Become a Partner
+              </Link>
+            </nav>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-3">Company</h4>
+            <nav className="flex flex-col gap-2">
+              <Link href="/faq" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                About Us
+              </Link>
+              <Link href="/faq" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                FAQ
+              </Link>
+              <Link href="/apply" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                Contact
+              </Link>
+            </nav>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-3">Legal</h4>
+            <nav className="flex flex-col gap-2">
+              <Link href="/terms" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                Terms of Service
+              </Link>
+              <Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                Privacy Policy
+              </Link>
+            </nav>
+          </div>
+        </div>
+        <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
+          &copy; {new Date().getFullYear()} MoneyWise Inc. All rights reserved.
+        </div>
       </div>
     </footer>
   );
