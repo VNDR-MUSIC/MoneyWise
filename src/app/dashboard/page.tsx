@@ -40,6 +40,7 @@ export default function DashboardRedirectPage() {
     // Maybe the user document wasn't created on signup.
     // For now, we'll send them to a default page, but a real app might send them to a profile setup page.
     else if (!loading && authUser && !userProfile) {
+        console.warn('User is authenticated but no profile was found. Redirecting to student dashboard.');
         router.replace('/dashboard/student'); 
     }
 
