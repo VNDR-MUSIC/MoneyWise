@@ -55,7 +55,7 @@ export default function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10 border-2 border-primary/20">
-            <AvatarImage src={userProfile?.avatarUrl || ''} alt={userProfile?.name || ''} data-ai-hint="person portrait" />
+            <AvatarImage src={userProfile?.photoURL || ''} alt={userProfile?.name || ''} data-ai-hint="person portrait" />
             <AvatarFallback>{userInitials}</AvatarFallback>
           </Avatar>
         </Button>

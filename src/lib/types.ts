@@ -4,7 +4,7 @@ export type User = {
   uid: string; // Firebase Auth UID
   name: string;
   email: string;
-  avatarUrl?: string;
+  photoURL?: string;
   role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin' | 'partner' | 'end-user';
   partnerId?: string; // ID of the partner org
   balances: {
