@@ -8,6 +8,7 @@ import { getAdvice } from './actions';
 import type { PersonalizedSpendingAdviceOutput } from '@/ai/flows/personalized-spending-advice';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
+import { VsdLogo } from '@/components/vsd-logo';
 
 export default function AdvisorPage() {
   const [advice, setAdvice] = useState<PersonalizedSpendingAdviceOutput | null>(null);
@@ -72,8 +73,10 @@ export default function AdvisorPage() {
                  {advice.targetAmount && (
                     <div className="flex flex-col items-center justify-center gap-2 p-6 rounded-lg bg-card/50 border">
                         <span className="text-sm text-muted-foreground">Suggested Target</span>
-                        <div className="text-5xl font-bold text-accent">{advice.targetAmount}</div>
-                        <span className="font-semibold text-muted-foreground">VSD</span>
+                        <div className="text-5xl font-bold text-accent flex items-center gap-2">
+                          <VsdLogo className="h-10 w-10" />
+                          {advice.targetAmount}
+                        </div>
                     </div>
                 )}
                 <div className="flex items-start gap-4 rounded-lg bg-card/50 p-4 border">

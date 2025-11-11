@@ -162,7 +162,7 @@ export default function AdminUserManagementPage() {
                 <TableCell className="hidden md:table-cell">
                   <Badge variant={user.status === 'active' ? "secondary" : "destructive"}>{user.status}</Badge>
                 </TableCell>
-                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(user.balances?.spending || 0).replace('USD', 'VSD')}</TableCell>
+                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'decimal', minimumFractionDigits: 2 }).format(user.balances?.spending || 0)} VSD</TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -195,5 +195,3 @@ export default function AdminUserManagementPage() {
       </>
     )
 }
-
-    

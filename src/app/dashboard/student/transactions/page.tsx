@@ -72,7 +72,7 @@ export default function TransactionsPage() {
                       transaction.type === 'deposit' ? 'text-green-600' : 'text-destructive'
                     }`}
                   >
-                     {transaction.type === 'deposit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(Math.abs(transaction.amount)).replace('USD', 'VSD')}
+                     {transaction.type === 'deposit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'decimal', minimumFractionDigits: 2 }).format(Math.abs(transaction.amount))} VSD
                   </TableCell>
                 </TableRow>
               ))}

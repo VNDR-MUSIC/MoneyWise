@@ -15,6 +15,7 @@ import { RequestWithdrawalDialog } from '@/components/request-withdrawal-dialog'
 import { TransferDialog } from '@/components/transfer-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SavingsDialog } from '@/components/savings-dialog';
+import { VsdLogo } from '@/components/vsd-logo';
 
 function BalanceSkeleton() {
   return (
@@ -74,9 +75,8 @@ function RecentTransactionsSkeleton() {
 }
 
 function formatVSD(amount: number) {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' })
-        .format(amount || 0)
-        .replace('USD', 'VSD');
+    return new Intl.NumberFormat('en-US', { style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .format(amount || 0);
 }
 
 export default function StudentDashboardPage() {
@@ -125,7 +125,7 @@ export default function StudentDashboardPage() {
     );
   }, [firestore, authUser]);
 
-  const { data: rewardTransactions, loading: rewardsLoading } = useCollection(rewardsEarnedQuery);
+  const { data: rewardTransactions, loading: rewardsLoading } = useCollection(rewardTransactionsQuery);
   
   const choresCompleted = choreTransactions?.length ?? 0;
   const rewardsEarned = rewardTransactions?.length ?? 0;
@@ -160,7 +160,8 @@ export default function StudentDashboardPage() {
           <Card className="sm:col-span-2 xl:col-span-2 bg-gradient-to-br from-primary/90 to-primary text-primary-foreground shadow-lg">
             <CardHeader>
               <CardDescription className="text-primary-foreground/80">Total VSD Balance</CardDescription>
-              <CardTitle className="text-5xl tracking-tight">
+              <CardTitle className="text-5xl tracking-tight flex items-center gap-2">
+                <VsdLogo className="h-10 w-10" />
                 {formatVSD(totalBalance)}
               </CardTitle>
             </CardHeader>
@@ -172,13 +173,13 @@ export default function StudentDashboardPage() {
                         <TabsTrigger value="investments" disabled>Investing</TabsTrigger>
                     </TabsList>
                     <TabsContent value="spending" className="text-center pt-2">
-                        <p className="text-3xl font-bold">{formatVSD(user.balances?.spending ?? 0)}</p>
+                        <p className="text-3xl font-bold">{formatVSD(user.balances?.spending ?? 0)} VSD</p>
                     </TabsContent>
                     <TabsContent value="savings" className="text-center pt-2">
-                        <p className="text-3xl font-bold">{formatVSD(user.balances?.savings ?? 0)}</p>
+                        <p className="text-3xl font-bold">{formatVSD(user.balances?.savings ?? 0)} VSD</p>
                     </TabsContent>
                     <TabsContent value="investments" className="text-center pt-2">
-                         <p className="text-3xl font-bold">{formatVSD(user.balances?.investments ?? 0)}</p>
+                         <p className="text-3xl font-bold">{formatVSD(user.balances?.investments ?? 0)} VSD</p>
                     </TabsContent>
                 </Tabs>
             </CardContent>
@@ -280,7 +281,7 @@ export default function StudentDashboardPage() {
                         transaction.type === 'deposit' ? 'text-green-600' : 'text-destructive'
                       }`}
                     >
-                      {transaction.type === 'deposit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(transaction.amount)}
+                      {transaction.type === 'deposit' ? '+' : '-'}{new Intl.NumberFormat('en-US', { style: 'decimal', minimumFractionDigits: 2 }).format(transaction.amount)} VSD
                     </TableCell>
                      <TableCell className="hidden text-right md:table-cell">{new Date(transaction.timestamp).toLocaleDateString()}</TableCell>
                      <TableCell className="text-right">
@@ -309,5 +310,3 @@ export default function StudentDashboardPage() {
     </>
   );
 }
-
-    

@@ -71,7 +71,7 @@ export function SavingsDialog({ open, onOpenChange, user }: SavingsDialogProps) 
     if (result.success) {
         toast({
             title: 'Funds Moved Successfully',
-            description: `You moved ${data.amount} VSD.`,
+            description: `You moved ${data.amount.toFixed(2)} VSD.`,
         });
         reset();
         onOpenChange(false);

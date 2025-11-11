@@ -133,5 +133,3 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
     </Dialog>
   );
 }
-
-    

@@ -109,7 +109,7 @@ export default function AdminAnalyticsPage() {
           <CardTitle>Total VSD in Circulation</CardTitle>
         </CardHeader>
         <CardContent>
-        <div className="text-4xl font-bold">{usersLoading ? '...' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(totalBalance).replace('USD', 'VSD')}</div>
+        <div className="text-4xl font-bold">{usersLoading ? '...' : `${new Intl.NumberFormat('en-US').format(totalBalance)} VSD`}</div>
         <p className="text-xs text-muted-foreground">across all managed user wallets</p>
         </CardContent>
       </Card>
@@ -187,5 +187,3 @@ export default function AdminAnalyticsPage() {
     </div>
   );
 }
-
-    
