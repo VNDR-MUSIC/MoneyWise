@@ -1,9 +1,32 @@
 
-import { ArrowRight, PiggyBank } from 'lucide-react';
+'use client';
+
+import { ArrowRight, PiggyBank, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from './ui/button';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+  } from "@/components/ui/dropdown-menu"
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
+
 
 export default function PublicHeader() {
+  const pathname = usePathname();
+  const features = [
+    { name: "Private Economies", href: "/features/private-economies"},
+    { name: "Admin Dashboards", href: "/features/sub-admin-dashboards"},
+    { name: "Interactive Learning", href: "/features/interactive-learning"},
+    { name: "Real-time Analytics", href: "/features/real-time-analytics"},
+    { name: "AI-Powered Advisor", href: "/features/ai-powered-advisor"},
+    { name: "Customizable Rewards", href: "/features/customizable-rewards"},
+  ];
+
+  const isFeaturesPage = pathname.startsWith('/features');
+
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
@@ -15,6 +38,20 @@ export default function PublicHeader() {
           <Link href="/use-cases" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
             Use Cases
           </Link>
+           <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className={cn("text-sm font-medium text-muted-foreground hover:text-primary", isFeaturesPage && "text-primary")}>
+                    Features <ChevronDown className="ml-1 h-4 w-4" />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+                {features.map(feature => (
+                    <DropdownMenuItem key={feature.name} asChild>
+                        <Link href={feature.href}>{feature.name}</Link>
+                    </DropdownMenuItem>
+                ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Link href="/faq" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
             FAQ
           </Link>
