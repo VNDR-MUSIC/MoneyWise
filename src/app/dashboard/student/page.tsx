@@ -125,7 +125,7 @@ export default function StudentDashboardPage() {
     );
   }, [firestore, authUser]);
 
-  const { data: rewardTransactions, loading: rewardsLoading } = useCollection(rewardTransactionsQuery);
+  const { data: rewardTransactions, loading: rewardsLoading } = useCollection(rewardsEarnedQuery);
   
   const choresCompleted = choreTransactions?.length ?? 0;
   const rewardsEarned = rewardTransactions?.length ?? 0;
