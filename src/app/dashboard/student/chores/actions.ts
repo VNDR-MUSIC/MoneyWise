@@ -1,3 +1,4 @@
+
 'use server';
 
 import { getFirestore } from 'firebase-admin/firestore';
@@ -60,3 +61,5 @@ export async function completeChore(choreId: string) {
     return { success: false, error: 'Could not submit your chore at this time.' };
   }
 }
+
+    

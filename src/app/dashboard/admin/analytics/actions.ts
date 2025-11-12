@@ -1,3 +1,4 @@
+
 'use server';
 
 import { getFirestore } from 'firebase-admin/firestore';
@@ -100,3 +101,5 @@ export async function payInterest(rate: number) {
     return { success: false, error: error.message };
   }
 }
+
+    

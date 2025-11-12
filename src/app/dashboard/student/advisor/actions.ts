@@ -1,3 +1,4 @@
+
 'use server';
 
 import { getPersonalizedSpendingAdvice } from '@/ai/flows/personalized-spending-advice';
@@ -9,7 +10,6 @@ import type { Transaction, User } from '@/lib/types';
 import { headers } from 'next/headers';
 import { DecodedIdToken } from 'firebase-admin/auth';
 
-// Initialize Firebase Admin SDK if not already initialized
 if (getApps().length === 0) {
   initializeApp();
 }
@@ -77,3 +77,5 @@ export async function getAdvice() {
     throw new Error('Could not retrieve AI-powered advice at this time. Please try again later.');
   }
 }
+
+    
