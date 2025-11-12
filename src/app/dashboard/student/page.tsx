@@ -105,12 +105,12 @@ export default function StudentDashboardPage() {
 
   const { data: transactions, loading: transactionsLoading } = useCollection<Transaction>(transactionsQuery);
 
-  const choresCompletedQuery = useMemo(() => {
+    const choresCompletedQuery = useMemo(() => {
     if (!firestore || !authUser) return null;
     return query(
-      collection(firestore, 'transactions'),
-      where('userId', '==', authUser.uid),
-      where('category', '==', 'Chores')
+        collection(firestore, 'transactions'),
+        where('userId', '==', authUser.uid),
+        where('category', '==', 'Chores')
     );
   }, [firestore, authUser]);
 
@@ -119,9 +119,9 @@ export default function StudentDashboardPage() {
   const rewardsEarnedQuery = useMemo(() => {
     if (!firestore || !authUser) return null;
     return query(
-      collection(firestore, 'transactions'),
-      where('userId', '==', authUser.uid),
-      where('category', '==', 'Rewards')
+        collection(firestore, 'transactions'),
+        where('userId', '==', authUser.uid),
+        where('category', '==', 'Rewards')
     );
   }, [firestore, authUser]);
 
