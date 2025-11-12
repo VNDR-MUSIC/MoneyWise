@@ -18,7 +18,7 @@ export default function PublicHeader() {
   const pathname = usePathname();
   const features = [
     { name: "Private Economies", href: "/features/private-economies"},
-    { name: "Admin Dashboards", href: "/features/sub-admin-dashboards"},
+    { name: "Sub-Admin Dashboards", href: "/features/sub-admin-dashboards"},
     { name: "Interactive Learning", href: "/features/interactive-learning"},
     { name: "Real-time Analytics", href: "/features/real-time-analytics"},
     { name: "AI-Powered Advisor", href: "/features/ai-powered-advisor"},
