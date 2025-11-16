@@ -53,11 +53,14 @@ export default function PublicHeader() {
                 ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <Link href="/roadmap" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            Roadmap
+          </Link>
+          <Link href="/founding-members" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            Founding Members
+          </Link>
           <Link href="/faq" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
             FAQ
-          </Link>
-          <Link href="/apply" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-            Become a Partner
           </Link>
         </nav>
         <div className="flex items-center gap-4">
@@ -65,8 +68,8 @@ export default function PublicHeader() {
             <Link href="/login">Log In</Link>
           </Button>
           <Button asChild>
-            <Link href="/login">
-              Get Started <ArrowRight className="ml-2 h-4 w-4" />
+            <Link href="/apply">
+              Become a Partner <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </div>

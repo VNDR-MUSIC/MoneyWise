@@ -83,14 +83,17 @@ export default function PublicFooter() {
                 <Link href="/use-cases" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Use Cases
                 </Link>
-                <Link href="/apply" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Partners
+                 <Link href="/founding-members" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Founding Members
                 </Link>
                 <Link href="/roadmap" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Roadmap
                 </Link>
                  <Link href="/faq" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   FAQ
+                </Link>
+                 <Link href="/apply" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Become a Partner
                 </Link>
               </nav>
             </div>

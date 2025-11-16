@@ -128,16 +128,16 @@ export default function RoadmapPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-32">
+      <section className="py-20 md:py-32 bg-secondary/30">
         <div className="container text-center">
           <h2 className="text-3xl font-bold tracking-tighter">Ready to Join the Revolution?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Get started with MoneyWise today and be the first to experience these features as they launch.
+            Be the first to know when these features launch and get a chance to become a Founding Member.
           </p>
           <div className="mt-8">
             <Button size="lg" asChild>
-              <Link href="/apply">
-                Become a Partner <ArrowRight className="ml-2" />
+              <Link href="/founding-members">
+                Become a Founding Member <ArrowRight className="ml-2" />
               </Link>
             </Button>
           </div>
