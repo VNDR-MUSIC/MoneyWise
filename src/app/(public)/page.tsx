@@ -4,10 +4,15 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins } from 'lucide-react';
+import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PlatformFeature } from '@/lib/types';
+import { useAuth } from '@/firebase';
+import { signInAnonymously } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 
 export default function Home() {
@@ -15,6 +20,33 @@ export default function Home() {
   const forParentsImage = PlaceHolderImages.find(img => img.id === 'hero-5');
   const forEducationImage = PlaceHolderImages.find(img => img.id === 'hero-3');
   const forCorporateImage = PlaceHolderImages.find(img => img.id === 'hero-7');
+  const auth = useAuth();
+  const router = useRouter();
+  const [isDemoLoading, setIsDemoLoading] = useState(false);
+  const { toast } = useToast();
+
+  const handleDemoLogin = async () => {
+    if (!auth) {
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Demo login is currently unavailable. Please try again later.'
+        });
+        return;
+    }
+    setIsDemoLoading(true);
+    try {
+        await signInAnonymously(auth);
+        router.push('/dashboard/student');
+    } catch(error: any) {
+        toast({
+            variant: 'destructive',
+            title: 'Demo Login Failed',
+            description: 'Could not start the demo session. Please try again.'
+        });
+        setIsDemoLoading(false);
+    }
+  }
 
   const platformFeatures: PlatformFeature[] = [
     {
@@ -101,10 +133,11 @@ export default function Home() {
                     Become a Partner <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <Link href="/dashboard">
-                    Explore Student Demo
-                  </Link>
+                <Button size="lg" variant="outline" onClick={handleDemoLogin} disabled={isDemoLoading}>
+                    {isDemoLoading ? (
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    ) : null}
+                  Explore Student Demo
                 </Button>
               </div>
             </div>
