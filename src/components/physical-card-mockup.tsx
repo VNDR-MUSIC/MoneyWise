@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PiggyBank } from 'lucide-react';
@@ -10,10 +11,10 @@ function QrCodePlaceholder() {
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 100 100"
       className="h-16 w-16"
-      fill="url(#copper-gradient)"
+      fill="url(#light-copper-gradient)"
     >
       <defs>
-        <linearGradient id="copper-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="light-copper-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style={{ stopColor: '#fde047' }} />
           <stop offset="100%" style={{ stopColor: '#f59e0b' }} />
         </linearGradient>
@@ -26,7 +27,7 @@ function QrCodePlaceholder() {
 const CopperText = ({ children, className }: { children: React.ReactNode; className?: string }) => (
     <span
         className={cn(
-            'bg-gradient-to-br from-yellow-300 via-amber-500 to-yellow-300 bg-clip-text text-transparent',
+            'bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-300 bg-clip-text text-transparent',
             className
         )}
     >
@@ -39,18 +40,20 @@ export function PhysicalCardMockup({ className }: { className?: string }) {
     <div className="group [perspective:1000px]">
         <div
         className={cn(
-            'relative aspect-[85.6/53.98] w-full max-w-xs rounded-xl p-5 shadow-2xl transition-transform duration-500 [transform-style:preserve-3d] group-hover:rotate-y-6 group-hover:rotate-x-1',
-            'bg-gradient-to-br from-gray-900 to-black',
+            'relative aspect-[85.6/53.98] w-full max-w-xs rounded-xl p-5 shadow-2xl transition-transform duration-500 [transform-style:preserve-3d] group-hover:-rotate-y-6 group-hover:-rotate-x-1',
+            'bg-gradient-to-br from-gray-900 to-black overflow-hidden',
             className
         )}
         >
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre-v2.png')] opacity-10"></div>
+             <div className="absolute -top-1/2 left-0 w-full h-full bg-white/10 opacity-30 blur-2xl transform -rotate-45 -translate-x-1/2 group-hover:-translate-x-1/4 transition-transform duration-500 ease-in-out"></div>
+
 
             <div className="relative z-10 flex h-full flex-col justify-between">
                 {/* Header */}
                 <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <PiggyBank className="h-7 w-7 text-amber-400/70" />
+                    <PiggyBank className="h-7 w-7 text-amber-500/50" />
                     <span className="text-lg font-bold">
                         <CopperText>MoneyWise</CopperText>
                     </span>
@@ -80,3 +83,4 @@ export function PhysicalCardMockup({ className }: { className?: string }) {
     </div>
   );
 }
+
