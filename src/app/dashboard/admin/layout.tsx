@@ -3,7 +3,7 @@
 import { SidebarProvider, Sidebar, SidebarInset, SidebarHeader, SidebarContent, SidebarFooter } from '@/components/ui/sidebar';
 import Header from '@/components/header';
 import { Button } from '@/components/ui/button';
-import { PiggyBank, Settings, LogOut, Users, BarChart, Landmark, ClipboardList, BookMarked } from 'lucide-react';
+import { PiggyBank, Settings, LogOut, Users, BarChart, Landmark, ClipboardList, BookMarked, Plug } from 'lucide-react';
 import Link from 'next/link';
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
@@ -18,6 +18,7 @@ function AdminSidebarNav() {
       { href: '/dashboard/admin/learning', label: 'Learning', icon: BookMarked },
       { href: '/dashboard/admin/analytics', label: 'Analytics', icon: BarChart },
       { href: '/dashboard/admin/withdrawals', label: 'Withdrawals', icon: Landmark },
+      { href: '/dashboard/admin/integrations', label: 'Integrations', icon: Plug },
     ];
   
     return (
