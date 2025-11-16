@@ -6,6 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, CheckCircle, LayoutDashboard, ShieldCheck, Settings } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { MoreFeatures } from '@/components/more-features';
 
 export default function SubAdminDashboardsPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'feature-2');
@@ -111,22 +112,7 @@ export default function SubAdminDashboardsPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-32">
-        <div className="container text-center">
-          <h2 className="text-3xl font-bold tracking-tighter">Ready to Take Control?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Become a partner to get your own dashboard and start building your community.
-          </p>
-          <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="/apply">
-                Become a Partner <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <MoreFeatures currentFeatureTitle="Sub-Admin Dashboards" />
     </div>
   );
 }

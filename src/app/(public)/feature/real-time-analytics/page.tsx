@@ -9,6 +9,7 @@ import { ArrowRight, BarChart, CheckCircle, PieChart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ResponsiveContainer, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Bar } from 'recharts';
+import { MoreFeatures } from '@/components/more-features';
 
 
 const sampleData = [
@@ -143,22 +144,7 @@ export default function RealTimeAnalyticsPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-32">
-        <div className="container text-center">
-          <h2 className="text-3xl font-bold tracking-tighter">Ready to See the Full Picture?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Get the insights you need to run a successful and impactful program.
-          </p>
-          <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="/apply">
-                Become a Partner <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <MoreFeatures currentFeatureTitle="Real-time Analytics" />
     </div>
   );
 }

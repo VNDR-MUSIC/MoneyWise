@@ -6,6 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, Bot, CheckCircle, Lightbulb } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { MoreFeatures } from '@/components/more-features';
 
 export default function AIPoweredAdvisorPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'feature-5');
@@ -111,22 +112,7 @@ export default function AIPoweredAdvisorPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-32">
-        <div className="container text-center">
-          <h2 className="text-3xl font-bold tracking-tighter">Ready to Add Intelligence to Your Program?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Leverage the power of AI to provide a truly personalized financial literacy experience.
-          </p>
-          <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="/apply">
-                Become a Partner <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <MoreFeatures currentFeatureTitle="AI-Powered Financial Advisor" />
     </div>
   );
 }

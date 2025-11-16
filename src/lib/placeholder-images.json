@@ -33,13 +33,13 @@
     {
       "id": "hero-5",
       "description": "A parent teaching a child about money.",
-      "imageUrl": "https://images.unsplash.com/photo-1580377968103-84cadc052dc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFyZW50JTIwY2hpbGR8ZW58MHx8fHwxNzYyMzQ3NTc5fDA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1580377968103-84cadc052dc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFyZW50JTIwY2hpbGR8ZW58MHx8fHwxNzYyMzQ3NTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "parent child"
     },
     {
       "id": "hero-6",
       "description": "A digital wallet on a smartphone.",
-      "imageUrl": "https://images.unsplash.com/photo-1726065235158-d9c3f817f331?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMHdhbGxldHxlbnwwfHx8fDE3NjIyNTcyMTR8MA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1726065235158-d9c3f817f331?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMHdhbGxldHxlbnwwfHx8fDE3NjIyNTcyMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital wallet"
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "feature-1",
       "description": "Abstract image representing economy",
-      "imageUrl": "https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGVjb25vbXl8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGVjb25vbXl8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract economy"
     },
     {

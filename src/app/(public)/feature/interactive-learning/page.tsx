@@ -6,6 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, BookOpen, CheckCircle, GraduationCap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { MoreFeatures } from '@/components/more-features';
 
 export default function InteractiveLearningPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'feature-3');
@@ -111,22 +112,7 @@ export default function InteractiveLearningPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-32">
-        <div className="container text-center">
-          <h2 className="text-3xl font-bold tracking-tighter">Ready to Make Learning Rewarding?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Integrate your curriculum or training program with our powerful, incentivized learning system.
-          </p>
-          <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="/apply">
-                Become a Partner <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <MoreFeatures currentFeatureTitle="Interactive Learning" />
     </div>
   );
 }

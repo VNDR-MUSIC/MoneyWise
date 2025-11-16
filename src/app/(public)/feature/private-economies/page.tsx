@@ -6,6 +6,7 @@ import { VsdLogo } from '@/components/vsd-logo';
 import { ArrowRight, CheckCircle, Landmark, Lock, University } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { MoreFeatures } from '@/components/more-features';
 
 export default function PrivateEconomiesPage() {
   const keyAspects = [
@@ -112,24 +113,7 @@ export default function PrivateEconomiesPage() {
         </div>
       </section>
 
-      {/* Roadmap Teaser Section */}
-      <section className="py-20 md:py-32">
-        <div className="container">
-          <div className="text-center bg-gradient-to-br from-primary to-accent/80 text-primary-foreground rounded-2xl p-10 md:p-16">
-            <h2 className="text-3xl font-extrabold tracking-tighter">Beyond the Sandbox: The Future is a Marketplace</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/80">
-              We're building the next generation of financial education. Soon, your private economy will become a launchpad for understanding entrepreneurship, stock markets, and P2P trading.
-            </p>
-            <div className="mt-8">
-              <Button size="lg" variant="secondary" asChild>
-                <Link href="/roadmap">
-                  Explore the Roadmap <ArrowRight className="ml-2" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MoreFeatures currentFeatureTitle="Private Token Economies" />
     </div>
   );
 }
