@@ -5,7 +5,7 @@ import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, GraduationCap, CheckCircle, BookOpen, BarChartIcon, Trophy } from 'lucide-react';
+import { ArrowRight, GraduationCap, BookOpen, BarChartIcon, Trophy } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -41,9 +41,10 @@ export default function EducationUseCasePage() {
 
   return (
     <div className="bg-background">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
-        <section className="relative py-20 md:py-32 bg-secondary/30">
-            <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <section className="relative py-20 md:py-32">
+            <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6">
                     <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
                         <GraduationCap className="h-5 w-5"/>
@@ -78,7 +79,7 @@ export default function EducationUseCasePage() {
 
         {/* The Challenge & Solution */}
          <section className="py-20 md:py-24">
-            <div className="container mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-16 items-center">
                 <div className="space-y-4">
                      <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">The Challenge: Abstract Concepts, Limited Engagement</h2>
                      <p className="text-muted-foreground md:text-lg">
@@ -100,8 +101,8 @@ export default function EducationUseCasePage() {
         </section>
 
         {/* Key Features Section */}
-        <section className="py-20 md:py-24 bg-secondary/30">
-            <div className="container">
+        <section className="py-20 md:py-24 bg-secondary/30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">A Powerful Toolkit for the Modern Educator</h2>
                     <p className="mt-4 max-w-3xl mx-auto text-muted-foreground md:text-lg">
@@ -126,7 +127,7 @@ export default function EducationUseCasePage() {
 
         {/* Data/Chart Section */}
         <section className="py-20 md:py-24">
-            <div className="container grid items-center gap-8 md:grid-cols-2 md:gap-16">
+            <div className="mx-auto max-w-7xl grid items-center gap-8 md:grid-cols-2 md:gap-16">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
                     {analyticsImage && <Image src={analyticsImage.imageUrl} alt="Data Analytics" fill className="object-cover" data-ai-hint="data analytics" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
@@ -160,7 +161,7 @@ export default function EducationUseCasePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 md:py-32 bg-secondary/30 border-t">
+        <section className="py-20 md:py-32 bg-secondary/30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 border-t">
             <div className="container text-center">
                 <h2 className="text-3xl font-bold tracking-tighter">Ready to Bring Financial Literacy to Life?</h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
@@ -175,8 +176,7 @@ export default function EducationUseCasePage() {
                 </div>
             </div>
         </section>
+      </div>
     </div>
   );
 }
-
-    

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -161,36 +162,36 @@ export default function Home() {
           </div>
           <div className="container mx-auto mt-12 grid gap-8 md:grid-cols-3">
              <Link href="/use-cases/education" className="block group">
-                <Card className="relative flex flex-col overflow-hidden text-left transition-all group-hover:shadow-xl min-h-[350px]">
-                    {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forEducationImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all group-hover:from-black/90"></div>
-                    <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
-                        <GraduationCap className="h-10 w-10 text-primary-foreground mb-4" />
-                        <CardTitle className="text-2xl text-primary-foreground">For Education</CardTitle>
-                        <p className="text-primary-foreground/80 mt-2">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
-                    </div>
+                <Card className="flex flex-col text-left transition-all h-full group-hover:shadow-xl group-hover:-translate-y-1">
+                    <CardHeader>
+                        <GraduationCap className="h-10 w-10 text-primary mb-4" />
+                        <CardTitle className="text-2xl">For Education</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-1">
+                        <p className="text-muted-foreground">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
+                    </CardContent>
                 </Card>
              </Link>
              <Link href="/use-cases/parents" className="block group">
-                <Card className="relative flex flex-col overflow-hidden text-left transition-all group-hover:shadow-xl min-h-[350px]">
-                    {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forParentsImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all group-hover:from-black/90"></div>
-                    <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
-                        <Users className="h-10 w-10 text-primary-foreground mb-4" />
-                        <CardTitle className="text-2xl text-primary-foreground">For Parents</CardTitle>
-                        <p className="text-primary-foreground/80 mt-2">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
-                    </div>
+                <Card className="flex flex-col text-left transition-all h-full group-hover:shadow-xl group-hover:-translate-y-1">
+                    <CardHeader>
+                        <Users className="h-10 w-10 text-primary mb-4" />
+                        <CardTitle className="text-2xl">For Parents</CardTitle>
+                    </CardHeader>
+                     <CardContent className="flex-1">
+                        <p className="text-muted-foreground">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
+                    </CardContent>
                 </Card>
              </Link>
             <Link href="/use-cases/corporate" className="block group">
-                <Card className="relative flex flex-col overflow-hidden text-left transition-all group-hover:shadow-xl min-h-[350px]">
-                    {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forCorporateImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all group-hover:from-black/90"></div>
-                    <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
-                        <Briefcase className="h-10 w-10 text-primary-foreground mb-4" />
-                        <CardTitle className="text-2xl text-primary-foreground">For Business</CardTitle>
-                        <p className="text-primary-foreground/80 mt-2">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
-                    </div>
+                <Card className="flex flex-col text-left transition-all h-full group-hover:shadow-xl group-hover:-translate-y-1">
+                    <CardHeader>
+                        <Briefcase className="h-10 w-10 text-primary mb-4" />
+                        <CardTitle className="text-2xl">For Business</CardTitle>
+                    </CardHeader>
+                     <CardContent className="flex-1">
+                        <p className="text-muted-foreground">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
+                    </CardContent>
                 </Card>
             </Link>
           </div>

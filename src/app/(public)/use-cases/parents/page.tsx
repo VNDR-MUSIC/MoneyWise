@@ -5,7 +5,7 @@ import { Pie, PieChart, Cell, Tooltip, Legend, ResponsiveContainer } from 'recha
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, Users, CheckCircle, CircleDashed, CheckCircle2, PiggyBank, HandCoins } from 'lucide-react';
+import { ArrowRight, Users, CheckCircle, PiggyBank, HandCoins } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -19,7 +19,6 @@ const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3
 
 export default function ParentsUseCasePage() {
     const heroImage = PlaceHolderImages.find(img => img.id === 'hero-5');
-    const choresImage = PlaceHolderImages.find(img => img.id === 'feature-6');
 
     const keyFeatures = [
         {
@@ -44,9 +43,10 @@ export default function ParentsUseCasePage() {
 
   return (
     <div className="bg-background">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
-        <section className="relative py-20 md:py-32 bg-secondary/30">
-            <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <section className="relative py-20 md:py-32">
+            <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6">
                     <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
                         <Users className="h-5 w-5"/>
@@ -81,7 +81,7 @@ export default function ParentsUseCasePage() {
 
         {/* The Challenge & Solution */}
          <section className="py-20 md:py-24">
-            <div className="container mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-16 items-center">
                 <div className="space-y-4">
                      <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">The Challenge: Cash is Disappearing, Lessons Aren't Sticking</h2>
                      <p className="text-muted-foreground md:text-lg">
@@ -103,8 +103,8 @@ export default function ParentsUseCasePage() {
         </section>
 
         {/* Key Features Section */}
-        <section className="py-20 md:py-24 bg-secondary/30">
-            <div className="container">
+        <section className="py-20 md:py-24 bg-secondary/30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Simple Tools for Super-Parents</h2>
                     <p className="mt-4 max-w-3xl mx-auto text-muted-foreground md:text-lg">
@@ -129,7 +129,7 @@ export default function ParentsUseCasePage() {
 
         {/* Data/Chart Section */}
         <section className="py-20 md:py-24">
-            <div className="container grid items-center gap-8 md:grid-cols-2 md:gap-16">
+            <div className="mx-auto max-w-7xl grid items-center gap-8 md:grid-cols-2 md:gap-16">
                 <div className="md:order-last">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Gain Insight into Their Financial World</h2>
                     <p className="mt-4 text-muted-foreground md:text-lg">
@@ -173,7 +173,7 @@ export default function ParentsUseCasePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 md:py-32 bg-secondary/30 border-t">
+        <section className="py-20 md:py-32 bg-secondary/30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 border-t">
             <div className="container text-center">
                 <h2 className="text-3xl font-bold tracking-tighter">Ready to Raise a Money-Smart Kid?</h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
@@ -188,8 +188,7 @@ export default function ParentsUseCasePage() {
                 </div>
             </div>
         </section>
+      </div>
     </div>
   );
 }
-
-    

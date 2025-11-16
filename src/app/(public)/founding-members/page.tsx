@@ -211,7 +211,7 @@ export default function FoundingMembersPage() {
               </CardHeader>
               <CardContent>
                 {loading ? <div className="h-48 w-full bg-muted animate-pulse rounded-md"></div> : <FoundingMembersForm />}
-              </TCardContent>
+              </CardContent>
             </Card>
           </div>
         </div>
