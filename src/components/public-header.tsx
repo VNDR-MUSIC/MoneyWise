@@ -9,6 +9,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
+    DropdownMenuSeparator,
   } from "@/components/ui/dropdown-menu"
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -46,6 +47,10 @@ export default function PublicHeader() {
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuItem asChild>
+                    <Link href="/features">All Features</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
                 {features.map(feature => (
                     <DropdownMenuItem key={feature.name} asChild>
                         <Link href={feature.href}>{feature.name}</Link>
