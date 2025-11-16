@@ -5,10 +5,11 @@ import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { GraduationCap, Users, Briefcase, CheckCircle, Landmark, ShieldCheck, BookOpen, BarChart as BarChartIcon, Bot, HandCoins } from 'lucide-react';
+import { GraduationCap, Users, Briefcase, CheckCircle, Landmark, ShieldCheck, BookOpen, BarChart as BarChartIcon, Bot, HandCoins, QrCode } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { PlatformFeature } from '@/lib/types';
+import { PhysicalCardMockup } from '@/components/physical-card-mockup';
 
 
 const educationData = [
@@ -100,7 +101,7 @@ export default function UseCasesPage() {
                         MoneyWise provides everything you need to create, manage, and scale your own financial ecosystem.
                     </p>
                 </div>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {platformFeatures.map((feature) => {
                     const featureImage = PlaceHolderImages.find(img => img.id === feature.imageId);
                     return (
@@ -116,6 +117,16 @@ export default function UseCasesPage() {
                         </Link>
                     );
                 })}
+                <Link href={'/features/physical-cards'} className="block">
+                    <Card className="relative overflow-hidden group flex flex-col text-center items-center p-6 h-full hover:bg-card/70 hover:shadow-lg transition-all">
+                        <div className="relative z-10 flex flex-col items-center">
+                            <div className="mb-4"><QrCode className="h-10 w-10 text-primary" /></div>
+                            <CardTitle className="text-xl mb-2">Physical Cards & QR</CardTitle>
+                            <CardDescription className="mb-4">Bridge the digital and physical worlds.</CardDescription>
+                            <PhysicalCardMockup className="!w-48 !max-w-none" />
+                        </div>
+                    </Card>
+                </Link>
                 </div>
             </div>
         </section>

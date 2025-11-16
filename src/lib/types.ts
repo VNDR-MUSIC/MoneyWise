@@ -91,4 +91,5 @@ export type PlatformFeature = {
     description: string;
     imageId: string;
     href?: string;
+    link?: string;
 };

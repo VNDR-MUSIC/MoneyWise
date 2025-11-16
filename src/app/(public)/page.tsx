@@ -13,6 +13,7 @@ import { signInAnonymously } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { PhysicalCardMockup } from '@/components/physical-card-mockup';
 
 
 export default function Home() {
@@ -48,55 +49,42 @@ export default function Home() {
     }
   }
 
-  const platformFeatures: PlatformFeature[] = [
+  const platformFeatures: Omit<PlatformFeature, 'imageId' | 'href'>[] = [
     {
       icon: <Landmark className="h-8 w-8 text-primary" />,
       title: 'Private Token Economies',
       description: 'Create and manage your own virtual currency for your school, family, or company.',
-      href: '/features/private-economies',
-      imageId: 'feature-1',
+      link: '/features/private-economies',
     },
     {
         icon: <ShieldCheck className="h-8 w-8 text-primary" />,
         title: 'Sub-Admin Dashboards',
         description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
-        href: '/features/sub-admin-dashboards',
-        imageId: 'feature-2',
-    },
-    {
-        icon: <QrCode className="h-8 w-8 text-primary" />,
-        title: 'Physical Cards & QR Codes',
-        description: 'Bridge the digital and physical worlds with redeemable cards and scannable chore codes.',
-        href: '/features/physical-cards',
-        imageId: 'feature-7',
+        link: '/features/sub-admin-dashboards',
     },
     {
       icon: <BookOpen className="h-8 w-8 text-primary" />,
       title: 'Interactive Learning Modules',
       description: 'Engaging lessons on budgeting, saving, and investing that can be tied to token rewards.',
-      href: '/features/interactive-learning',
-      imageId: 'feature-3',
+      link: '/features/interactive-learning',
     },
     {
       icon: <BarChart className="h-8 w-8 text-primary" />,
       title: 'Real-time Analytics',
       description: 'Dashboards to track progress, spending habits, and learning milestones.',
-      href: '/features/real-time-analytics',
-      imageId: 'feature-4',
+      link: '/features/real-time-analytics',
     },
     {
       icon: <Bot className="h-8 w-8 text-primary" />,
       title: 'AI-Powered Advisor',
       description: 'Personalized tips and goals to improve financial habits, based on activity.',
-      href: '/features/ai-powered-advisor',
-      imageId: 'feature-5',
+      link: '/features/ai-powered-advisor',
     },
     {
         icon: <HandCoins className="h-8 w-8 text-primary" />,
         title: 'Customizable Rewards',
         description: 'Define your own system for rewards, chores, and payroll to simulate a real economy.',
-        href: '/features/customizable-rewards',
-        imageId: 'feature-6',
+        link: '/features/customizable-rewards',
     },
   ];
   
@@ -215,8 +203,8 @@ export default function Home() {
               </p>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {platformFeatures.map((feature, index) => (
-                <Link key={index} href={feature.href || '#'} className="block">
+              {platformFeatures.map((feature) => (
+                <Link key={feature.title} href={feature.link || '#'} className="block">
                   <div className="flex items-start gap-4 p-4 rounded-lg hover:bg-background/50 transition-colors h-full border border-transparent hover:border-border">
                     <div className="flex-shrink-0 mt-1">{feature.icon}</div>
                     <div>
@@ -226,6 +214,18 @@ export default function Home() {
                   </div>
                 </Link>
               ))}
+               <Link href={'/features/physical-cards'} className="block">
+                  <Card className="h-full p-4 rounded-lg hover:bg-background/50 transition-colors border border-transparent hover:border-border flex flex-col justify-center">
+                    <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 mt-1"><QrCode className="h-8 w-8 text-primary" /></div>
+                        <div>
+                        <h3 className="text-lg font-bold">Physical Cards & QR Codes</h3>
+                        <p className="text-muted-foreground">Bridge the digital and physical worlds with redeemable cards and scannable chore codes.</p>
+                        </div>
+                    </div>
+                    <PhysicalCardMockup className="mt-4 !w-60 !max-w-none mx-auto" />
+                  </Card>
+                </Link>
             </div>
           </div>
         </section>
