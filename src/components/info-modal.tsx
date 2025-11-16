@@ -29,7 +29,7 @@ export function InfoModal({ isOpen, onClose, title, logoSrc, description, siteUr
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <div className="flex justify-center mb-4">
-             <Image src={logoSrc} alt={`${title} Logo`} width={150} height={42} className={title.includes('VSD') ? 'dark:invert' : ''} />
+             <Image src={logoSrc} alt={`${title} Logo`} width={150} height={42} />
           </div>
           <DialogTitle className="text-center text-2xl">{title}</DialogTitle>
         </DialogHeader>

@@ -8,7 +8,6 @@ export function VsdLogo({ className }: { className?: string }) {
         src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
         alt="VSD Token"
         fill
-        className="dark:invert"
         />
     </div>
   );

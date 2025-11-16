@@ -126,7 +126,7 @@ export default function PublicFooter() {
                 <div className="flex items-center gap-2">
                     <p className="text-sm text-muted-foreground">Powered by</p>
                     <button onClick={() => openModal('vsd')} className="opacity-80 hover:opacity-100 transition-opacity">
-                        <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Network Logo" width={80} height={22} className="dark:invert" />
+                        <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Network Logo" width={80} height={22} />
                     </button>
                 </div>
             </div>
