@@ -1,17 +1,69 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useUser, useFirestore, useCollection } from '@/firebase';
-import { QrScanner } from '@zxing/react-qr-scanner';
 import { QRCode } from 'react-qrcode-logo';
 import { TransferDialog } from '@/components/transfer-dialog';
 import type { User } from '@/lib/types';
 import { collection } from 'firebase/firestore';
-import { VsdLogo } from '@/components/vsd-logo';
+import { Html5QrcodeScanner, Html5QrcodeScanType } from 'html5-qrcode';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { CameraOff } from 'lucide-react';
+
+
+function QrScanner({ onResult, onError }: { onResult: (decodedText: string, decodedResult: any) => void, onError: (errorMessage: string) => void }) {
+  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const scanner = new Html5QrcodeScanner(
+      'qr-reader',
+      { 
+        fps: 10, 
+        qrbox: { width: 250, height: 250 },
+        supportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA]
+      },
+      false // verbose
+    );
+
+    const checkCameraPermission = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream.getTracks().forEach(track => track.stop());
+        setHasPermission(true);
+      } catch (err) {
+        setHasPermission(false);
+      }
+    };
+    checkCameraPermission();
+
+    scanner.render(onResult, onError);
+
+    return () => {
+      scanner.clear().catch(error => {
+        console.error("Failed to clear html5-qrcode-scanner.", error);
+      });
+    };
+  }, [onResult, onError]);
+
+  return (
+    <div className="aspect-video w-full">
+      <div id="qr-reader" />
+      {hasPermission === false && (
+        <Alert variant="destructive" className="mt-4">
+          <CameraOff className="h-4 w-4" />
+          <AlertTitle>Camera Permission Denied</AlertTitle>
+          <AlertDescription>
+            Camera access is required to scan QR codes. Please enable it in your browser settings.
+          </AlertDescription>
+        </Alert>
+      )}
+    </div>
+  );
+}
+
 
 export default function P2PTransferPage() {
   const { toast } = useToast();
@@ -33,22 +85,23 @@ export default function P2PTransferPage() {
     return allUsers.find(u => u.uid === scannedUserId) || null;
   }, [scannedUserId, allUsers]);
 
-  const handleScanResult = (result: any) => {
-    if (result) {
-      const scannedId = result.getText();
-      // Basic validation
-      if (scannedId && typeof scannedId === 'string' && scannedId.length > 5) {
-         if (scannedId === user?.uid) {
+  const handleScanResult = (decodedText: string) => {
+      if (decodedText && typeof decodedText === 'string' && decodedText.length > 5) {
+         if (decodedText === user?.uid) {
             toast({ variant: 'destructive', title: 'Cannot Scan Own Code', description: 'You cannot initiate a transfer to yourself.' });
             return;
         }
-        setScannedUserId(scannedId);
+        setScannedUserId(decodedText);
         setIsTransferDialogOpen(true);
       } else {
         toast({ variant: 'destructive', title: 'Invalid QR Code', description: 'This does not seem to be a valid user QR code.' });
       }
-    }
   };
+
+  const handleScanError = (errorMessage: string) => {
+    // console.error(`QR Scanner Error: ${errorMessage}`);
+  };
+
 
   const onDialogClose = useCallback(() => {
     setIsTransferDialogOpen(false);
@@ -62,7 +115,6 @@ export default function P2PTransferPage() {
         open={isTransferDialogOpen} 
         onOpenChange={onDialogClose}
         user={user}
-        // Prefill recipient data
         initialData={{
           recipientEmail: scannedUser.email,
           recipientName: scannedUser.name || '',
@@ -81,22 +133,9 @@ export default function P2PTransferPage() {
             <CardDescription>Use your camera to scan another user's QR code to send them VSD.</CardDescription>
             </CardHeader>
             <CardContent>
-            <div className="aspect-video bg-muted rounded-md flex items-center justify-center overflow-hidden">
-                <QrScanner
-                    onResult={handleScanResult}
-                    onError={(error) => {
-                         if (error.name === 'NotAllowedError') {
-                            toast({
-                                variant: 'destructive',
-                                title: 'Camera Access Denied',
-                                description: 'Please enable camera permissions in your browser settings to use the QR scanner.',
-                            });
-                         }
-                    }}
-                    containerStyle={{ width: '100%', height: '100%' }}
-                    videoStyle={{ objectFit: 'cover' }}
-                />
-            </div>
+              <div className="bg-muted rounded-md flex items-center justify-center overflow-hidden">
+                <QrScanner onResult={handleScanResult} onError={handleScanError} />
+              </div>
             </CardContent>
         </Card>
       </TabsContent>

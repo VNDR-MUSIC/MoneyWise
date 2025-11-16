@@ -1,13 +1,65 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Ticket, Loader2 } from 'lucide-react';
+import { Ticket, Loader2, CameraOff } from 'lucide-react';
 import { redeemCodeByValue } from './actions';
 import { useToast } from '@/hooks/use-toast';
-import { QrScanner } from '@zxing/react-qr-scanner';
+import { Html5QrcodeScanner, Html5QrcodeScanType } from 'html5-qrcode';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+
+function QrScanner({ onResult, onError }: { onResult: (decodedText: string, decodedResult: any) => void, onError: (errorMessage: string) => void }) {
+  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const scanner = new Html5QrcodeScanner(
+      'qr-reader',
+      { 
+        fps: 10, 
+        qrbox: { width: 250, height: 250 },
+        supportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA]
+      },
+      false // verbose
+    );
+
+    const checkCameraPermission = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream.getTracks().forEach(track => track.stop());
+        setHasPermission(true);
+      } catch (err) {
+        setHasPermission(false);
+      }
+    };
+    checkCameraPermission();
+
+    scanner.render(onResult, onError);
+
+    return () => {
+      scanner.clear().catch(error => {
+        console.error("Failed to clear html5-qrcode-scanner.", error);
+      });
+    };
+  }, [onResult, onError]);
+
+  return (
+    <div className="aspect-video w-full">
+      <div id="qr-reader" />
+      {hasPermission === false && (
+        <Alert variant="destructive" className="mt-4">
+          <CameraOff className="h-4 w-4" />
+          <AlertTitle>Camera Permission Denied</AlertTitle>
+          <AlertDescription>
+            Camera access is required to scan QR codes. Please enable it in your browser settings.
+          </AlertDescription>
+        </Alert>
+      )}
+    </div>
+  );
+}
+
 
 export default function RedeemCodePage() {
   const [code, setCode] = useState('');
@@ -47,14 +99,15 @@ export default function RedeemCodePage() {
     handleRedeem(code);
   }
 
-  const handleScanResult = (result: any) => {
-    if (result) {
-      const scannedCode = result.getText();
-      if (scannedCode) {
-        setCode(scannedCode);
-        handleRedeem(scannedCode);
-      }
+  const handleScanResult = (decodedText: string) => {
+    if (decodedText) {
+      setCode(decodedText);
+      handleRedeem(decodedText);
     }
+  };
+  
+  const handleScanError = (errorMessage: string) => {
+    // Can be ignored. This fires when no QR code is found.
   };
 
   return (
@@ -65,21 +118,8 @@ export default function RedeemCodePage() {
           <CardDescription>Use your camera to scan the QR code on your card.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video bg-muted rounded-md flex items-center justify-center overflow-hidden">
-             <QrScanner
-                onResult={handleScanResult}
-                onError={(error) => {
-                    if (error.name === 'NotAllowedError') {
-                    toast({
-                        variant: 'destructive',
-                        title: 'Camera Access Denied',
-                        description: 'Please enable camera permissions in your browser settings to use the QR scanner.',
-                    });
-                    }
-                }}
-                containerStyle={{ width: '100%', height: '100%' }}
-                videoStyle={{ objectFit: 'cover' }}
-            />
+          <div className="bg-muted rounded-md flex items-center justify-center overflow-hidden">
+             <QrScanner onResult={handleScanResult} onError={handleScanError} />
           </div>
         </CardContent>
       </Card>
