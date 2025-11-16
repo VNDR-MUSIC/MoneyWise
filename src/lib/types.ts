@@ -26,6 +26,11 @@ export type Partner = {
     totalVSDIssued: number;
     totalVSDWithdrawn: number;
     centralBankBalance: number;
+    featureFlags?: {
+        topUpCards?: boolean;
+        choreQrCodes?: boolean;
+        p2pQrTransfer?: boolean;
+    }
 }
 
 export type Transaction = {

@@ -25,7 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { approveChore } from "./actions";
-import { Check, PlusCircle } from "lucide-react";
+import { Check, PlusCircle, QrCode } from "lucide-react";
 import { CreateChoreDialog } from "@/components/create-chore-dialog";
 
 function ChoresSkeleton() {
@@ -117,6 +117,15 @@ export default function AdminChoresPage() {
                                     >
                                       <Check className="mr-2 h-4 w-4" />
                                       {submittingChoreId === chore.id ? "Approving..." : "Approve"}
+                                    </Button>
+                                )}
+                                {chore.status === 'active' && (
+                                     <Button
+                                      size="sm"
+                                      variant="outline"
+                                    >
+                                      <QrCode className="mr-2 h-4 w-4" />
+                                      Print QR
                                     </Button>
                                 )}
                             </TableCell>

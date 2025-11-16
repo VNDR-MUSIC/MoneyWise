@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Banknote, Landmark, MoreVertical, CircleCheck, Lightbulb, Send, PiggyBank, ArrowRightLeft, QrCode } from 'lucide-react';
+import { ArrowUpRight, Banknote, Landmark, MoreVertical, CircleCheck, Lightbulb, Send, PiggyBank, ArrowRightLeft, QrCode, Scan } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -16,6 +16,7 @@ import { TransferDialog } from '@/components/transfer-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SavingsDialog } from '@/components/savings-dialog';
 import { VsdLogo } from '@/components/vsd-logo';
+import { useFeatureFlags } from '@/firebase/feature-flag-provider';
 
 function BalanceSkeleton() {
   return (
@@ -85,6 +86,7 @@ export default function StudentDashboardPage() {
   const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
   const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false);
   const [isSavingsDialogOpen, setIsSavingsDialogOpen] = useState(false);
+  const { flags } = useFeatureFlags();
 
   const userDocRef = useMemo(() => {
     if (!firestore || !authUser) return null;
@@ -183,10 +185,17 @@ export default function StudentDashboardPage() {
                     </TabsContent>
                 </Tabs>
             </CardContent>
-            <CardFooter className="gap-2">
-                <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border flex-1" asChild>
-                    <Link href="/dashboard/student/redeem"><QrCode className="mr-2"/>Redeem Code</Link>
-                </Button>
+            <CardFooter className="flex flex-wrap gap-2">
+                {flags.topUpCards && (
+                  <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border flex-1" asChild>
+                      <Link href="/dashboard/student/redeem"><QrCode className="mr-2"/>Redeem Code</Link>
+                  </Button>
+                )}
+                 {flags.p2pQrTransfer && (
+                  <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border flex-1" asChild>
+                      <Link href="/dashboard/student/p2p-transfer"><Scan className="mr-2"/>Scan to Pay</Link>
+                  </Button>
+                )}
                 <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsTransferDialogOpen(true)}>
                     <Send className="mr-2"/>Transfer
                 </Button>

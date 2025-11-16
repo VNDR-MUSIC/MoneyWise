@@ -72,7 +72,16 @@
             "users": { "type": "array", "items": { "type": "string" }, "description": "Array of end-user UIDs managed by this partner." },
             "totalVSDIssued": { "type": "number" },
             "totalVSDWithdrawn": { "type": "number" },
-            "centralBankBalance": { "type": "number", "description": "The partner's pool of VSD tokens to be distributed." }
+            "centralBankBalance": { "type": "number", "description": "The partner's pool of VSD tokens to be distributed." },
+            "featureFlags": {
+                "type": "object",
+                "description": "Defines which optional features are enabled for this partner's users.",
+                "properties": {
+                    "topUpCards": { "type": "boolean", "description": "Enable redeeming VSD from physical top-up cards." },
+                    "choreQrCodes": { "type": "boolean", "description": "Enable completing chores by scanning a QR code." },
+                    "p2pQrTransfer": { "type": "boolean", "description": "Enable user-to-user transfers via QR code." }
+                }
+            }
         },
         "required": ["uid", "centralBankBalance"]
     },

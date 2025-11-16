@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Loader2 } from 'lucide-react';
+import { Loader2, QrCode } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from './ui/textarea';
 import { createChore } from '@/app/dashboard/admin/chores/actions';
@@ -100,14 +100,20 @@ export function CreateChoreDialog({ open, onOpenChange }: CreateChoreDialogProps
                 {errors.rewardVSD && <p className="text-sm text-destructive">{errors.rewardVSD.message}</p>}
             </div>
           </div>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isSubmitting}>
-              Cancel
+          <DialogFooter className="justify-between sm:justify-between">
+            <Button type="button" variant="outline" onClick={() => { /* TODO: Implement print QR logic */ }} disabled={isSubmitting}>
+              <QrCode className="mr-2 h-4 w-4" />
+              Print QR Code
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Create Chore
-            </Button>
+            <div className="flex gap-2">
+                <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} disabled={isSubmitting}>
+                Cancel
+                </Button>
+                <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                Create Chore
+                </Button>
+            </div>
           </DialogFooter>
         </form>
       </DialogContent>
