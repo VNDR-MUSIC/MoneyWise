@@ -67,9 +67,9 @@ export default function PhysicalCardsPage() {
       {/* Key Aspects Section */}
       <section className="py-20 md:py-24">
         <div className="container">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Make Your Economy Real</h2>
-            <p className="mt-4 max-w-3xl mx-auto text-muted-foreground md:text-lg">
+            <p className="mt-4 text-muted-foreground md:text-lg">
               From instant rewards to gamified chores, our physical integration brings your VSD economy to life.
             </p>
           </div>

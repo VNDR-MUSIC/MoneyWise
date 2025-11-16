@@ -77,9 +77,9 @@ export default function RealTimeAnalyticsPage() {
       {/* Key Aspects Section */}
       <section className="py-20 md:py-24">
         <div className="container">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">From Raw Data to Actionable Insights</h2>
-            <p className="mt-4 max-w-3xl mx-auto text-muted-foreground md:text-lg">
+            <p className="mt-4 text-muted-foreground md:text-lg">
               Our dashboards are designed to be intuitive, giving you the information you need to measure success and refine your program.
             </p>
           </div>
