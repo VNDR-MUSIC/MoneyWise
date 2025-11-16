@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins, Loader2, QrCode } from 'lucide-react';
 import Image from 'next/image';
@@ -160,35 +160,32 @@ export default function Home() {
             </p>
           </div>
           <div className="container mx-auto mt-12 grid gap-8 md:grid-cols-3">
-            <Card className="overflow-hidden group text-left">
-              <CardHeader>
-                <GraduationCap className="h-10 w-10 text-primary mb-4" />
-                <CardTitle className="text-2xl">For Education</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
-                {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} width={600} height={400} className="mt-6 rounded-lg object-cover aspect-video grayscale group-hover:grayscale-0 transition-all" data-ai-hint={forEducationImage.imageHint} />}
-              </CardContent>
+             <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl">
+                {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forEducationImage.imageHint} />}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
+                    <GraduationCap className="h-10 w-10 text-primary-foreground mb-4" />
+                    <CardTitle className="text-2xl text-primary-foreground">For Education</CardTitle>
+                    <p className="text-primary-foreground/80 mt-2">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
+                </div>
             </Card>
-             <Card className="overflow-hidden group text-left">
-              <CardHeader>
-                <Users className="h-10 w-10 text-primary mb-4" />
-                <CardTitle className="text-2xl">For Parents</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
-                 {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} width={600} height={400} className="mt-6 rounded-lg object-cover aspect-video grayscale group-hover:grayscale-0 transition-all" data-ai-hint={forParentsImage.imageHint} />}
-              </CardContent>
+            <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl">
+                {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forParentsImage.imageHint} />}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
+                    <Users className="h-10 w-10 text-primary-foreground mb-4" />
+                    <CardTitle className="text-2xl text-primary-foreground">For Parents</CardTitle>
+                    <p className="text-primary-foreground/80 mt-2">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
+                </div>
             </Card>
-             <Card className="overflow-hidden group text-left">
-              <CardHeader>
-                <Briefcase className="h-10 w-10 text-primary mb-4" />
-                <CardTitle className="text-2xl">For Business</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
-                 {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} width={600} height={400} className="mt-6 rounded-lg object-cover aspect-video grayscale group-hover:grayscale-0 transition-all" data-ai-hint={forCorporateImage.imageHint} />}
-              </CardContent>
+            <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl">
+                {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forCorporateImage.imageHint} />}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
+                    <Briefcase className="h-10 w-10 text-primary-foreground mb-4" />
+                    <CardTitle className="text-2xl text-primary-foreground">For Business</CardTitle>
+                    <p className="text-primary-foreground/80 mt-2">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
+                </div>
             </Card>
           </div>
         </section>
@@ -202,28 +199,26 @@ export default function Home() {
                 MoneyWise provides everything you need to create, manage, and scale your own financial ecosystem.
               </p>
             </div>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {platformFeatures.map((feature) => (
-                <Link key={feature.title} href={feature.link || '#'} className="block">
-                  <div className="flex items-start gap-4 p-4 rounded-lg hover:bg-background/50 transition-colors h-full border border-transparent hover:border-border">
-                    <div className="flex-shrink-0 mt-1">{feature.icon}</div>
-                    <div>
-                      <h3 className="text-lg font-bold">{feature.title}</h3>
-                      <p className="text-muted-foreground">{feature.description}</p>
-                    </div>
-                  </div>
+                <Link key={feature.title} href={feature.link || '#'} className="block h-full">
+                  <Card className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all">
+                      <div className="flex-shrink-0">{feature.icon}</div>
+                      <div>
+                        <h3 className="text-lg font-bold">{feature.title}</h3>
+                        <p className="text-muted-foreground mt-1">{feature.description}</p>
+                      </div>
+                  </Card>
                 </Link>
               ))}
-               <Link href={'/features/physical-cards'} className="block">
-                  <Card className="h-full p-4 rounded-lg hover:bg-background/50 transition-colors border border-transparent hover:border-border flex flex-col justify-center">
-                    <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 mt-1"><QrCode className="h-8 w-8 text-primary" /></div>
-                        <div>
-                        <h3 className="text-lg font-bold">Physical Cards & QR Codes</h3>
-                        <p className="text-muted-foreground">Bridge the digital and physical worlds with redeemable cards and scannable chore codes.</p>
-                        </div>
+               <Link href={'/features/physical-cards'} className="block h-full xl:col-span-2">
+                  <Card className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all lg:flex-row lg:items-center">
+                    <div className="flex-shrink-0"><QrCode className="h-8 w-8 text-primary" /></div>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-bold">Physical Cards & QR Codes</h3>
+                      <p className="text-muted-foreground mt-1">Bridge the digital and physical worlds with redeemable cards and scannable chore codes.</p>
                     </div>
-                    <PhysicalCardMockup className="mt-4 !w-60 !max-w-none mx-auto" />
+                    <PhysicalCardMockup className="mt-4 lg:mt-0 !w-60 !max-w-none" />
                   </Card>
                 </Link>
             </div>
