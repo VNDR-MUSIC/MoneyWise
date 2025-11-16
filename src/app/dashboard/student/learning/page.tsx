@@ -9,6 +9,8 @@ import { useMemo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { completeModule } from './actions';
 import { useToast } from '@/hooks/use-toast';
+import { VsdLogo } from '@/components/vsd-logo';
+import { InfoModal } from '@/components/info-modal';
 
 function ModulesSkeleton() {
   return (
@@ -40,6 +42,7 @@ export default function LearningPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
   const [submittingModuleId, setSubmittingModuleId] = useState<string | null>(null);
+  const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
 
   const modulesQuery = useMemo(() => {
     if (!firestore) return null;
@@ -73,6 +76,15 @@ export default function LearningPage() {
   }
 
   return (
+    <>
+       <InfoModal
+        isOpen={isVsdModalOpen}
+        onClose={() => setIsVsdModalOpen(false)}
+        title="VSD Network"
+        logoSrc="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+        description="VSD (Virtual School Dollar) is a virtual currency for the MoneyWise platform. It is used to teach financial literacy in a safe, controlled environment. It is not real money."
+        siteUrl="https://vsd.network"
+      />
     <Card>
         <CardHeader>
         <CardTitle>Learning Modules</CardTitle>
@@ -88,8 +100,9 @@ export default function LearningPage() {
                     {isCompleted(module) ? <CheckCircle2 className="text-green-500" /> : <CircleDashed className="text-muted-foreground" />}
                     {module.title}
                     </CardTitle>
-                    <CardDescription>
-                    Reward: <span className="font-bold text-primary">{module.pointsReward} VSD</span>
+                    <CardDescription className="flex items-center">
+                    Reward: <span className="font-bold text-primary ml-1">{module.pointsReward}</span>
+                     <VsdLogo onClick={() => setIsVsdModalOpen(true)} className="h-6 w-6 ml-1" />
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -111,5 +124,6 @@ export default function LearningPage() {
         )}
         </CardContent>
     </Card>
+    </>
   );
 }

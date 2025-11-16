@@ -23,6 +23,8 @@ import { useMemo, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PlusCircle, Users } from "lucide-react";
 import { CreateModuleDialog } from "@/components/create-module-dialog";
+import { VsdLogo } from "@/components/vsd-logo";
+import { InfoModal } from "@/components/info-modal";
 
 function ModulesSkeleton() {
     return (
@@ -43,6 +45,7 @@ function ModulesSkeleton() {
 export default function AdminLearningPage() {
     const firestore = useFirestore();
     const [isCreateModuleOpen, setIsCreateModuleOpen] = useState(false);
+    const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
 
     const modulesQuery = useMemo(() => {
         if (!firestore) return null;
@@ -53,6 +56,14 @@ export default function AdminLearningPage() {
     
     return (
         <>
+        <InfoModal
+            isOpen={isVsdModalOpen}
+            onClose={() => setIsVsdModalOpen(false)}
+            title="VSD Network"
+            logoSrc="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+            description="VSD (Virtual School Dollar) is a virtual currency for the MoneyWise platform. It is used to teach financial literacy in a safe, controlled environment. It is not real money."
+            siteUrl="https://vsd.network"
+        />
         <CreateModuleDialog open={isCreateModuleOpen} onOpenChange={setIsCreateModuleOpen} />
         <Card>
             <CardHeader>
@@ -85,7 +96,10 @@ export default function AdminLearningPage() {
                                 <TableRow key={module.id}>
                                     <TableCell className="font-medium">{module.title}</TableCell>
                                     <TableCell className="text-muted-foreground max-w-sm truncate">{module.description}</TableCell>
-                                    <TableCell className="text-right font-mono">{module.pointsReward.toFixed(2)} VSD</TableCell>
+                                    <TableCell className="text-right font-mono flex items-center justify-end">
+                                      {module.pointsReward.toFixed(2)}
+                                      <VsdLogo onClick={() => setIsVsdModalOpen(true)} className="h-6 w-6 ml-1" />
+                                    </TableCell>
                                     <TableCell className="text-center">
                                         <div className="flex items-center justify-center gap-2">
                                             <Users className="h-4 w-4 text-muted-foreground"/>

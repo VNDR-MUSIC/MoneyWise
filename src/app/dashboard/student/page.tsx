@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SavingsDialog } from '@/components/savings-dialog';
 import { VsdLogo } from '@/components/vsd-logo';
 import { useFeatureFlags } from '@/firebase/feature-flag-provider';
+import { InfoModal } from '@/components/info-modal';
 
 function BalanceSkeleton() {
   return (
@@ -87,6 +88,7 @@ export default function StudentDashboardPage() {
   const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false);
   const [isSavingsDialogOpen, setIsSavingsDialogOpen] = useState(false);
   const { flags } = useFeatureFlags();
+  const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
 
   const userDocRef = useMemo(() => {
     if (!firestore || !authUser) return null;
@@ -153,6 +155,14 @@ export default function StudentDashboardPage() {
 
   return (
     <>
+    <InfoModal
+        isOpen={isVsdModalOpen}
+        onClose={() => setIsVsdModalOpen(false)}
+        title="VSD Network"
+        logoSrc="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+        description="VSD (Virtual School Dollar) is a virtual currency for the MoneyWise platform. It is used to teach financial literacy in a safe, controlled environment. It is not real money."
+        siteUrl="https://vsd.network"
+      />
     <RequestWithdrawalDialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen} user={user} />
     <TransferDialog open={isTransferDialogOpen} onOpenChange={setIsTransferDialogOpen} user={user} />
     <SavingsDialog open={isSavingsDialogOpen} onOpenChange={setIsSavingsDialogOpen} user={user} />
@@ -163,7 +173,7 @@ export default function StudentDashboardPage() {
             <CardHeader>
               <CardDescription className="text-primary-foreground/80">Total VSD Balance</CardDescription>
               <CardTitle className="text-5xl tracking-tight flex items-center gap-2">
-                <VsdLogo className="h-10 w-10" />
+                <VsdLogo onClick={() => setIsVsdModalOpen(true)} className="h-10 w-10" />
                 {formatVSD(totalBalance)}
               </CardTitle>
             </CardHeader>

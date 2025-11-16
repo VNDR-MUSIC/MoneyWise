@@ -33,6 +33,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AddUserDialog } from "@/components/add-user-dialog";
 import { TransactionDialog } from "@/components/transaction-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { VsdLogo } from "@/components/vsd-logo";
+import { InfoModal } from "@/components/info-modal";
 
 function UserManagementSkeleton() {
     return (
@@ -62,6 +64,7 @@ export default function AdminUserManagementPage() {
     const firestore = useFirestore();
     const [searchTerm, setSearchTerm] = useState('');
     const [isAddUserOpen, setIsAddUserOpen] = useState(false);
+    const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
     const [transactionDialogState, setTransactionDialogState] = useState<{
         open: boolean;
         type: 'deposit' | 'deduct';
@@ -101,6 +104,14 @@ export default function AdminUserManagementPage() {
 
     return (
         <>
+        <InfoModal
+            isOpen={isVsdModalOpen}
+            onClose={() => setIsVsdModalOpen(false)}
+            title="VSD Network"
+            logoSrc="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+            description="VSD (Virtual School Dollar) is a virtual currency for the MoneyWise platform. It is used to teach financial literacy in a safe, controlled environment. It is not real money."
+            siteUrl="https://vsd.network"
+        />
         <AddUserDialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen} />
         <TransactionDialog 
             {...transactionDialogState}
@@ -140,7 +151,10 @@ export default function AdminUserManagementPage() {
                 <TableHead>User</TableHead>
                 <TableHead>Role</TableHead>
                 <TableHead className="hidden md:table-cell">Status</TableHead>
-                <TableHead className="text-right">Spending Balance</TableHead>
+                <TableHead className="text-right flex items-center justify-end gap-1">
+                    Spending Balance
+                    <VsdLogo onClick={() => setIsVsdModalOpen(true)} className="h-6 w-6" />
+                </TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -171,7 +185,7 @@ export default function AdminUserManagementPage() {
                 <TableCell className="hidden md:table-cell">
                   <Badge variant={user.status === 'active' ? "secondary" : "destructive"}>{user.status}</Badge>
                 </TableCell>
-                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'decimal', minimumFractionDigits: 2 }).format(user.balances?.spending || 0)} VSD</TableCell>
+                <TableCell className="text-right font-medium">{new Intl.NumberFormat('en-US', { style: 'decimal', minimumFractionDigits: 2 }).format(user.balances?.spending || 0)}</TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

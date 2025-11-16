@@ -9,11 +9,13 @@ import type { PersonalizedSpendingAdviceOutput } from '@/ai/flows/personalized-s
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
 import { VsdLogo } from '@/components/vsd-logo';
+import { InfoModal } from '@/components/info-modal';
 
 export default function AdvisorPage() {
   const [advice, setAdvice] = useState<PersonalizedSpendingAdviceOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
 
   const handleGetAdvice = async () => {
     setIsLoading(true);
@@ -30,6 +32,15 @@ export default function AdvisorPage() {
   };
 
   return (
+    <>
+     <InfoModal
+        isOpen={isVsdModalOpen}
+        onClose={() => setIsVsdModalOpen(false)}
+        title="VSD Network"
+        logoSrc="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+        description="VSD (Virtual School Dollar) is a virtual currency for the MoneyWise platform. It is used to teach financial literacy in a safe, controlled environment. It is not real money."
+        siteUrl="https://vsd.network"
+      />
     <div className="grid gap-6">
       <Card>
         <CardHeader>
@@ -74,7 +85,7 @@ export default function AdvisorPage() {
                     <div className="flex flex-col items-center justify-center gap-2 p-6 rounded-lg bg-card/50 border">
                         <span className="text-sm text-muted-foreground">Suggested Target</span>
                         <div className="text-5xl font-bold text-accent flex items-center gap-2">
-                          <VsdLogo className="h-10 w-10" />
+                          <VsdLogo onClick={() => setIsVsdModalOpen(true)} className="h-10 w-10" />
                           {advice.targetAmount}
                         </div>
                     </div>
@@ -91,5 +102,6 @@ export default function AdvisorPage() {
         </Card>
       )}
     </div>
+    </>
   );
 }

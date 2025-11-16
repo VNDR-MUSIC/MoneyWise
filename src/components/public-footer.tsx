@@ -8,7 +8,13 @@ import { InfoModal } from './info-modal';
 import Image from 'next/image';
 import { ThemeToggle } from './theme-toggle';
 
-const partners = [
+export default function PublicFooter() {
+  const [modalState, setModalState] = useState<{ isOpen: boolean; partnerId: 'img' | 'vsd' | null }>({
+    isOpen: false,
+    partnerId: null,
+  });
+
+  const partners = [
     {
       id: 'img',
       name: 'Indie Media LLC',
@@ -24,12 +30,6 @@ const partners = [
       siteUrl: 'https://vsd.network',
     },
 ];
-
-export default function PublicFooter() {
-  const [modalState, setModalState] = useState<{ isOpen: boolean; partnerId: 'img' | 'vsd' | null }>({
-    isOpen: false,
-    partnerId: null,
-  });
 
   const openModal = (partnerId: 'img' | 'vsd') => {
     setModalState({ isOpen: true, partnerId });

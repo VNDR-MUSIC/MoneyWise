@@ -27,6 +27,8 @@ import { useToast } from "@/hooks/use-toast";
 import { approveChore } from "./actions";
 import { Check, PlusCircle, QrCode } from "lucide-react";
 import { CreateChoreDialog } from "@/components/create-chore-dialog";
+import { VsdLogo } from "@/components/vsd-logo";
+import { InfoModal } from "@/components/info-modal";
 
 function ChoresSkeleton() {
     return (
@@ -49,6 +51,7 @@ export default function AdminChoresPage() {
     const { toast } = useToast();
     const [submittingChoreId, setSubmittingChoreId] = useState<string | null>(null);
     const [isCreateChoreOpen, setIsCreateChoreOpen] = useState(false);
+    const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
 
     const choresQuery = useMemo(() => {
         if (!firestore) return null;
@@ -100,7 +103,10 @@ export default function AdminChoresPage() {
                         <TableRow key={chore.id}>
                             <TableCell className="font-medium">{chore.title}</TableCell>
                             {type !== 'active' && <TableCell>{chore.userName || 'N/A'}</TableCell>}
-                            <TableCell className="text-right font-mono">{chore.rewardVSD.toFixed(2)} VSD</TableCell>
+                            <TableCell className="text-right font-mono flex items-center justify-end">
+                              {chore.rewardVSD.toFixed(2)}
+                              <VsdLogo onClick={() => setIsVsdModalOpen(true)} className="h-6 w-6 ml-1" />
+                            </TableCell>
                             <TableCell className="text-center">
                                 <Badge variant={
                                     chore.status === 'pending_approval' ? 'secondary' :
@@ -138,6 +144,14 @@ export default function AdminChoresPage() {
 
     return (
         <>
+        <InfoModal
+            isOpen={isVsdModalOpen}
+            onClose={() => setIsVsdModalOpen(false)}
+            title="VSD Network"
+            logoSrc="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+            description="VSD (Virtual School Dollar) is a virtual currency for the MoneyWise platform. It is used to teach financial literacy in a safe, controlled environment. It is not real money."
+            siteUrl="https://vsd.network"
+        />
         <CreateChoreDialog open={isCreateChoreOpen} onOpenChange={setIsCreateChoreOpen} />
         <Card>
             <CardHeader>
