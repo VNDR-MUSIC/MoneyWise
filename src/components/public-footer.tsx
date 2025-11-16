@@ -12,7 +12,7 @@ const partners = [
       id: 'img',
       name: 'Indie Media LLC',
       logoSrc: 'https://i.ibb.co/3wpP3F4/logo-full-256x.png',
-      description: 'Indie Media LLC (IMG) is a creative and technology firm specializing in building innovative digital platforms. They provide the core engineering and design expertise behind the MoneyWise application.',
+      description: 'Indie Media LLC (IMG) is a creative and technology firm specializing in building innovative digital platforms. They provide the core engineering and design expertise behind the MoneyWise application. Address: 3110 1ST AVENUE NORTH SUITE 2M PMB 1122 ST, SAINT PETERSBURG, FL 33713',
       siteUrl: 'https://indiemedia.llc',
     },
     {
