@@ -1,0 +1,148 @@
+
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { VsdLogo } from '@/components/vsd-logo';
+import { ArrowRight, BarChart, Bot, Building, Circuit, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+
+const timeline = [
+  {
+    phase: 'Phase 1',
+    title: 'The Marketplace & P2P Exchange',
+    icon: <Users className="h-8 w-8" />,
+    description: 'Launch an internal peer-to-peer (P2P) marketplace where users can list, buy, and sell digital items or real-world services using a new token: VSD Lite.',
+    features: [
+      { name: 'VSD Lite Token', description: 'A "utility" token for everyday transactions, separate from the core VSD saving token.' },
+      { name: 'Item Listings', description: 'Users can create listings for digital goods (e.g., custom avatars, themes) or services (e.g., tutoring, graphic design).' },
+      { name: 'Smart Escrow', description: 'Transactions are held in an automated escrow to ensure both buyer and seller are protected.' },
+    ],
+  },
+  {
+    phase: 'Phase 2',
+    title: 'The Business Incubator & GSDs',
+    icon: <Building className="h-8 w-8" />,
+    description: 'Empower users to become entrepreneurs. The incubator allows users to form "companies" and raise capital by issuing their own unique tokens.',
+    features: [
+      { name: 'Company Formation', description: 'Tools for users to create a business entity, define a mission, and assign roles.' },
+      { name: 'Genesis Stock Dollars (GSD)', description: 'Each new company can issue a limited supply of their own token (e.g., "Alex\'s Art Co. GSD") to represent ownership shares.' },
+      { name: 'Seed Funding Rounds', description: 'Companies can raise VSD by selling their GSDs to other users in a controlled "Initial Coin Offering" (ICO) simulation.' },
+    ],
+  },
+  {
+    phase: 'Phase 3',
+    title: 'The Public Market (VSD-X)',
+    icon: <LineChart className="h-8 w-8" />,
+    description: 'Introducing the VSD-Exchange (VSD-X), a simulated stock market where GSDs from successful companies can be publicly traded.',
+    features: [
+      { name: 'Live Market Data', description: 'A real-time dashboard showing the fluctuating prices of all listed GSDs, supply/demand, and trading volume.' },
+      { name: 'Market & Limit Orders', description: 'Users can learn the difference between buying at the market price and setting a specific price to execute a trade.' },
+      { name: 'AI Market News', description: 'A generative AI "news anchor" that reports on company performance, market trends, and simulated economic events that impact GSD prices.' },
+    ],
+  },
+  {
+    phase: 'Phase 4',
+    title: 'Bridging to the Real World',
+    icon: <Circuit className="h-8 w-8" />,
+    description: 'Connecting the simulation to the real world of digital assets, providing the final step in a comprehensive financial education.',
+    features: [
+      { name: 'Crypto Exchange Integration', description: 'Safely connect to a real cryptocurrency exchange API to pull live price data for major assets like Bitcoin and Ethereum.' },
+      { name: 'Paper Trading', description: 'Allow users to use their earned VSD to "paper trade" real cryptocurrencies, learning about volatility and market cycles without real risk.' },
+      { name: 'Educational Modules on Web3', description: 'In-depth lessons on blockchain, NFTs, and decentralized finance (DeFi) to contextualize the simulation.' },
+    ],
+  },
+];
+
+
+export default function RoadmapPage() {
+  return (
+    <div className="bg-background">
+      {/* Hero Section */}
+      <section className="relative py-20 md:py-32 bg-secondary text-center overflow-hidden">
+         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(var(--primary-rgb),0.1),rgba(255,255,255,0))]"></div>
+        <div className="container relative z-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary mb-4">
+               <GanttChartSquare className="h-5 w-5"/>
+               <span>Coming Soon</span>
+            </div>
+            <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl">
+              The Future of Financial Education
+            </h1>
+            <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
+              We're building the world's first platform that takes users from basic saving to simulated stock trading and beyond. This is not just a roadmap; it's a revolution in hands-on learning.
+            </p>
+        </div>
+      </section>
+
+      {/* Timeline Section */}
+      <section className="py-20 md:py-24">
+        <div className="container">
+          <div className="relative">
+            {/* The vertical line */}
+            <div className="absolute left-4 top-4 h-full w-0.5 bg-border md:left-1/2 md:-translate-x-1/2"></div>
+            
+            {timeline.map((item, index) => (
+              <div key={item.phase} className="relative mb-16 pl-12 md:pl-0">
+                {/* The circle on the line */}
+                <div className="absolute left-4 top-4 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground md:left-1/2">
+                  <Rocket className="h-4 w-4" />
+                </div>
+                
+                <div className={`flex flex-col items-start md:items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+                  <Card className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'}`}>
+                    <CardHeader>
+                       <div className="flex items-center gap-4">
+                         <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            {item.icon}
+                         </div>
+                         <div>
+                            <CardDescription>{item.phase}</CardDescription>
+                            <CardTitle className="text-2xl">{item.title}</CardTitle>
+                         </div>
+                       </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="mb-6 text-muted-foreground">{item.description}</p>
+                      <ul className="space-y-3">
+                        {item.features.map(feature => (
+                          <li key={feature.name} className="flex items-start gap-3">
+                            <Milestone className="mt-1 h-4 w-4 flex-shrink-0 text-accent" />
+                            <div>
+                              <p className="font-semibold">{feature.name}</p>
+                              <p className="text-sm text-muted-foreground">{feature.description}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  {/* Spacer for the timeline */}
+                  <div className="hidden w-1/12 md:block"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 md:py-32">
+        <div className="container text-center">
+          <h2 className="text-3xl font-bold tracking-tighter">Ready to Join the Revolution?</h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            Get started with MoneyWise today and be the first to experience these features as they launch.
+          </p>
+          <div className="mt-8">
+            <Button size="lg" asChild>
+              <Link href="/apply">
+                Become a Partner <ArrowRight className="ml-2" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

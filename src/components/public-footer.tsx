@@ -61,20 +61,6 @@ export default function PublicFooter() {
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-foreground">Platform</h4>
-              <nav className="flex flex-col gap-3">
-                <Link href="/use-cases" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Use Cases
-                </Link>
-                <Link href="/apply" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Become a Partner
-                </Link>
-                <Link href="/login" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Login
-                </Link>
-              </nav>
-            </div>
-            <div>
               <h4 className="font-semibold mb-4 text-foreground">Features</h4>
               <nav className="flex flex-col gap-3">
                 <Link href="/features/private-economies" className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -86,17 +72,31 @@ export default function PublicFooter() {
                 <Link href="/features/customizable-rewards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Customizable Rewards
                 </Link>
-                <Link href="/features/real-time-analytics" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Analytics
+                <Link href="/features/physical-cards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Physical Cards & QR
                 </Link>
               </nav>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-foreground">Resources</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Company</h4>
               <nav className="flex flex-col gap-3">
+                <Link href="/use-cases" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Use Cases
+                </Link>
+                <Link href="/apply" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Partners
+                </Link>
+                <Link href="/roadmap" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Roadmap
+                </Link>
                  <Link href="/faq" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   FAQ
                 </Link>
+              </nav>
+            </div>
+             <div>
+              <h4 className="font-semibold mb-4 text-foreground">Legal</h4>
+              <nav className="flex flex-col gap-3">
                 <Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Privacy Policy
                 </Link>

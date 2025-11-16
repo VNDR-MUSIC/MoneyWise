@@ -1,14 +1,13 @@
 
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { VsdLogo } from '@/components/vsd-logo';
 import { ArrowRight, CheckCircle, Landmark, Lock, University } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default function PrivateEconomiesPage() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'feature-1');
-
   const keyAspects = [
     {
       title: 'Closed-Loop System',
@@ -45,17 +44,20 @@ export default function PrivateEconomiesPage() {
               The core of the MoneyWise platform. We give you the power to create a fully-functional, private virtual economy for your school, family, or business.
             </p>
           </div>
-          <div className="relative h-80 lg:h-[400px] rounded-2xl overflow-hidden shadow-2xl">
-            {heroImage && (
-              <Image
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                fill
-                className="object-cover"
-                data-ai-hint={heroImage.imageHint}
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+          <div className="relative h-80 lg:h-[450px]">
+            <div className="absolute w-[70%] h-[80%] right-0 top-0 rounded-2xl shadow-2xl overflow-hidden group">
+                 <Image
+                    src="https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGVjb25vbXl8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlib=rb-4.1.0&q=80&w=1080"
+                    alt="Abstract image representing economy"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="abstract economy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+            </div>
+            <div className="absolute w-[60%] h-[60%] left-0 bottom-0 rounded-2xl shadow-2xl bg-primary/80 backdrop-blur-md border-4 border-primary/50 flex items-center justify-center p-8">
+                <VsdLogo className="h-full w-full opacity-80" />
+            </div>
           </div>
         </div>
       </section>
@@ -110,17 +112,17 @@ export default function PrivateEconomiesPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* Roadmap Teaser Section */}
       <section className="py-20 md:py-32">
-        <div className="container text-center">
-          <h2 className="text-3xl font-bold tracking-tighter">Ready to Launch Your Own Economy?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Become a partner to gain access to the tools you need to build a thriving financial ecosystem for your community.
+        <div className="container text-center bg-gradient-to-br from-primary to-accent/80 text-primary-foreground rounded-2xl p-10 md:p-16">
+          <h2 className="text-3xl font-extrabold tracking-tighter">Beyond the Sandbox: The Future is a Marketplace</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/80">
+            We're building the next generation of financial education. Soon, your private economy will become a launchpad for understanding entrepreneurship, stock markets, and P2P trading.
           </p>
           <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="/apply">
-                Become a Partner <ArrowRight className="ml-2" />
+            <Button size="lg" variant="secondary" asChild>
+              <Link href="/roadmap">
+                Explore the Roadmap <ArrowRight className="ml-2" />
               </Link>
             </Button>
           </div>
