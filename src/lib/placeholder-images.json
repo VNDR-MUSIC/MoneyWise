@@ -33,49 +33,49 @@
     {
       "id": "hero-5",
       "description": "A parent teaching a child about money.",
-      "imageUrl": "https://images.unsplash.com/photo-1580377968103-84cadc052dc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFyZW50JTIwY2hpbGR8ZW58MHx8fHwxNzYyMzQ3NTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1580377968103-84cadc052dc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFyZW50JTIwY2hpbGR8ZW58MHx8fHwxNzYyMzQ3NTc5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "parent child"
     },
     {
       "id": "hero-6",
       "description": "A digital wallet on a smartphone.",
-      "imageUrl": "https://images.unsplash.com/photo-1726065235158-d9c3f817f331?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMHdhbGxldHxlbnwwfHx8fDE3NjIyNTcyMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1726065235158-d9c3f817f331?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMHdhbGxldHxlbnwwfHx8fDE3NjIyNTcyMTR8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "digital wallet"
     },
     {
       "id": "hero-7",
       "description": "A corporate training session.",
-      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3Jwb3JhdGUlMjB0cmFpbmluZ3xlbnwwfHx8fDE3NjIzNTAwMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3Jwb3JhdGUlMjB0cmFpbmluZ3xlbnwwfHx8fDE3NjIzNTAwMDZ8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "corporate training"
     },
     {
       "id": "feature-1",
       "description": "Abstract image representing economy",
-      "imageUrl": "https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGVjb25vbXl8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGVjb25vbXl8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract economy"
     },
     {
       "id": "feature-2",
       "description": "Abstract image representing security",
-      "imageUrl": "https://images.unsplash.com/photo-1750020113706-b2238de0f18f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBzZWN1cml0eXxlbnwwfHx8fDE3NjIzNTUyMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1750020113706-b2238de0f18f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBzZWN1cml0eXxlbnwwfHx8fDE3NjIzNTUyMjV8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract security"
     },
     {
       "id": "feature-3",
       "description": "Abstract image representing learning",
-      "imageUrl": "https://images.unsplash.com/photo-1668714742426-c47d8a0e6ae4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBsZWFybmluZ3xlbnwwfHx8fDE3NjIzMTU0MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1668714742426-c47d8a0e6ae4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBsZWFybmluZ3xlbnwwfHx8fDE3NjIzMTU0MDh8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract learning"
     },
     {
       "id": "feature-4",
       "description": "Abstract image representing analytics",
-      "imageUrl": "https://images.unsplash.com/photo-1642060589615-c61b70f80aa1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhYnN0cmFjdCUyMGFuYWx5dGljc3xlbnwwfHx8fDE3NjIzNTYxODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1642060589615-c61b70f80aa1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhYnN0cmFjdCUyMGFuYWx5dGljc3xlbnwwfHx8fDE3NjIzNTYxODN8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract analytics"
     },
     {
       "id": "feature-5",
       "description": "Abstract image representing AI",
-      "imageUrl": "https://images.unsplash.com/photo-1727434032773-afcd98375ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGFpfGVufDB8fHx8MTc2MjMxOTY2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1727434032773-afcd98375ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGFpfGVufDB8fHx8MTc2MjMxOTY2NHww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract ai"
     },
     {
@@ -87,13 +87,13 @@
     {
       "id": "feature-7",
       "description": "Abstract image representing physical cards",
-      "imageUrl": "https://images.unsplash.com/photo-1614708945411-1961633543d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxRUiUyMGNvZGV8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "qr code"
+      "imageUrl": "https://i.ibb.co/fmGnzt9/h9jqstybt3f6hv7.jpg",
+      "imageHint": "physical card"
     },
     {
       "id": "login-bg",
       "description": "Abstract background for login screen",
-      "imageUrl": "https://images.unsplash.com/photo-1663970206579-c157cba7edda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYyMzEwMDE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1663970206579-c157cba7edda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYyMzEwMDE5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract background"
     }
   ]
