@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
@@ -44,7 +43,7 @@ export default function CorporateUseCasePage() {
     <div className="bg-background">
       {/* Hero Section */}
       <section className="relative py-20 md:py-32">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container">
           <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
@@ -79,7 +78,7 @@ export default function CorporateUseCasePage() {
 
       {/* The Challenge & Solution */}
       <section className="py-20 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container">
           <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-4">
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">The Challenge: Disengaged Employees, Incomplete Training</h2>
@@ -104,7 +103,7 @@ export default function CorporateUseCasePage() {
 
       {/* Key Features Section */}
       <section className="py-20 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container">
           <div className="mx-auto max-w-7xl">
             <div className="text-center mb-16">
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Your Toolkit for Corporate Success</h2>
@@ -131,7 +130,7 @@ export default function CorporateUseCasePage() {
 
       {/* Data/Chart Section */}
       <section className="py-20 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container">
           <div className="mx-auto max-w-7xl grid items-center gap-8 md:grid-cols-2 md:gap-16">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
               {analyticsImage && <Image src={analyticsImage.imageUrl} alt="Data Analytics" fill className="object-cover" data-ai-hint={analyticsImage.imageHint} />}
