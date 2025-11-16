@@ -1,52 +1,21 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { QrCode, Ticket, Loader2 } from 'lucide-react';
+import { Ticket, Loader2 } from 'lucide-react';
 import { redeemCodeByValue } from './actions';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { QrScanner } from '@zxing/react-qr-scanner';
 
 export default function RedeemCodePage() {
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
 
-  useEffect(() => {
-    const getCameraPermission = async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        setHasCameraPermission(true);
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      } catch (error) {
-        console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-        toast({
-          variant: 'destructive',
-          title: 'Camera Access Denied',
-          description: 'Please enable camera permissions in your browser settings to use the QR scanner.',
-        });
-      }
-    };
-
-    getCameraPermission();
-
-    return () => {
-      if (videoRef.current && videoRef.current.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
-        stream.getTracks().forEach(track => track.stop());
-      }
-    }
-  }, [toast]);
-
-  const handleRedeem = async () => {
-    if (!code) {
+  const handleRedeem = async (codeToRedeem: string) => {
+    if (!codeToRedeem) {
       toast({
         variant: 'destructive',
         title: 'Error',
@@ -56,7 +25,7 @@ export default function RedeemCodePage() {
     }
 
     setIsLoading(true);
-    const result = await redeemCodeByValue(code);
+    const result = await redeemCodeByValue(codeToRedeem);
     if (result.success) {
       toast({
         title: 'Success!',
@@ -72,6 +41,21 @@ export default function RedeemCodePage() {
     }
     setIsLoading(false);
   };
+  
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleRedeem(code);
+  }
+
+  const handleScanResult = (result: any) => {
+    if (result) {
+      const scannedCode = result.getText();
+      if (scannedCode) {
+        setCode(scannedCode);
+        handleRedeem(scannedCode);
+      }
+    }
+  };
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -82,16 +66,21 @@ export default function RedeemCodePage() {
         </CardHeader>
         <CardContent>
           <div className="aspect-video bg-muted rounded-md flex items-center justify-center overflow-hidden">
-            <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted />
+             <QrScanner
+                onResult={handleScanResult}
+                onError={(error) => {
+                    if (error.name === 'NotAllowedError') {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Camera Access Denied',
+                        description: 'Please enable camera permissions in your browser settings to use the QR scanner.',
+                    });
+                    }
+                }}
+                containerStyle={{ width: '100%', height: '100%' }}
+                videoStyle={{ objectFit: 'cover' }}
+            />
           </div>
-          {hasCameraPermission === false && (
-             <Alert variant="destructive" className="mt-4">
-              <AlertTitle>Camera Access Required</AlertTitle>
-              <AlertDescription>
-                Please allow camera access in your browser settings to use this feature.
-              </AlertDescription>
-            </Alert>
-          )}
         </CardContent>
       </Card>
       <Card>
@@ -99,6 +88,7 @@ export default function RedeemCodePage() {
           <CardTitle>Redeem Code</CardTitle>
           <CardDescription>Alternatively, enter the unique code from your card below.</CardDescription>
         </CardHeader>
+        <form onSubmit={handleFormSubmit}>
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="code-input" className="text-sm font-medium">
@@ -112,11 +102,12 @@ export default function RedeemCodePage() {
               className="text-lg"
             />
           </div>
-          <Button onClick={handleRedeem} disabled={isLoading} className="w-full" size="lg">
+          <Button type="submit" disabled={isLoading} className="w-full" size="lg">
             {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Ticket className="mr-2 h-5 w-5" />}
             Redeem Your VSD
           </Button>
         </CardContent>
+        </form>
       </Card>
     </div>
   );

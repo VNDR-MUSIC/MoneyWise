@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -24,6 +24,10 @@ interface TransferDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   user: User;
+  initialData?: {
+    recipientEmail: string;
+    recipientName?: string;
+  };
 }
 
 const formSchema = z.object({
@@ -32,7 +36,7 @@ const formSchema = z.object({
   memo: z.string().optional(),
 });
 
-export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps) {
+export function TransferDialog({ open, onOpenChange, user, initialData }: TransferDialogProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -49,10 +53,27 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
       memo: '',
     },
   });
+  
+  useEffect(() => {
+    if(initialData) {
+        reset({
+            recipientEmail: initialData.recipientEmail,
+            amount: 0,
+            memo: '',
+        });
+    } else {
+        reset({
+            recipientEmail: '',
+            amount: 0,
+            memo: '',
+        });
+    }
+  }, [initialData, reset, open]);
+
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     if (!user) return;
-    if (data.amount > user.balances.spending) {
+    if (data.amount > (user.balances?.spending ?? 0)) {
         toast({
             variant: "destructive",
             title: "Insufficient Balance",
@@ -76,7 +97,7 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
     if (result.success) {
         toast({
             title: 'Transfer Successful',
-            description: `You sent ${data.amount} VSD to ${data.recipientEmail}.`,
+            description: `You sent ${data.amount} VSD to ${initialData?.recipientName || data.recipientEmail}.`,
         });
         reset();
         onOpenChange(false);
@@ -104,7 +125,20 @@ export function TransferDialog({ open, onOpenChange, user }: TransferDialogProps
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
                 <Label htmlFor="recipientEmail">Recipient's Email</Label>
-                <Controller name="recipientEmail" control={control} render={({ field }) => <Input id="recipientEmail" placeholder="friend@example.com" {...field} />} />
+                <Controller 
+                    name="recipientEmail" 
+                    control={control} 
+                    render={({ field }) => (
+                        <Input 
+                            id="recipientEmail" 
+                            placeholder="friend@example.com" 
+                            {...field}
+                            readOnly={!!initialData?.recipientEmail}
+                            className={!!initialData?.recipientEmail ? "bg-muted cursor-not-allowed" : ""}
+                        />
+                    )} 
+                />
+                {initialData?.recipientName && <p className="text-xs text-muted-foreground">Sending to: {initialData.recipientName}</p>}
                 {errors.recipientEmail && <p className="text-sm text-destructive">{errors.recipientEmail.message}</p>}
             </div>
              <div className="space-y-2">

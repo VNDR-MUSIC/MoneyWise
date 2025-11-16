@@ -1,62 +1,74 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useUser } from '@/firebase';
-
-function UserQrCodePlaceholder() {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 100 100"
-            className="w-full h-full"
-            fill="currentColor"
-        >
-            <path d="M10 10h25v25h-25z M15 15v15h15v-15z M65 10h25v25h-25z M70 15v15h15v-15z M10 65h25v25h-25z M15 70v15h15v-15z M45 10h5v5h-5z M55 10h5v5h-5z M40 20h5v5h-5z M50 20h5v5h-5z M60 20h5v5h-5z M65 30h5v5h-5z M40 35h5v5h-5z M45 45h20v5h-20z M70 45h5v15h-5z M80 45h5v5h-5z M40 50h5v5h-5z M55 55h5v5h-5z M45 60h5v5h-5z M50 65h5v5h-5-5z M60 65h5v5h-5z M40 70h5v5h-5z M65 70h20v5h-20z M50 80h5v5h-5z M85 85h5v5h-5z" />
-        </svg>
-    )
-}
+import { useUser, useFirestore, useCollection } from '@/firebase';
+import { QrScanner } from '@zxing/react-qr-scanner';
+import { QRCode } from 'react-qrcode-logo';
+import { TransferDialog } from '@/components/transfer-dialog';
+import type { User } from '@/lib/types';
+import { collection } from 'firebase/firestore';
+import { VsdLogo } from '@/components/vsd-logo';
 
 export default function P2PTransferPage() {
   const { toast } = useToast();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const { user } = useUser();
+  const firestore = useFirestore();
 
-  useEffect(() => {
-    const getCameraPermission = async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        setHasCameraPermission(true);
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
+  const [scannedUserId, setScannedUserId] = useState<string | null>(null);
+  const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false);
+  
+  const usersCollection = useMemo(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'users');
+  }, [firestore]);
+
+  const { data: allUsers } = useCollection<User>(usersCollection);
+
+  const scannedUser = useMemo(() => {
+    if (!scannedUserId || !allUsers) return null;
+    return allUsers.find(u => u.uid === scannedUserId) || null;
+  }, [scannedUserId, allUsers]);
+
+  const handleScanResult = (result: any) => {
+    if (result) {
+      const scannedId = result.getText();
+      // Basic validation
+      if (scannedId && typeof scannedId === 'string' && scannedId.length > 5) {
+         if (scannedId === user?.uid) {
+            toast({ variant: 'destructive', title: 'Cannot Scan Own Code', description: 'You cannot initiate a transfer to yourself.' });
+            return;
         }
-      } catch (error) {
-        console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-        toast({
-          variant: 'destructive',
-          title: 'Camera Access Denied',
-          description: 'Please enable camera permissions in your browser settings to use the QR scanner.',
-        });
-      }
-    };
-
-    getCameraPermission();
-
-    return () => {
-      if (videoRef.current && videoRef.current.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
-        stream.getTracks().forEach(track => track.stop());
+        setScannedUserId(scannedId);
+        setIsTransferDialogOpen(true);
+      } else {
+        toast({ variant: 'destructive', title: 'Invalid QR Code', description: 'This does not seem to be a valid user QR code.' });
       }
     }
-  }, [toast]);
+  };
 
+  const onDialogClose = useCallback(() => {
+    setIsTransferDialogOpen(false);
+    setScannedUserId(null); // Reset after dialog closes
+  }, []);
 
   return (
+    <>
+    {user && scannedUser && (
+      <TransferDialog 
+        open={isTransferDialogOpen} 
+        onOpenChange={onDialogClose}
+        user={user}
+        // Prefill recipient data
+        initialData={{
+          recipientEmail: scannedUser.email,
+          recipientName: scannedUser.name || '',
+        }}
+      />
+    )}
      <Tabs defaultValue="scan" className="w-full">
       <TabsList className="grid w-full grid-cols-2">
         <TabsTrigger value="scan">Scan to Pay</TabsTrigger>
@@ -70,16 +82,21 @@ export default function P2PTransferPage() {
             </CardHeader>
             <CardContent>
             <div className="aspect-video bg-muted rounded-md flex items-center justify-center overflow-hidden">
-                <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted />
+                <QrScanner
+                    onResult={handleScanResult}
+                    onError={(error) => {
+                         if (error.name === 'NotAllowedError') {
+                            toast({
+                                variant: 'destructive',
+                                title: 'Camera Access Denied',
+                                description: 'Please enable camera permissions in your browser settings to use the QR scanner.',
+                            });
+                         }
+                    }}
+                    containerStyle={{ width: '100%', height: '100%' }}
+                    videoStyle={{ objectFit: 'cover' }}
+                />
             </div>
-            {hasCameraPermission === false && (
-                <Alert variant="destructive" className="mt-4">
-                <AlertTitle>Camera Access Required</AlertTitle>
-                <AlertDescription>
-                    Please allow camera access in your browser settings to use this feature.
-                </AlertDescription>
-                </Alert>
-            )}
             </CardContent>
         </Card>
       </TabsContent>
@@ -90,8 +107,21 @@ export default function P2PTransferPage() {
             <CardDescription>Have another user scan this code to send you VSD.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
-                <div className="p-4 border bg-background rounded-lg max-w-[250px] w-full">
-                    <UserQrCodePlaceholder />
+                <div className="p-4 border bg-background rounded-lg">
+                    {user?.uid ? (
+                        <QRCode 
+                            value={user.uid} 
+                            size={220}
+                            logoImage="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
+                            logoWidth={60}
+                            logoHeight={60}
+                            removeQrCodeBehindLogo={true}
+                            qrStyle="dots"
+                            eyeRadius={5}
+                         />
+                    ) : (
+                        <div className="w-[220px] h-[220px] bg-muted animate-pulse" />
+                    )}
                 </div>
                 <div className="text-center">
                     <p className="font-bold text-lg">{user?.displayName || user?.email}</p>
@@ -101,5 +131,6 @@ export default function P2PTransferPage() {
         </Card>
       </TabsContent>
     </Tabs>
+    </>
   );
 }

@@ -5,10 +5,10 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, CheckCircle, QrCode, Gift, Puzzle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PhysicalCardMockup } from '@/components/physical-card-mockup';
 
 export default function PhysicalCardsPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'feature-7');
+  const cardInHandImage = PlaceHolderImages.find(img => img.id === 'physical-card-in-hand');
 
   const keyAspects = [
     {
@@ -89,8 +89,16 @@ export default function PhysicalCardsPage() {
         {/* Benefits Section */}
       <section className="py-20 md:py-24 bg-secondary/30">
         <div className="container grid items-center gap-12 md:grid-cols-2 md:gap-16">
-          <div className="flex items-center justify-center">
-             <PhysicalCardMockup />
+          <div className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg">
+             {cardInHandImage && (
+                <Image
+                    src={cardInHandImage.imageUrl}
+                    alt={cardInHandImage.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={cardInHandImage.imageHint}
+                />
+            )}
           </div>
           <div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Boost Engagement and Delight</h2>

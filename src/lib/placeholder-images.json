@@ -95,6 +95,12 @@
       "description": "Abstract background for login screen",
       "imageUrl": "https://images.unsplash.com/photo-1663970206579-c157cba7edda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYyMzEwMDE5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract background"
+    },
+    {
+      "id": "physical-card-in-hand",
+      "description": "A placeholder for a hand holding the physical MoneyWise card.",
+      "imageUrl": "https://images.unsplash.com/photo-1620939959519-2089b4a7d529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxoYW5kJTIwaG9sZGluZyUyMGNhcmR8ZW58MHx8fHwxNzYzMzI4NTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hand holding card"
     }
   ]
 }
