@@ -24,40 +24,14 @@ firebase projects:create $PROJECT_ID --display-name "$PROJECT_NAME"
 firebase init firestore functions hosting storage database auth emulators
 
 # 4️⃣ Install Node dependencies for Functions
+echo "📦 Installing dependencies for Cloud Functions..."
 cd functions || exit
-npm init -y
-npm install firebase-admin firebase-functions cors express stripe
+npm install
+cd ..
 
 # 5️⃣ Seed Firestore with bank tokens and superadmin
-cat > seed.js <<'EOF'
-const admin = require('firebase-admin');
-admin.initializeApp();
-const db = admin.firestore();
-
-async function seed() {
-  // Tokens
-  await db.collection("tokens").doc("bank").set({
-    totalSupply: 50000000,
-    inCirculation: 0,
-    lastUpdated: new Date().toISOString(),
-  });
-
-  // SuperAdmin
-  await db.collection("users").doc("support@vndrmusic.com").set({
-    email: "support@vndrmusic.com",
-    role: "superadmin",
-    name: "VNDRA Developer",
-    walletBalance: 0,
-    createdAt: new Date().toISOString(),
-  });
-
-  console.log("✅ Seeded 50,000,000 VSD tokens and superadmin account");
-}
-seed();
-EOF
-
-node seed.js
-cd ..
+echo "🌱 Seeding initial data to Firestore..."
+node functions/seed.js
 
 # 6️⃣ Deploy all services
 firebase deploy --only firestore,functions,hosting
