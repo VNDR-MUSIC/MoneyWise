@@ -25,7 +25,7 @@ const parentData = [
 ];
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))'];
 
-const platformFeatures: PlatformFeature[] = [
+const platformFeatures: Omit<PlatformFeature, 'link'>[] = [
     {
       icon: <Landmark className="h-10 w-10 text-primary" />,
       title: 'Private Token Economies',
@@ -298,7 +298,3 @@ export default function UseCasesPage() {
     </>
   );
 }
-
-    
-
-    
