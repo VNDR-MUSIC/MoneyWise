@@ -4,6 +4,7 @@ export type User = {
   uid: string; // Firebase Auth UID
   name: string;
   email: string;
+  avatarUrl?: string; // Kept for potential future use if needed, but photoURL is primary
   photoURL?: string;
   role: 'student' | 'parent' | 'teacher' | 'admin' | 'superadmin' | 'partner' | 'end-user';
   partnerId?: string; // ID of the partner org
@@ -80,5 +81,3 @@ export type PlatformFeature = {
     imageId: string;
     href?: string;
 };
-
-    
