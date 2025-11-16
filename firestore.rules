@@ -63,69 +63,58 @@ service cloud.firestore {
     // =================================
 
     // --- Users Collection ---
-    // Public user data. Users can read most profiles, but only write their own.
-    // Admins and Partners have broader permissions.
     match /users/{userId} {
       allow get: if isAuthenticated();
       allow list: if isAdmin();
       allow create: if isCreatingOwnUser();
       allow update: if (isOwner(userId) && !isAttemptingToChangeProtectedField()) || isAdmin() || isPartnerOfUser(userId);
       allow delete: if isOwner(userId) || isSuperAdmin();
-
-      // --- Transactions Subcollection ---
-      // Users can only view their own transactions. Transactions are created by server-side logic (Cloud Functions/Admin SDK).
-      match /transactions/{transactionId} {
-        allow read: if isOwner(userId) || isPartnerOfUser(userId);
-        allow list: if isOwner(userId) || isPartnerOfUser(userId);
-        allow write: if isAdmin(); // Only backend can write
-      }
-
-      // --- Chores Subcollection ---
-      // Users can read and update their own assigned chores. Admins and Partners can manage their users' chores.
-      match /chores/{choreId} {
-         allow read, write: if isOwner(userId) || isAdmin() || isPartnerOfUser(userId); 
-      }
     }
 
     // --- Partners Collection ---
-    // Only Super Admins can manage partner data.
     match /partners/{partnerId} {
       allow get, list, write: if isSuperAdmin();
     }
     
     // --- Transactions Collection (Top-Level) ---
-    // This could be for a global transaction log, accessible only by admins.
     match /transactions/{transactionId} {
-       allow get, list: if isAdmin();
-       allow create: if isAuthenticated(); // Transfers are user-created
+       allow get: if isAdmin() || isOwner(resource.data.userId);
+       allow list: if isAdmin() || isOwner(request.auth.uid);
+       allow create: if isAuthenticated(); // Transfers & rewards are user-initiated via server actions
        allow update, delete: if false; // Transactions are immutable
     }
 
     // --- Chores Collection (Top-Level) ---
-    // Template chores created by partners/admins. Any user can read them.
     match /chores/{choreId} {
-      allow get: if isAuthenticated();
-      allow list: if isAuthenticated();
+      allow get, list: if isAuthenticated();
       allow create: if isAdmin() || isPartner();
-      allow update: if isAdmin() || hasRole('partner') && resource.data.partnerId == request.auth.uid;
+      allow update: if (isAdmin() || isPartnerOfUser(resource.data.userId)) || (isOwner(request.resource.data.userId) && request.resource.data.status == 'pending_approval');
       allow delete: if isAdmin();
     }
 
     // --- Learning Modules Collection ---
-    // All users can read learning content. Admins can create/edit it.
     match /learningModules/{moduleId} {
       allow get, list: if isAuthenticated();
-      allow write: if isAdmin();
+      allow update: if isAuthenticated(); // Users can update completedBy array
+      allow create, delete: if isAdmin();
     }
 
     // --- Withdrawal Requests Collection ---
-    // Users can create requests for themselves. Admins/Partners can read and update status.
     match /withdrawalRequests/{requestId} {
        allow get: if isAuthenticated() && (isAdmin() || isOwner(resource.data.userId) || isPartnerOfUser(resource.data.userId));
        allow list: if isAdmin() || isPartner();
        allow create: if isAuthenticated() && isOwner(request.resource.data.userId);
        allow update: if isAdmin() || isPartnerOfUser(resource.data.userId);
        allow delete: if false; // Requests should be archived, not deleted.
+    }
+
+    // --- Redeemable Codes Collection ---
+    match /redeemableCodes/{codeId} {
+        allow get: if isAdmin() || isPartner();
+        allow list: if isAdmin() || isPartner();
+        allow create: if isAdmin() || isPartner();
+        allow update: if isAuthenticated() && request.resource.data.status == 'redeemed' && resource.data.status == 'active'; // User can only redeem
+        allow delete: if isAdmin();
     }
   }
 }

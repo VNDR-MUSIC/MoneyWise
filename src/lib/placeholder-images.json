@@ -85,6 +85,12 @@
       "imageHint": "abstract rewards"
     },
     {
+      "id": "feature-7",
+      "description": "Abstract image representing physical cards",
+      "imageUrl": "https://images.unsplash.com/photo-1614708945411-1961633543d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxRUiUyMGNvZGV8ZW58MHx8fHwxNzYyMzU2MTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "qr code"
+    },
+    {
       "id": "login-bg",
       "description": "Abstract background for login screen",
       "imageUrl": "https://images.unsplash.com/photo-1663970206579-c157cba7edda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYyMzEwMDE5fDA&ixlib=rb-4.1.0&q=80&w=1080",

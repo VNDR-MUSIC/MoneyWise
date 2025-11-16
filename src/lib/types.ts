@@ -74,6 +74,17 @@ export type WithdrawalRequest = {
     notes?: string;
 };
 
+export type RedeemableCode = {
+    id: string;
+    code: string;
+    value: number;
+    status: 'active' | 'redeemed';
+    partnerId: string;
+    createdAt: string;
+    redeemedAt?: string;
+    redeemedBy?: string;
+}
+
 export type PlatformFeature = {
     icon: React.ReactNode;
     title: string;

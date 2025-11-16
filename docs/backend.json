@@ -81,7 +81,7 @@
       "description": "Represents a movement of VSD tokens.",
       "type": "object",
       "properties": {
-        "fromUid": { "type": "string", "description": "UID of the sender ('bank' for issuance)." },
+        "fromUid": { "type": "string", "description": "UID of the sender ('bank' or 'platform' for issuance)." },
         "toUid": { "type": "string", "description": "UID of the receiver ('bank' for deductions)." },
         "amount": { "type": "number" },
         "type": {
@@ -165,6 +165,21 @@
         }
       },
       "required": ["userId", "userName", "amount", "status", "requestedAt"]
+    },
+    "redeemableCode": {
+        "title": "Redeemable Code",
+        "description": "A one-time use code that can be redeemed for VSD tokens.",
+        "type": "object",
+        "properties": {
+            "code": { "type": "string", "description": "The unique alphanumeric code." },
+            "value": { "type": "number", "description": "The amount of VSD tokens this code is worth." },
+            "status": { "type": "string", "enum": ["active", "redeemed"], "description": "The status of the code." },
+            "partnerId": { "type": "string", "description": "The ID of the partner who generated this code." },
+            "createdAt": { "type": "string", "format": "date-time" },
+            "redeemedAt": { "type": "string", "format": "date-time" },
+            "redeemedBy": { "type": "string", "description": "The UID of the user who redeemed the code." }
+        },
+        "required": ["code", "value", "status", "partnerId", "createdAt"]
     }
   },
   "auth": {
@@ -204,6 +219,10 @@
         "$ref": "#/entities/withdrawalRequest"
       },
       "description": "Stores all withdrawal requests from users."
+    },
+    "/redeemableCodes/{codeId}": {
+        "schema": { "$ref": "#/entities/redeemableCode" },
+        "description": "Stores all redeemable VSD codes."
     }
   }
 }

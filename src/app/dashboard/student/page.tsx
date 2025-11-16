@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Banknote, Landmark, MoreVertical, CircleCheck, Lightbulb, Send, PiggyBank, ArrowRightLeft } from 'lucide-react';
+import { ArrowUpRight, Banknote, Landmark, MoreVertical, CircleCheck, Lightbulb, Send, PiggyBank, ArrowRightLeft, QrCode } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -184,6 +184,9 @@ export default function StudentDashboardPage() {
                 </Tabs>
             </CardContent>
             <CardFooter className="gap-2">
+                <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border flex-1" asChild>
+                    <Link href="/dashboard/student/redeem"><QrCode className="mr-2"/>Redeem Code</Link>
+                </Button>
                 <Button className="bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground border-primary-foreground/20 border" onClick={() => setIsTransferDialogOpen(true)}>
                     <Send className="mr-2"/>Transfer
                 </Button>

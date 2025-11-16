@@ -19,6 +19,7 @@ export default function PublicHeader() {
   const features = [
     { name: "Private Economies", href: "/features/private-economies"},
     { name: "Sub-Admin Dashboards", href: "/features/sub-admin-dashboards"},
+    { name: "Physical Cards & QR Codes", href: "/features/physical-cards"},
     { name: "Interactive Learning", href: "/features/interactive-learning"},
     { name: "Real-time Analytics", href: "/features/real-time-analytics"},
     { name: "AI-Powered Advisor", href: "/features/ai-powered-advisor"},

@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins, Loader2 } from 'lucide-react';
+import { ArrowRight, BarChart, BookOpen, Bot, Briefcase, GraduationCap, Users, Landmark, ShieldCheck, HandCoins, Loader2, QrCode } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PlatformFeature } from '@/lib/types';
@@ -62,6 +62,13 @@ export default function Home() {
         description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
         href: '/features/sub-admin-dashboards',
         imageId: 'feature-2',
+    },
+    {
+        icon: <QrCode className="h-8 w-8 text-primary" />,
+        title: 'Physical Cards & QR Codes',
+        description: 'Bridge the digital and physical worlds with redeemable cards and scannable chore codes.',
+        href: '/features/physical-cards',
+        imageId: 'feature-7',
     },
     {
       icon: <BookOpen className="h-8 w-8 text-primary" />,
