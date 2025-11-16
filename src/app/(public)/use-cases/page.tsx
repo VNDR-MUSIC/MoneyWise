@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
@@ -118,7 +119,8 @@ export default function UseCasesPage() {
                     );
                 })}
                 <Link href={'/features/physical-cards'} className="block">
-                    <Card className="relative overflow-hidden group flex flex-col text-center items-center p-6 h-full hover:bg-card/70 hover:shadow-lg transition-all">
+                     <Card className="relative overflow-hidden group flex flex-col text-center items-center justify-center p-6 h-full hover:bg-card/70 hover:shadow-lg transition-all">
+                         {PlaceHolderImages.find(img => img.id === 'feature-7') && <Image src={PlaceHolderImages.find(img => img.id === 'feature-7')?.imageUrl || ''} alt="Physical Cards" fill className="object-cover opacity-10 group-hover:opacity-20 transition-opacity" data-ai-hint="qr code" />}
                         <div className="relative z-10 flex flex-col items-center">
                             <div className="mb-4"><QrCode className="h-10 w-10 text-primary" /></div>
                             <CardTitle className="text-xl mb-2">Physical Cards & QR</CardTitle>
