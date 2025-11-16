@@ -64,16 +64,16 @@ export default function PublicFooter() {
             <div>
               <h4 className="font-semibold mb-4 text-foreground">Features</h4>
               <nav className="flex flex-col gap-3">
-                <Link href="/features/private-economies" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/feature/private-economies" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Private Economies
                 </Link>
-                 <Link href="/features/ai-powered-advisor" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                 <Link href="/feature/ai-powered-advisor" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   AI-Powered Advisor
                 </Link>
-                <Link href="/features/customizable-rewards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/feature/customizable-rewards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Customizable Rewards
                 </Link>
-                <Link href="/features/physical-cards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/feature/physical-cards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Physical Cards & QR
                 </Link>
               </nav>
@@ -111,7 +111,7 @@ export default function PublicFooter() {
             </div>
           </div>
 
-          <div className="mt-12 border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 border-t pt-8 flex flex-col items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-sm text-muted-foreground text-center md:text-left">
                 <span>&copy; {new Date().getFullYear()} MoneyWise Inc. All rights reserved.</span>
                 <ThemeToggle />
@@ -131,6 +131,9 @@ export default function PublicFooter() {
                 </div>
             </div>
           </div>
+            <div className="mt-8 text-center text-xs text-muted-foreground/80">
+              <p>A proud subsidiary of Indie Media LLC. 3110 1ST AVENUE NORTH SUITE 2M PMB 1122 ST, SAINT PETERSBURG, FL 33713</p>
+            </div>
         </div>
       </footer>
     </>
