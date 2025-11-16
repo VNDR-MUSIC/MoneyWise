@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { VsdLogo } from '@/components/vsd-logo';
-import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users } from 'lucide-react';
+import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users, Brush } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -51,6 +51,17 @@ const timeline = [
       { name: 'Crypto Exchange Integration', description: 'Safely connect to a real cryptocurrency exchange API to pull live price data for major assets like Bitcoin and Ethereum.' },
       { name: 'Paper Trading', description: 'Allow users to use their earned VSD to "paper trade" real cryptocurrencies, learning about volatility and market cycles without real risk.' },
       { name: 'Educational Modules on Web3', description: 'In-depth lessons on blockchain, NFTs, and decentralized finance (DeFi) to contextualize the simulation.' },
+    ],
+  },
+  {
+    phase: 'Phase 5',
+    title: 'Platform as a Service: White-Labeling',
+    icon: <Brush className="h-8 w-8" />,
+    description: 'Transforming MoneyWise into a fully customizable B2B solution for enterprise and institutional partners.',
+    features: [
+      { name: 'Custom Branded Cards', description: 'Order physical VSD cards featuring your own company or school logo and branding.' },
+      { name: 'Themeable UI & Domain', description: 'Customize the platform’s appearance with your brand colors and host it on your own custom domain.' },
+      { name: 'Full API & Webhook Access', description: 'Gain deep, programmatic access to the platform for custom integrations, reporting, and automation.' },
     ],
   },
 ];
