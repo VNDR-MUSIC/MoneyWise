@@ -32,6 +32,7 @@ import { collection } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AddUserDialog } from "@/components/add-user-dialog";
 import { TransactionDialog } from "@/components/transaction-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 function UserManagementSkeleton() {
     return (
@@ -146,13 +147,21 @@ export default function AdminUserManagementPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredUsers?.map((user) => (
+              {filteredUsers?.map((user) => {
+                const userInitials = user.name?.split(' ').map(n => n[0]).join('') || user.email?.charAt(0).toUpperCase() || 'U';
+                return (
               <TableRow key={user.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <div className="font-medium">{user.name || 'N/A'}</div>
-                    <div className="hidden text-sm text-muted-foreground md:inline">
-                      {user.email}
+                    <Avatar className="h-9 w-9">
+                        <AvatarImage src={user.photoURL || user.avatarUrl} alt={user.name} data-ai-hint="person portrait" />
+                        <AvatarFallback>{userInitials}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <div className="font-medium">{user.name || 'N/A'}</div>
+                      <div className="text-sm text-muted-foreground">
+                        {user.email}
+                      </div>
                     </div>
                   </div>
                 </TableCell>
@@ -183,7 +192,7 @@ export default function AdminUserManagementPage() {
                   </DropdownMenu>
                 </TableCell>
               </TableRow>
-              ))}
+              )})}
             </TableBody>
           </Table>
             )}

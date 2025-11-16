@@ -45,8 +45,8 @@ export function TransactionDialog({ open, onOpenChange, user, type }: Transactio
   });
 
   useEffect(() => {
-    if (!open) {
-      reset();
+    if (open) {
+      reset({ amount: 0, description: '' });
     }
   }, [open, reset]);
 
