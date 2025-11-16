@@ -160,33 +160,39 @@ export default function Home() {
             </p>
           </div>
           <div className="container mx-auto mt-12 grid gap-8 md:grid-cols-3">
-             <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl">
-                {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forEducationImage.imageHint} />}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-                <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
-                    <GraduationCap className="h-10 w-10 text-primary-foreground mb-4" />
-                    <CardTitle className="text-2xl text-primary-foreground">For Education</CardTitle>
-                    <p className="text-primary-foreground/80 mt-2">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
-                </div>
-            </Card>
-            <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl">
-                {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forParentsImage.imageHint} />}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-                <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
-                    <Users className="h-10 w-10 text-primary-foreground mb-4" />
-                    <CardTitle className="text-2xl text-primary-foreground">For Parents</CardTitle>
-                    <p className="text-primary-foreground/80 mt-2">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
-                </div>
-            </Card>
-            <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl">
-                {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forCorporateImage.imageHint} />}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-                <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
-                    <Briefcase className="h-10 w-10 text-primary-foreground mb-4" />
-                    <CardTitle className="text-2xl text-primary-foreground">For Business</CardTitle>
-                    <p className="text-primary-foreground/80 mt-2">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
-                </div>
-            </Card>
+             <Link href="/use-cases/education">
+                <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl min-h-[350px]">
+                    {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forEducationImage.imageHint} />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
+                        <GraduationCap className="h-10 w-10 text-primary-foreground mb-4" />
+                        <CardTitle className="text-2xl text-primary-foreground">For Education</CardTitle>
+                        <p className="text-primary-foreground/80 mt-2">Integrate financial literacy into your curriculum with a safe, hands-on virtual economy for your school.</p>
+                    </div>
+                </Card>
+             </Link>
+             <Link href="/use-cases/parents">
+                <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl min-h-[350px]">
+                    {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forParentsImage.imageHint} />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
+                        <Users className="h-10 w-10 text-primary-foreground mb-4" />
+                        <CardTitle className="text-2xl text-primary-foreground">For Parents</CardTitle>
+                        <p className="text-primary-foreground/80 mt-2">Modernize allowances and teach your children valuable money management skills, from chores to savings goals.</p>
+                    </div>
+                </Card>
+             </Link>
+            <Link href="/use-cases/corporate">
+                <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl min-h-[350px]">
+                    {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forCorporateImage.imageHint} />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
+                        <Briefcase className="h-10 w-10 text-primary-foreground mb-4" />
+                        <CardTitle className="text-2xl text-primary-foreground">For Business</CardTitle>
+                        <p className="text-primary-foreground/80 mt-2">Boost employee engagement and training completion with a powerful, flexible rewards and incentives program.</p>
+                    </div>
+                </Card>
+            </Link>
           </div>
         </section>
 
@@ -292,3 +298,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
