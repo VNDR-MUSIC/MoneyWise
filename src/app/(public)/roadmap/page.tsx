@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { VsdLogo } from '@/components/vsd-logo';
-import { ArrowRight, BarChart, Bot, Building, Circuit, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users } from 'lucide-react';
+import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -45,7 +45,7 @@ const timeline = [
   {
     phase: 'Phase 4',
     title: 'Bridging to the Real World',
-    icon: <Circuit className="h-8 w-8" />,
+    icon: <CircuitBoard className="h-8 w-8" />,
     description: 'Connecting the simulation to the real world of digital assets, providing the final step in a comprehensive financial education.',
     features: [
       { name: 'Crypto Exchange Integration', description: 'Safely connect to a real cryptocurrency exchange API to pull live price data for major assets like Bitcoin and Ethereum.' },
