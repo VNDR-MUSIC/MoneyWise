@@ -6,6 +6,7 @@ import { PiggyBank } from 'lucide-react';
 import { useState } from 'react';
 import { InfoModal } from './info-modal';
 import Image from 'next/image';
+import { ThemeToggle } from './theme-toggle';
 
 const partners = [
     {
@@ -111,9 +112,10 @@ export default function PublicFooter() {
           </div>
 
           <div className="mt-12 border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <p className="text-sm text-muted-foreground text-center md:text-left">
-                &copy; {new Date().getFullYear()} MoneyWise Inc. All rights reserved.
-            </p>
+            <div className="flex items-center gap-4 text-sm text-muted-foreground text-center md:text-left">
+                <span>&copy; {new Date().getFullYear()} MoneyWise Inc. All rights reserved.</span>
+                <ThemeToggle />
+            </div>
              <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2">
                     <p className="text-sm text-muted-foreground">Project by</p>
