@@ -74,5 +74,3 @@ export async function createLearningModule(formData: unknown) {
         return { success: false, error: "Failed to create module in database."}
     }
 }
-
-    

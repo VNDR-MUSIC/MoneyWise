@@ -60,5 +60,3 @@ export async function updateWithdrawalRequest(requestId: string, status: 'approv
     return { success: false, error: 'Failed to update the request in the database.' };
   }
 }
-
-    
