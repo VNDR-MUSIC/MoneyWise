@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { ArrowRight, PiggyBank, ChevronDown } from 'lucide-react';
@@ -18,16 +19,16 @@ import { cn } from '@/lib/utils';
 export default function PublicHeader() {
   const pathname = usePathname();
   const features = [
-    { name: "Private Economies", href: "/features/private-economies"},
-    { name: "Sub-Admin Dashboards", href: "/features/sub-admin-dashboards"},
-    { name: "Physical Cards & QR Codes", href: "/features/physical-cards"},
-    { name: "Interactive Learning", href: "/features/interactive-learning"},
-    { name: "Real-time Analytics", href: "/features/real-time-analytics"},
-    { name: "AI-Powered Advisor", href: "/features/ai-powered-advisor"},
-    { name: "Customizable Rewards", href: "/features/customizable-rewards"},
+    { name: "Private Economies", href: "/feature/private-economies"},
+    { name: "Sub-Admin Dashboards", href: "/feature/sub-admin-dashboards"},
+    { name: "Physical Cards & QR Codes", href: "/feature/physical-cards"},
+    { name: "Interactive Learning", href: "/feature/interactive-learning"},
+    { name: "Real-time Analytics", href: "/feature/real-time-analytics"},
+    { name: "AI-Powered Advisor", href: "/feature/ai-powered-advisor"},
+    { name: "Customizable Rewards", href: "/feature/customizable-rewards"},
   ];
 
-  const isFeaturesPage = pathname.startsWith('/features');
+  const isFeaturesPage = pathname.startsWith('/feature');
 
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">

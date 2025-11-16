@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,43 +20,43 @@ export default function FeaturesPage() {
       icon: <Landmark className="h-8 w-8 text-primary" />,
       title: 'Private Token Economies',
       description: 'Create and manage your own virtual currency for your school, family, or company.',
-      link: '/features/private-economies',
+      link: '/feature/private-economies',
     },
     {
         icon: <ShieldCheck className="h-8 w-8 text-primary" />,
         title: 'Sub-Admin Dashboards',
         description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
-        link: '/features/sub-admin-dashboards',
+        link: '/feature/sub-admin-dashboards',
     },
     {
         icon: <QrCode className="h-8 w-8 text-primary" />,
         title: 'Physical Cards & QR Codes',
         description: 'Bridge the digital and physical worlds with redeemable top-up cards and scannable chore codes.',
-        link: '/features/physical-cards',
+        link: '/feature/physical-cards',
     },
     {
       icon: <BookOpen className="h-8 w-8 text-primary" />,
       title: 'Interactive Learning',
       description: 'Engaging lessons on budgeting, saving, and investing that can be tied to token rewards.',
-      link: '/features/interactive-learning',
+      link: '/feature/interactive-learning',
     },
     {
       icon: <BarChart className="h-8 w-8 text-primary" />,
       title: 'Real-time Analytics',
       description: 'Dashboards to track progress, spending habits, and learning milestones.',
-      link: '/features/real-time-analytics',
+      link: '/feature/real-time-analytics',
     },
     {
       icon: <Bot className="h-8 w-8 text-primary" />,
       title: 'AI-Powered Advisor',
       description: 'Personalized tips and goals to improve financial habits, based on activity.',
-      link: '/features/ai-powered-advisor',
+      link: '/feature/ai-powered-advisor',
     },
     {
         icon: <HandCoins className="h-8 w-8 text-primary" />,
         title: 'Customizable Rewards',
         description: 'Define your own system for rewards, chores, and payroll to simulate a real economy.',
-        link: '/features/customizable-rewards',
+        link: '/feature/customizable-rewards',
     },
   ];
 
