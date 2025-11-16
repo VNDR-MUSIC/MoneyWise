@@ -17,6 +17,7 @@ export type User = {
   lastLogin?: string;
   streak?: number;
   status: 'active' | 'suspended';
+  onboardingCompleted?: boolean;
 };
 
 export type Partner = {

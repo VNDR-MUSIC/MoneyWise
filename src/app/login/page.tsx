@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { FirebaseClientProvider, useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
@@ -16,6 +16,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { createUserWithRole } from '@/lib/auth-actions';
 
 function GoogleIcon() {
     return (
@@ -26,6 +28,7 @@ function GoogleIcon() {
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
   password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
+  role: z.enum(['student', 'parent', 'teacher']).optional(),
 });
 
 function LoginPageContent() {
@@ -43,6 +46,7 @@ function LoginPageContent() {
     defaultValues: {
       email: '',
       password: '',
+      role: 'student',
     },
   });
 
@@ -75,11 +79,20 @@ function LoginPageContent() {
         setError('Firebase Auth is not initialized.');
         return;
     }
+    if (isSignUp && !values.role) {
+        setError('Please select your primary role.');
+        return;
+    }
+
     setLoading(true);
     setError(null);
     try {
         if (isSignUp) {
-            await createUserWithEmailAndPassword(auth, values.email, values.password);
+            await createUserWithRole({
+                email: values.email,
+                password: values.password,
+                role: values.role as 'student' | 'parent' | 'teacher',
+            });
         } else {
             await signInWithEmailAndPassword(auth, values.email, values.password);
         }
@@ -153,6 +166,30 @@ function LoginPageContent() {
                   </FormItem>
                 )}
               />
+              {isSignUp && (
+                <FormField
+                    control={form.control}
+                    name="role"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Primary Role</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select your primary role" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="student">Student</SelectItem>
+                                    <SelectItem value="parent">Parent</SelectItem>
+                                    <SelectItem value="teacher">Teacher</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+              )}
               <Button type="submit" disabled={loading} className="w-full">
                 {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {isSignUp ? 'Create Account' : 'Sign In'}
