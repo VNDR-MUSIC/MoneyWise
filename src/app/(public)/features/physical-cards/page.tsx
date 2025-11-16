@@ -21,8 +21,8 @@ export default function PhysicalCardsPage() {
       icon: <Puzzle className="h-10 w-10 text-accent mb-4" />
     },
     {
-      title: 'POS (Point-of-Sale) Transactions',
-      description: 'Use a reusable user ID card to facilitate in-person transactions, like buying snacks from a school store.',
+      title: 'P2P & POS Transactions',
+      description: 'Use a personal QR code to facilitate in-person P2P payments or transactions at a point-of-sale, like a school store.',
       icon: <QrCode className="h-10 w-10 text-accent mb-4" />
     },
     {

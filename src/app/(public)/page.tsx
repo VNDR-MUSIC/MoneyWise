@@ -160,10 +160,10 @@ export default function Home() {
             </p>
           </div>
           <div className="container mx-auto mt-12 grid gap-8 md:grid-cols-3">
-             <Link href="/use-cases/education">
-                <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl min-h-[350px]">
+             <Link href="/use-cases/education" className="block group">
+                <Card className="relative flex flex-col overflow-hidden text-left transition-all group-hover:shadow-xl min-h-[350px]">
                     {forEducationImage && <Image src={forEducationImage.imageUrl} alt={forEducationImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forEducationImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all group-hover:from-black/90"></div>
                     <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
                         <GraduationCap className="h-10 w-10 text-primary-foreground mb-4" />
                         <CardTitle className="text-2xl text-primary-foreground">For Education</CardTitle>
@@ -171,10 +171,10 @@ export default function Home() {
                     </div>
                 </Card>
              </Link>
-             <Link href="/use-cases/parents">
-                <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl min-h-[350px]">
+             <Link href="/use-cases/parents" className="block group">
+                <Card className="relative flex flex-col overflow-hidden text-left transition-all group-hover:shadow-xl min-h-[350px]">
                     {forParentsImage && <Image src={forParentsImage.imageUrl} alt={forParentsImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forParentsImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all group-hover:from-black/90"></div>
                     <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
                         <Users className="h-10 w-10 text-primary-foreground mb-4" />
                         <CardTitle className="text-2xl text-primary-foreground">For Parents</CardTitle>
@@ -182,10 +182,10 @@ export default function Home() {
                     </div>
                 </Card>
              </Link>
-            <Link href="/use-cases/corporate">
-                <Card className="group relative flex flex-col overflow-hidden text-left transition-all hover:shadow-xl min-h-[350px]">
+            <Link href="/use-cases/corporate" className="block group">
+                <Card className="relative flex flex-col overflow-hidden text-left transition-all group-hover:shadow-xl min-h-[350px]">
                     {forCorporateImage && <Image src={forCorporateImage.imageUrl} alt={forCorporateImage.description} fill className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={forCorporateImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all group-hover:from-black/90"></div>
                     <div className="flex flex-col justify-end p-6 relative z-10 mt-auto">
                         <Briefcase className="h-10 w-10 text-primary-foreground mb-4" />
                         <CardTitle className="text-2xl text-primary-foreground">For Business</CardTitle>
@@ -207,26 +207,26 @@ export default function Home() {
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {platformFeatures.map((feature) => (
-                <Link key={feature.title} href={feature.link || '#'} className="block h-full">
-                  <Card className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all">
-                      <div className="flex-shrink-0">{feature.icon}</div>
-                      <div>
-                        <h3 className="text-lg font-bold">{feature.title}</h3>
-                        <p className="text-muted-foreground mt-1">{feature.description}</p>
-                      </div>
-                  </Card>
-                </Link>
+                <Card key={feature.title} className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all">
+                  <Link href={feature.link || '#'} className="block h-full w-full">
+                    <div className="flex-shrink-0">{feature.icon}</div>
+                    <div>
+                      <h3 className="text-lg font-bold">{feature.title}</h3>
+                      <p className="text-muted-foreground mt-1">{feature.description}</p>
+                    </div>
+                  </Link>
+                </Card>
               ))}
-               <Link href={'/features/physical-cards'} className="block h-full xl:col-span-2">
-                  <Card className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all lg:flex-row lg:items-center">
+               <Card className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all lg:flex-row lg:items-center xl:col-span-2">
+                 <Link href={'/features/physical-cards'} className="flex flex-col lg:flex-row items-start lg:items-center gap-4 w-full">
                     <div className="flex-shrink-0"><QrCode className="h-8 w-8 text-primary" /></div>
                     <div className="flex-1">
                       <h3 className="text-lg font-bold">Physical Cards & QR Codes</h3>
                       <p className="text-muted-foreground mt-1">Bridge the digital and physical worlds with redeemable cards and scannable chore codes.</p>
                     </div>
                     <PhysicalCardMockup className="mt-4 lg:mt-0 !w-60 !max-w-none" />
-                  </Card>
-                </Link>
+                  </Link>
+                </Card>
             </div>
           </div>
         </section>

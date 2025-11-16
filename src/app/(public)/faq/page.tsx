@@ -25,13 +25,17 @@ const faqs = [
     question: 'Are VSD tokens real money? Can they be converted to cash?',
     answer: 'VSD tokens are a virtual currency and do not have a direct cash value outside the platform. However, partners (sub-admins) can define their own "cash-out" or prize-based systems. For example, a school could allow students to exchange VSD for bookstore items, or a parent could agree to exchange them for real allowance money. Users can submit withdrawal requests which admins must approve.',
   },
+   {
+    question: 'How do peer-to-peer (P2P) transfers with QR codes work?',
+    answer: 'If enabled by your administrator, P2P transfers allow users to send VSD to each other instantly. One user displays their personal QR code from within the app, and the other user scans it to open a payment screen. They simply enter the amount and confirm. It\'s a fast and secure way to handle transactions like splitting a lunch cost or paying a friend back.',
+  },
   {
     question: 'Is the platform secure?',
     answer: 'Yes. Security is a top priority. All transactions are logged, and our role-based access control ensures that users can only access information and perform actions appropriate for their role. Sub-admins have full visibility over their group, but not other groups, and the platform super-admin has oversight of the entire system.',
   },
   {
-    question: 'What kind of support do you offer for partners?',
-    answer: 'We offer comprehensive onboarding support for all new partners, including help with setup and user migration. We also provide ongoing technical support and best-practice guides to help you make the most of the platform for your specific program.',
+    question: 'What is the "Founding Members" program?',
+    answer: 'Our "Founding Members" program is an exclusive opportunity for users to get early access to our upcoming stock market simulation feature (the VSD-X). By joining, you can help us test new features, provide valuable feedback, and shape the future of financial education on our platform. You can learn more and sign up on our Founding Members page.',
   },
   {
     question: 'What is the pricing model?',

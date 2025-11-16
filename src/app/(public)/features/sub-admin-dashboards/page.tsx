@@ -2,7 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, CheckCircle, LayoutDashboard, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle, LayoutDashboard, ShieldCheck, Settings } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -23,8 +23,8 @@ export default function SubAdminDashboardsPage() {
       description: 'Review and approve user-submitted chore completions and withdrawal requests.',
     },
     {
-        title: 'Content & Reward Creation',
-        description: 'Create and manage the chore lists and learning modules that are available to your users.',
+        title: 'Feature Flag Controls',
+        description: 'Enable or disable specific features like P2P transfers or top-up cards to tailor the experience for your users.',
     }
   ];
 
