@@ -55,37 +55,37 @@ export default function Home() {
       icon: <Landmark className="h-8 w-8 text-primary" />,
       title: 'Private Token Economies',
       description: 'Create and manage your own virtual currency for your school, family, or company.',
-      link: '/features/private-economies',
+      link: '/feature/private-economies',
     },
     {
         icon: <ShieldCheck className="h-8 w-8 text-primary" />,
         title: 'Sub-Admin Dashboards',
         description: 'Partners get a dedicated dashboard to manage users, distribute tokens, and oversee all activity.',
-        link: '/features/sub-admin-dashboards',
+        link: '/feature/sub-admin-dashboards',
     },
     {
       icon: <BookOpen className="h-8 w-8 text-primary" />,
       title: 'Interactive Learning Modules',
       description: 'Engaging lessons on budgeting, saving, and investing that can be tied to token rewards.',
-      link: '/features/interactive-learning',
+      link: '/feature/interactive-learning',
     },
     {
       icon: <BarChart className="h-8 w-8 text-primary" />,
       title: 'Real-time Analytics',
       description: 'Dashboards to track progress, spending habits, and learning milestones.',
-      link: '/features/real-time-analytics',
+      link: '/feature/real-time-analytics',
     },
     {
       icon: <Bot className="h-8 w-8 text-primary" />,
       title: 'AI-Powered Advisor',
       description: 'Personalized tips and goals to improve financial habits, based on activity.',
-      link: '/features/ai-powered-advisor',
+      link: '/feature/ai-powered-advisor',
     },
     {
         icon: <HandCoins className="h-8 w-8 text-primary" />,
         title: 'Customizable Rewards',
         description: 'Define your own system for rewards, chores, and payroll to simulate a real economy.',
-        link: '/features/customizable-rewards',
+        link: '/feature/customizable-rewards',
     },
   ];
   
@@ -219,7 +219,7 @@ export default function Home() {
                 </Card>
               ))}
                <Card className="p-6 flex flex-col items-start gap-4 h-full hover:bg-card/70 hover:shadow-lg transition-all lg:flex-row lg:items-center xl:col-span-2">
-                 <Link href={'/features/physical-cards'} className="flex flex-col lg:flex-row items-start lg:items-center gap-4 w-full">
+                 <Link href={'/feature/physical-cards'} className="flex flex-col lg:flex-row items-start lg:items-center gap-4 w-full">
                     <div className="flex-shrink-0"><QrCode className="h-8 w-8 text-primary" /></div>
                     <div className="flex-1">
                       <h3 className="text-lg font-bold">Physical Cards & QR Codes</h3>

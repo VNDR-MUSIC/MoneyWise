@@ -22,19 +22,19 @@ export default function EducationUseCasePage() {
             icon: <BookOpen className="h-8 w-8 text-primary" />,
             title: 'Interactive Learning Modules',
             description: 'Create and assign educational content with attached VSD rewards. Students earn as they learn, reinforcing financial concepts.',
-            href: '/features/interactive-learning'
+            href: '/feature/interactive-learning'
         },
         {
             icon: <BarChartIcon className="h-8 w-8 text-primary" />,
             title: 'Real-time Analytics',
             description: 'Track class-wide and individual student progress. Identify which students are excelling and which may need extra help.',
-             href: '/features/real-time-analytics'
+             href: '/feature/real-time-analytics'
         },
         {
             icon: <Trophy className="h-8 w-8 text-primary" />,
             title: 'Customizable Rewards',
             description: 'Incentivize more than just learning modules. Reward students for good grades, positive behavior, or participation in school events.',
-            href: '/features/customizable-rewards'
+            href: '/feature/customizable-rewards'
         },
     ];
 

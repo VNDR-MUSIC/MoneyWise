@@ -23,19 +23,19 @@ export default function CorporateUseCasePage() {
             icon: <HandCoins className="h-8 w-8 text-primary" />,
             title: 'Customizable Reward Engine',
             description: 'Incentivize any KPI, from completing safety training to hitting sales targets. You define what success looks like, and the platform automates the reward.',
-            href: '/features/customizable-rewards',
+            href: '/feature/customizable-rewards',
         },
         {
             icon: <ShieldCheck className="h-8 w-8 text-primary" />,
             title: 'Sub-Admin Dashboards',
             description: 'Delegate management to department heads or team leads. Each sub-admin can manage their own team\'s users, rewards, and approvals within their own budget.',
-             href: '/features/sub-admin-dashboards',
+             href: '/feature/sub-admin-dashboards',
         },
         {
             icon: <TrendingUp className="h-8 w-8 text-primary" />,
             title: 'Real-time Analytics',
             description: 'Track employee engagement, training completion rates, and the overall impact of your incentive program with intuitive, data-rich dashboards.',
-            href: '/features/real-time-analytics',
+            href: '/feature/real-time-analytics',
         },
     ];
 

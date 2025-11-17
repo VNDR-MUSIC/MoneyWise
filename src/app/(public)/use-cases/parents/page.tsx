@@ -24,19 +24,19 @@ export default function ParentsUseCasePage() {
             icon: <HandCoins className="h-8 w-8 text-primary" />,
             title: 'Chore & Task Management',
             description: 'Create one-time or recurring chores with VSD rewards. Approve completions from your dashboard to instantly pay your child.',
-            href: '/features/customizable-rewards',
+            href: '/feature/customizable-rewards',
         },
         {
             icon: <PiggyBank className="h-8 w-8 text-primary" />,
             title: 'Savings Goals',
             description: 'Help your child learn to save by setting up dedicated savings pots. They can watch their balance grow towards a goal, like a new toy or game.',
-            href: '/features/private-economies',
+            href: '/feature/private-economies',
         },
         {
             icon: <CheckCircle className="h-8 w-8 text-primary" />,
             title: 'Withdrawal Approvals',
             description: 'Your child can request to "cash out" their VSD. You approve or deny the request, giving you full control over real-world spending.',
-            href: '/features/sub-admin-dashboards',
+            href: '/feature/sub-admin-dashboards',
         },
     ];
 
