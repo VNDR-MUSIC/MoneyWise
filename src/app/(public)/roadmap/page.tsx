@@ -197,7 +197,7 @@ export default function RoadmapPage() {
                           <li key={feature.name} className="flex items-start gap-3">
                             <Milestone className="mt-1 h-4 w-4 flex-shrink-0 text-accent" />
                             <div>
-                              <p className="font-semibold flex items-center gap-1.5">{feature.name.includes('VSD') && <VsdLogo />} {feature.name}</p>
+                              <div className="font-semibold flex items-center gap-1.5">{feature.name.includes('VSD') && <VsdLogo />} {feature.name}</div>
                               <p className="text-sm text-muted-foreground">{feature.description}</p>
                             </div>
                           </li>
