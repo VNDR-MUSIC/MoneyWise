@@ -155,8 +155,8 @@ export default function RoadmapPage() {
             <div className="grid md:grid-cols-2 items-center">
               <div className="p-8 md:p-12">
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary mb-4">
-                  <Sparkles className="h-4 w-4" />
-                  <span>Exclusive Access</span>
+                  <GanttChartSquare className="h-4 w-4" />
+                  <span>VSD-X Early Access</span>
                 </div>
                 <h2 className="text-3xl font-bold tracking-tight">Become a Founding Member</h2>
                 <p className="mt-2 text-muted-foreground text-lg">
@@ -253,5 +253,3 @@ export default function RoadmapPage() {
     </div>
   );
 }
-
-    
