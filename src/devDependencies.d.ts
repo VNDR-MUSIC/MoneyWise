@@ -3,4 +3,3 @@
 // This prevents TypeScript errors when importing them.
 
 declare module 'react-qrcode-logo';
-declare module 'html5-qrcode';
