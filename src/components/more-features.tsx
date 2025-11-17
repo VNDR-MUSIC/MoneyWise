@@ -1,4 +1,5 @@
 
+
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { ArrowRight, BarChart, BookOpen, Bot, HandCoins, Landmark, QrCode, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
