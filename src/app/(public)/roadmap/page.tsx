@@ -4,9 +4,10 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { VsdLogo } from '@/components/vsd-logo';
-import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users, Brush, Sparkles } from 'lucide-react';
+import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users, Brush, Sparkles, Clock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const timeline = [
   {
@@ -66,6 +67,49 @@ const timeline = [
   },
 ];
 
+function CountdownTimer() {
+    const calculateTimeLeft = () => {
+        const difference = +new Date('2026-06-15T00:00:00') - +new Date();
+        let timeLeft = {
+            days: 0,
+            hours: 0,
+            minutes: 0,
+            seconds: 0
+        };
+
+        if (difference > 0) {
+            timeLeft = {
+                days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+                hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+                minutes: Math.floor((difference / 1000 / 60) % 60),
+                seconds: Math.floor((difference / 1000) % 60)
+            };
+        }
+        return timeLeft;
+    };
+
+    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setTimeLeft(calculateTimeLeft());
+        }, 1000);
+        return () => clearTimeout(timer);
+    });
+
+    const timerComponents = Object.entries(timeLeft).map(([interval, value]) => (
+        <div key={interval} className="flex flex-col items-center">
+            <span className="text-3xl font-bold">{value.toString().padStart(2, '0')}</span>
+            <span className="text-xs uppercase text-muted-foreground">{interval}</span>
+        </div>
+    ));
+
+    return (
+        <div className="grid grid-cols-4 gap-4">
+            {timerComponents}
+        </div>
+    );
+}
 
 export default function RoadmapPage() {
   return (
@@ -90,7 +134,7 @@ export default function RoadmapPage() {
       {/* Beta Invite Section */}
       <section className="py-16 bg-background">
         <div className="container">
-          <Card className="bg-primary/5 border-primary/20">
+          <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20 overflow-hidden">
             <div className="grid md:grid-cols-2 items-center">
               <div className="p-8 md:p-12">
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary mb-4">
@@ -103,12 +147,16 @@ export default function RoadmapPage() {
                 </p>
                 <Button asChild size="lg" className="mt-6">
                   <Link href="/founding-members">
-                    Join the Beta <ArrowRight className="ml-2" />
+                    Join the Beta Program <ArrowRight className="ml-2" />
                   </Link>
                 </Button>
               </div>
-              <div className="hidden md:flex items-center justify-center p-8 h-full bg-primary/10 rounded-r-lg">
-                <LineChart className="w-40 h-40 text-primary/50" />
+              <div className="flex flex-col items-center justify-center p-8 h-full bg-primary/5">
+                <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-4">
+                    <Clock className="h-4 w-4" />
+                    <span>Beta Invite Expires In:</span>
+                </div>
+                <CountdownTimer />
               </div>
             </div>
           </Card>
@@ -149,7 +197,7 @@ export default function RoadmapPage() {
                           <li key={feature.name} className="flex items-start gap-3">
                             <Milestone className="mt-1 h-4 w-4 flex-shrink-0 text-accent" />
                             <div>
-                              <p className="font-semibold">{feature.name}</p>
+                              <p className="font-semibold flex items-center gap-1.5">{feature.name.includes('VSD') && <VsdLogo />} {feature.name}</p>
                               <p className="text-sm text-muted-foreground">{feature.description}</p>
                             </div>
                           </li>
