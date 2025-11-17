@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { FirebaseClientProvider, useAuth, useUser } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword } from 'firebase/auth';
@@ -31,7 +31,7 @@ const formSchema = z.object({
   role: z.enum(['student', 'parent', 'teacher']).optional(),
 });
 
-function LoginPageContent() {
+export default function LoginPage() {
   const auth = useAuth();
   const { user, loading: userLoading } = useUser();
   const router = useRouter();
@@ -238,12 +238,4 @@ function LoginPageContent() {
       </div>
     </div>
   );
-}
-
-export default function LoginPage() {
-    return (
-        <FirebaseClientProvider>
-            <LoginPageContent />
-        </FirebaseClientProvider>
-    )
 }

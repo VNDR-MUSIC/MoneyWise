@@ -27,15 +27,19 @@ export async function createUserWithRole({ email, password, role }: CreateUserWi
       password,
       displayName: email.split('@')[0], // Default display name
     });
+    
+    const isPartnerRole = role === 'parent' || role === 'teacher';
 
     // 2. Set custom claim for role-based access
-    await auth.setCustomUserClaims(userRecord.uid, { role });
+    // Parents and Teachers are also 'partners' in this model
+    const userRole = isPartnerRole ? 'partner' : 'student';
+    await auth.setCustomUserClaims(userRecord.uid, { role: userRole });
 
     // 3. Create user document in Firestore
-    await db.collection('users').doc(userRecord.uid).set({
+    const userData: any = {
       uid: userRecord.uid,
       email,
-      role,
+      role: userRole,
       balances: {
           spending: 0, // Start with a zero balance
           savings: 0,
@@ -44,7 +48,29 @@ export async function createUserWithRole({ email, password, role }: CreateUserWi
       status: 'active',
       onboardingCompleted: false, // Flag for showing the onboarding modal
       createdAt: new Date().toISOString(),
-    });
+    };
+    
+    // If the user is a parent or teacher, they become a partner of their own "group"
+    if (isPartnerRole) {
+        userData.partnerId = userRecord.uid;
+    }
+
+    await db.collection('users').doc(userRecord.uid).set(userData);
+    
+    // If they are a partner, create a corresponding partner document
+    if (isPartnerRole) {
+        await db.collection('partners').doc(userRecord.uid).set({
+            uid: userRecord.uid,
+            users: [],
+            centralBankBalance: 10000, // Default starting VSD for their economy
+            featureFlags: {
+                topUpCards: true,
+                choreQrCodes: true,
+                p2pQrTransfer: true,
+            }
+        });
+    }
+
 
     return { success: true, userId: userRecord.uid };
   } catch (error: any) {
