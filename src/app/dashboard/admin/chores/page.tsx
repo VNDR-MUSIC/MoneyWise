@@ -29,6 +29,7 @@ import { Check, PlusCircle, QrCode } from "lucide-react";
 import { CreateChoreDialog } from "@/components/create-chore-dialog";
 import { VsdLogo } from "@/components/vsd-logo";
 import { InfoModal } from "@/components/info-modal";
+import Link from "next/link";
 
 function ChoresSkeleton() {
     return (
@@ -129,9 +130,12 @@ export default function AdminChoresPage() {
                                      <Button
                                       size="sm"
                                       variant="outline"
+                                      asChild
                                     >
-                                      <QrCode className="mr-2 h-4 w-4" />
-                                      Print QR
+                                        <Link href={`/dashboard/admin/chores/qr/${chore.id}`} target='_blank'>
+                                            <QrCode className="mr-2 h-4 w-4" />
+                                            Print QR
+                                        </Link>
                                     </Button>
                                 )}
                             </TableCell>
