@@ -85,7 +85,7 @@ export default function P2PTransferPage() {
     return allUsers.find(u => u.uid === scannedUserId) || null;
   }, [scannedUserId, allUsers]);
 
-  const handleScanResult = (decodedText: string) => {
+  const handleScanResult = useCallback((decodedText: string) => {
       if (decodedText && typeof decodedText === 'string' && decodedText.length > 5) {
          if (decodedText === user?.uid) {
             toast({ variant: 'destructive', title: 'Cannot Scan Own Code', description: 'You cannot initiate a transfer to yourself.' });
@@ -96,11 +96,11 @@ export default function P2PTransferPage() {
       } else {
         toast({ variant: 'destructive', title: 'Invalid QR Code', description: 'This does not seem to be a valid user QR code.' });
       }
-  };
+  }, [user?.uid, toast]);
 
-  const handleScanError = (errorMessage: string) => {
+  const handleScanError = useCallback((errorMessage: string) => {
     // console.error(`QR Scanner Error: ${errorMessage}`);
-  };
+  }, []);
 
 
   const onDialogClose = useCallback(() => {
