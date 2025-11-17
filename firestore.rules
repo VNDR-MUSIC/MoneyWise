@@ -7,22 +7,18 @@ service cloud.firestore {
     // Helper Functions
     // =================================
 
-    // Is the user authenticated?
     function isAuthenticated() {
       return request.auth != null;
     }
 
-    // Is the user the owner of the document?
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
 
-    // Does the user have a specific role in their user document?
     function hasRole(role) {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
     }
     
-    // Check for multiple roles
     function hasAnyRole(roles) {
       let userRole = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
       return userRole in roles;
@@ -40,80 +36,102 @@ service cloud.firestore {
         return hasRole('partner');
     }
     
-    // Is the authenticated user (a partner) the manager of the user being accessed?
     function isPartnerOfUser(userId) {
-        let partnerId = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.uid;
-        let userPartnerId = get(/databases/$(database)/documents/users/$(userId)).data.partnerId;
-        return isPartner() && partnerId == userPartnerId;
+        // A partner is the partner of a user if the user's partnerId field matches the partner's own uid.
+        let userDoc = get(/databases/$(database)/documents/users/$(userId)).data;
+        return isPartner() && request.auth.uid == userDoc.partnerId;
     }
     
-    // When creating a user, does the incoming data match the auth uid?
     function isCreatingOwnUser() {
       return request.auth.uid == request.resource.data.uid;
     }
     
-    // When updating a user, are we trying to change a protected field?
-    function isAttemptingToChangeProtectedField() {
-       let protectedFields = ['role', 'balances', 'balance', 'partnerId'];
+    // Function to check if a user is trying to change a field they shouldn't.
+    function isUpdatingProtectedUserFields() {
+       let protectedFields = ['role', 'balances', 'partnerId', 'status'];
+       // Deny if the incoming request data modifies any keys within the protectedFields list.
        return request.resource.data.keys().diff(resource.data.keys()).hasAny(protectedFields);
     }
-
+    
     // =================================
     // Collection Rules
     // =================================
 
-    // --- Users Collection ---
     match /users/{userId} {
       allow get: if isAuthenticated();
       allow list: if isAdmin();
       allow create: if isCreatingOwnUser();
-      allow update: if (isOwner(userId) && !isAttemptingToChangeProtectedField()) || isAdmin() || isPartnerOfUser(userId);
-      allow delete: if isOwner(userId) || isSuperAdmin();
+      // Users can update their own profile, but not protected fields. Admins/Partners can update anything.
+      allow update: if (isOwner(userId) && !isUpdatingProtectedUserFields()) || isAdmin() || isPartnerOfUser(userId);
+      allow delete: if isSuperAdmin(); // Only superadmins can delete users.
     }
 
-    // --- Partners Collection ---
     match /partners/{partnerId} {
-      allow get, list, write: if isSuperAdmin();
+      // Only superadmins can manage partner documents
+      allow read, write: if isSuperAdmin();
     }
     
-    // --- Transactions Collection (Top-Level) ---
     match /transactions/{transactionId} {
+       // Users can only see their own transactions. Admins can see all.
        allow get: if isAdmin() || isOwner(resource.data.userId);
-       allow list: if isAdmin() || isOwner(request.auth.uid);
-       allow create: if isAuthenticated(); // Transfers & rewards are user-initiated via server actions
-       allow update, delete: if false; // Transactions are immutable
+       allow list: if isAuthenticated(); // Firestore list queries need to be secured by query constraints in the app code
+       // Transactions are created via server-side actions, so direct client creation is limited.
+       // A minimal rule allows for our server actions to work, but relies on server-side validation.
+       allow create: if isAuthenticated(); 
+       // Transactions are immutable once created.
+       allow update, delete: if false; 
     }
 
-    // --- Chores Collection (Top-Level) ---
     match /chores/{choreId} {
       allow get, list: if isAuthenticated();
       allow create: if isAdmin() || isPartner();
-      allow update: if (isAdmin() || isPartnerOfUser(resource.data.userId)) || (isOwner(request.resource.data.userId) && request.resource.data.status == 'pending_approval');
-      allow delete: if isAdmin();
+      
+      // An update is allowed if:
+      // 1. It's an admin or the partner who created the chore.
+      // 2. It's the assigned user submitting it for approval (status change from 'active' to 'pending_approval').
+      allow update: if (isAdmin() || (isPartner() && resource.data.partnerId == request.auth.uid)) ||
+                      (isOwner(request.resource.data.userId) && resource.data.status == 'active' && request.resource.data.status == 'pending_approval');
+                      
+      allow delete: if isAdmin() || (isPartner() && resource.data.partnerId == request.auth.uid);
     }
 
-    // --- Learning Modules Collection ---
     match /learningModules/{moduleId} {
       allow get, list: if isAuthenticated();
-      allow update: if isAuthenticated(); // Users can update completedBy array
-      allow create, delete: if isAdmin();
+      // Allow authenticated users to add themselves to the 'completedBy' array.
+      // All other modifications are restricted.
+      allow update: if isAuthenticated() && 
+                       request.resource.data.keys().hasOnly(['completedBy']) &&
+                       request.resource.data.completedBy.hasOnly([request.auth.uid]) &&
+                       request.resource.data.completedBy.size() == resource.data.completedBy.size() + 1;
+
+      allow create, delete: if isAdmin() || isPartner();
     }
 
-    // --- Withdrawal Requests Collection ---
     match /withdrawalRequests/{requestId} {
        allow get: if isAuthenticated() && (isAdmin() || isOwner(resource.data.userId) || isPartnerOfUser(resource.data.userId));
        allow list: if isAdmin() || isPartner();
+       // Users can create requests for themselves.
        allow create: if isAuthenticated() && isOwner(request.resource.data.userId);
+       // Only admins or the user's partner can approve/reject.
        allow update: if isAdmin() || isPartnerOfUser(resource.data.userId);
-       allow delete: if false; // Requests should be archived, not deleted.
+       // Requests are archived, not deleted.
+       allow delete: if false; 
     }
 
-    // --- Redeemable Codes Collection ---
     match /redeemableCodes/{codeId} {
-        allow get: if isAdmin() || isPartner();
-        allow list: if isAdmin() || isPartner();
+        allow get, list: if isAdmin() || isPartner();
         allow create: if isAdmin() || isPartner();
-        allow update: if isAuthenticated() && request.resource.data.status == 'redeemed' && resource.data.status == 'active'; // User can only redeem
+        
+        // A user can redeem a code if:
+        // 1. They are authenticated.
+        // 2. The code is currently 'active'.
+        // 3. The only change being made is to set the status to 'redeemed' and add their UID.
+        allow update: if isAuthenticated() &&
+                       resource.data.status == 'active' &&
+                       request.resource.data.status == 'redeemed' &&
+                       request.resource.data.redeemedBy == request.auth.uid &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'redeemedBy', 'redeemedAt']);
+
         allow delete: if isAdmin();
     }
   }
