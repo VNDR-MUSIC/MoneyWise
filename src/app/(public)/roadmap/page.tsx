@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -88,14 +89,30 @@ function CountdownTimer() {
         return timeLeft;
     };
 
-    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+    const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+    const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => {
+        setIsClient(true);
+        setTimeLeft(calculateTimeLeft());
+        const timer = setInterval(() => {
             setTimeLeft(calculateTimeLeft());
         }, 1000);
-        return () => clearTimeout(timer);
-    });
+        return () => clearInterval(timer);
+    }, []);
+
+    if (!isClient) {
+        return (
+            <div className="grid grid-cols-4 gap-4">
+                {[ 'days', 'hours', 'minutes', 'seconds' ].map((interval) => (
+                    <div key={interval} className="flex flex-col items-center">
+                        <span className="text-3xl font-bold">--</span>
+                        <span className="text-xs uppercase text-muted-foreground">{interval}</span>
+                    </div>
+                ))}
+            </div>
+        );
+    }
 
     const timerComponents = Object.entries(timeLeft).map(([interval, value]) => (
         <div key={interval} className="flex flex-col items-center">
@@ -197,7 +214,10 @@ export default function RoadmapPage() {
                           <li key={feature.name} className="flex items-start gap-3">
                             <Milestone className="mt-1 h-4 w-4 flex-shrink-0 text-accent" />
                             <div>
-                              <div className="font-semibold flex items-center gap-1.5">{feature.name.includes('VSD') && <VsdLogo />} {feature.name}</div>
+                              <div className="font-semibold flex items-center gap-1.5">
+                                {feature.name.includes('VSD') && <VsdLogo />}
+                                {feature.name}
+                              </div>
                               <p className="text-sm text-muted-foreground">{feature.description}</p>
                             </div>
                           </li>
@@ -233,3 +253,5 @@ export default function RoadmapPage() {
     </div>
   );
 }
+
+    
