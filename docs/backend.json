@@ -59,6 +59,10 @@
             "type": "string",
             "enum": ["active", "suspended"],
             "description": "The user's account status."
+        },
+        "onboardingCompleted": {
+            "type": "boolean",
+            "description": "Whether the user has completed the initial onboarding flow."
         }
       },
       "required": ["uid", "email", "role", "status", "balances"]
