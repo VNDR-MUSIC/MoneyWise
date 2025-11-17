@@ -1,21 +1,26 @@
+
 'use client';
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, Lightbulb, Target, BookOpen } from 'lucide-react';
+import { Loader2, Lightbulb, Target, BookOpen, Copy } from 'lucide-react';
 import { getAdvice } from './actions';
 import type { PersonalizedSpendingAdviceOutput } from '@/ai/flows/personalized-spending-advice';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
 import { VsdLogo } from '@/components/vsd-logo';
 import { InfoModal } from '@/components/info-modal';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { Label } from '@/components/ui/label';
 
 export default function AdvisorPage() {
   const [advice, setAdvice] = useState<PersonalizedSpendingAdviceOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isVsdModalOpen, setIsVsdModalOpen] = useState(false);
+  const { toast } = useToast();
 
   const handleGetAdvice = async () => {
     setIsLoading(true);
@@ -30,6 +35,30 @@ export default function AdvisorPage() {
       setIsLoading(false);
     }
   };
+
+  const reportPromptTemplate = `Describe the problem you're seeing with the AI Advisor.
+
+**1. The Advice I Received:**
+(Please copy and paste the Spending Advice, Target Amount, and Reasoning from the AI's response here.)
+- Spending Advice: ${advice?.spendingAdvice || ''}
+- Target Amount: ${advice?.targetAmount || 'N/A'}
+- Reasoning: ${advice?.reasoning || ''}
+
+**2. What Was Wrong With It?**
+(Explain why the advice was incorrect, unhelpful, or strange. For example: "The advice suggested I save for a goal I already completed," or "The reasoning was confusing.")
+
+
+**3. What I Expected Instead:**
+(Briefly describe what kind of advice you were hoping for. For example: "I was hoping for advice on whether to save for a new bike or spend my VSD on smaller items.")
+`;
+
+  const handleCopyReport = () => {
+    navigator.clipboard.writeText(reportPromptTemplate);
+    toast({
+        title: "Copied to Clipboard",
+        description: "You can now paste this into a support ticket or email.",
+    })
+  }
 
   return (
     <>
@@ -67,6 +96,7 @@ export default function AdvisorPage() {
       )}
       
       {advice && (
+        <>
         <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Lightbulb className="text-primary"/>Your Personalized Advice</CardTitle>
@@ -100,8 +130,27 @@ export default function AdvisorPage() {
             </div>
           </CardContent>
         </Card>
+        <Card>
+            <CardHeader>
+                <CardTitle>Report a Problem</CardTitle>
+                <CardDescription>If the AI's advice seems incorrect or unhelpful, please copy the template below and send it to our support team.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="space-y-2">
+                    <Label htmlFor="report-template">Problem Report Template</Label>
+                    <div className="relative">
+                        <Textarea id="report-template" readOnly value={reportPromptTemplate} className="h-80 font-mono text-xs" />
+                        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={handleCopyReport}>
+                            <Copy className="h-4 w-4" />
+                        </Button>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+        </>
       )}
     </div>
     </>
   );
 }
+
