@@ -32,13 +32,16 @@ export default function ChoreQrPage({ params }: { params: { choreId: string } })
     return <div className="flex items-center justify-center min-h-screen">Chore not found.</div>;
   }
 
+  // Construct the full URL for the QR code
+  const redeemUrl = `${window.location.origin}/dashboard/student/chores/scan?choreId=${chore.id}`;
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-8 p-8 print:bg-white print:gap-12">
         <h1 className="text-4xl md:text-6xl font-extrabold text-center tracking-tight">{chore.title}</h1>
         
         <div className="p-6 border-4 border-dashed bg-background rounded-2xl print:border-black print:bg-white">
             <QRCode 
-                value={`chore:${chore.id}`} // Using a prefix for potential future scanning logic
+                value={redeemUrl} // Use the full URL
                 size={300}
                 logoImage="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png"
                 logoWidth={80}
