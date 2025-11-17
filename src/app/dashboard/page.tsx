@@ -28,8 +28,8 @@ export default function DashboardRedirectPage() {
     }
 
     if (userProfile) {
-        const isAdmin = userProfile.role === 'admin' || userProfile.role === 'superadmin';
-        if (isAdmin) {
+        const isAdminOrPartner = userProfile.role === 'admin' || userProfile.role === 'superadmin' || userProfile.role === 'partner';
+        if (isAdminOrPartner) {
             router.replace('/dashboard/admin');
         } else {
             router.replace('/dashboard/student');
