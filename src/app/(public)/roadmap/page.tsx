@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { VsdLogo } from '@/components/vsd-logo';
-import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users, Brush } from 'lucide-react';
+import { ArrowRight, BarChart, Bot, Building, CircuitBoard, Coins, GanttChartSquare, LineChart, Milestone, Rocket, Users, Brush, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -84,6 +84,34 @@ export default function RoadmapPage() {
             <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
               We're building the world's first platform that takes users from basic saving to simulated stock trading and beyond. This is not just a roadmap; it's a revolution in hands-on learning.
             </p>
+        </div>
+      </section>
+
+      {/* Beta Invite Section */}
+      <section className="py-16 bg-background">
+        <div className="container">
+          <Card className="bg-primary/5 border-primary/20">
+            <div className="grid md:grid-cols-2 items-center">
+              <div className="p-8 md:p-12">
+                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary mb-4">
+                  <Sparkles className="h-4 w-4" />
+                  <span>Exclusive Access</span>
+                </div>
+                <h2 className="text-3xl font-bold tracking-tight">Become a Founding Member</h2>
+                <p className="mt-2 text-muted-foreground text-lg">
+                  Get early access to our most exciting upcoming features, including the VSD-Exchange. Help shape the future of financial education by providing feedback and joining our inner circle.
+                </p>
+                <Button asChild size="lg" className="mt-6">
+                  <Link href="/founding-members">
+                    Join the Beta <ArrowRight className="ml-2" />
+                  </Link>
+                </Button>
+              </div>
+              <div className="hidden md:flex items-center justify-center p-8 h-full bg-primary/10 rounded-r-lg">
+                <LineChart className="w-40 h-40 text-primary/50" />
+              </div>
+            </div>
+          </Card>
         </div>
       </section>
 
