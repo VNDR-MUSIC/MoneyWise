@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -99,8 +100,11 @@ export default function PublicFooter() {
               </nav>
             </div>
              <div>
-              <h4 className="font-semibold mb-4 text-foreground">Legal</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Resources</h4>
               <nav className="flex flex-col gap-3">
+                <Link href="/kb" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Knowledgebase
+                </Link>
                 <Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Privacy Policy
                 </Link>
