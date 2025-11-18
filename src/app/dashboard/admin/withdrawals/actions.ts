@@ -24,10 +24,10 @@ async function verifyAdmin(): Promise<DecodedIdToken> {
         const userDoc = await db.collection('users').doc(decodedToken.uid).get();
         const userRole = userDoc.data()?.role;
 
-        if (userRole === 'admin' || userRole === 'superadmin') {
+        if (userRole === 'admin' || userRole === 'superadmin' || userRole === 'partner') {
             return decodedToken;
         }
-        throw new Error('Unauthorized: User is not an admin.');
+        throw new Error('Unauthorized: User is not an admin or partner.');
 
       } catch (error) {
         console.error('Error verifying ID token or role:', error);
