@@ -3,7 +3,7 @@
 # =========================
 # CONFIGURATION
 # =========================
-GITHUB_REPO="https://github.com/VNDR-MUSIC/VSD-money.git"  # GitHub repository URL
+GITHUB_REPO="https://github.com/VNDR-MUSIC/MoneyWise.git"  # GitHub repository URL
 BRANCH_NAME="develop"  # Branch to push to
 COMMIT_MESSAGE=${1:-"Update Firebase prototype and admin dashboard"}  # Default commit message
 
@@ -23,6 +23,10 @@ fi
 if ! git remote | grep origin > /dev/null; then
     echo "🔹 Adding remote $GITHUB_REPO..."
     git remote add origin $GITHUB_REPO
+else
+    # If origin exists, update its URL
+    echo "🔹 Updating remote origin URL to $GITHUB_REPO..."
+    git remote set-url origin $GITHUB_REPO
 fi
 
 # Fetch remote branches
